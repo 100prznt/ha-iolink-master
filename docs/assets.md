@@ -8,6 +8,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Abbildung SM9000 (`sm9000.svg`) | eigene, vereinfachte Vektorgrafik nach der Maßzeichnung im Datenblatt `SM9000-01`, ohne Herstellerlogo |
 | Logo der Integration (`brand/icon.png`, `frontend/images/logo.svg`) | eigene Zeichnung einer M12-Buchse, ohne Hersteller- oder IO-Link-Logo |
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
+| Screenshots `images/card-dark.png`, `images/sm9000-dark.png` | eigene Aufnahmen der Dashboard-Karten mit Beispieldaten |
 | Symbole im Panel (Meldungen, Pfeile) | Material Design Icons, [Pictogrammers](https://pictogrammers.com/), Apache-Lizenz 2.0 |
 | PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |

@@ -15,6 +15,10 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 *Portübersicht im Dunkelmodus mit Beispieldaten*
 
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="49%">
+
+*Die beiden Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
+
 [Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karten](#karten-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
 > Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt. [Änderungen gegenüber dem Original](docs/changes.md)
@@ -114,8 +118,6 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 
 ### IO-Link Master
 
-<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="400">
-
 Dashboard bearbeiten, **Karte hinzufügen** wählen und nach **IO-Link Master** suchen. Eine Ressource muss nicht eingetragen werden. Fehlt die Karte nach der Installation, die Seite neu laden.
 
 - **Master:** welcher Master gezeigt wird, ohne Auswahl der erste
@@ -129,8 +131,6 @@ name: Heizungsraum
 ```
 
 ### SM9000 mit Live-Display
-
-<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="400">
 
 Die Karte **IO-Link SM9000** zeichnet den Durchflusssensor mit seinem Display und den Anzeige-LEDs, darunter alle Messwerte. Ein Tipp auf das Display schaltet zwischen Durchfluss (m³/h und l/min), Zählerstand und Temperatur um, nach 30 Sekunden erscheint wieder der eingestellte Wert.
 

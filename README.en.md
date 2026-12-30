@@ -15,6 +15,10 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 *Port overview in dark mode with sample data. The panel is in German.*
 
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="49%">
+
+*The two dashboard cards: IO-Link Master and SM9000 with live display*
+
 [Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Cards](#dashboard-cards) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
 > This project is based on [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) and is developed independently by [100prznt](https://github.com/100prznt). [Changes from the original](docs/changes.en.md)
@@ -114,8 +118,6 @@ Copy the `custom_components/iolink_master` folder to `/config/custom_components/
 
 ### IO-Link Master
 
-<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="400">
-
 Edit a dashboard, choose **Add card** and search for **IO-Link Master**. No resource has to be added. If the card is missing after the installation, reload the page.
 
 - **Master:** the master to show, the first one if none is selected
@@ -129,8 +131,6 @@ name: Boiler room
 ```
 
 ### SM9000 with live display
-
-<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="400">
 
 The **IO-Link SM9000** card draws the flow sensor with its display and indicator LEDs, followed by all readings. Tapping the display switches between flow (m³/h and l/min), totalizer and temperature; after 30 seconds the configured value returns.
 
