@@ -15,7 +15,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 *Portübersicht im Dunkelmodus mit Beispieldaten*
 
-[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Umstieg von 0.9.x](#umstieg-von-version-09x-oder-älter) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
+[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
 > Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt. [Änderungen gegenüber dem Original](docs/changes.md)
 
@@ -108,28 +108,6 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 3. In der Seitenleiste **IO-Link** öffnen und einen Port auswählen.
 4. Ein Geräteprofil zuweisen. Zum Gerät passende Profile sind in der Auswahl markiert.
 5. Gerätebezeichnung, Bereich und Verwendungszweck festlegen und speichern.
-
-### Umstieg von Version 0.9.x oder älter
-
-Ab 0.10.0 heißt die technische Domain `iolink_master` statt `ifm_iolink`. Home Assistant behandelt das als neue Integration. Der Marketplace bricht das Update deshalb mit der Meldung ab, dass sich die Domain geändert hat. Erstelle zuerst ein **Backup** von Home Assistant und wähle dann einen der beiden Wege.
-
-**Einfach: neu einrichten.** Eigene Geräteprofile bleiben erhalten. Portzuweisungen, Geräte, Entitäten und Parametersicherungen werden gelöscht. Sicherungen vorher als JSON herunterladen.
-
-1. Im Marketplace **IO-Link Master** öffnen, im Drei-Punkte-Menü **Deinstallieren** wählen und das Löschen der Einrichtung bestätigen.
-2. Home Assistant neu starten.
-3. **IO-Link Master** im Marketplace wieder installieren und Home Assistant neu starten, falls es dazu auffordert.
-4. Master und Ports neu einrichten.
-
-**Mit Übernahme aller Daten.** Portzuweisungen, Geräte, Entitäten mit ihren IDs, eigene Profile und Parametersicherungen bleiben erhalten. Dafür brauchst du Zugriff auf den Ordner `/config`.
-
-1. Den Quellcode des [neuesten Releases](https://github.com/100prznt/ha-iolink-master/releases/latest) als ZIP herunterladen und daraus `custom_components/iolink_master` nach `/config/custom_components/iolink_master` kopieren.
-2. Den Ordner `/config/custom_components/ifm_iolink` löschen. Den alten Eintrag unter **Geräte & Dienste** noch **nicht** löschen, aus ihm werden die Daten übernommen.
-3. Home Assistant neu starten.
-4. **Integration hinzufügen → IO-Link Master** wählen und denselben Master mit Adresse und Zugangsdaten eintragen.
-5. Zuweisungen und Entitäten prüfen, danach den alten Eintrag löschen.
-6. Im Marketplace **IO-Link Master** deinstallieren und sofort wieder installieren, danach Home Assistant neu starten. Erst dann erhältst du wieder Updates. Der neue Eintrag unter **Geräte & Dienste** bleibt dabei bestehen.
-
-Die Adresse des Panels ändert sich von `/ifm_iolink` zu `/iolink_master`; eigene Links darauf müssen angepasst werden.
 
 ## Parametersicherung & Sensortausch
 
