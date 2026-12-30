@@ -22,6 +22,7 @@ const ICONS = {
   info:'M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z',
   success:'M20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.76,4 13.5,4.11 14.2,4.31L15.77,2.74C14.61,2.26 13.34,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z',
   close:'M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z',
+  menu:'M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z',
   chevron:'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z',
 };
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
@@ -69,7 +70,13 @@ class IoLinkMasterPanel extends HTMLElement {
   constructor() {
     super(); this.attachShadow({mode:'open'}); this.data={masters:[],profiles:[]}; this.page='overview'; this.port=1; this.draft=initialProfile(); this.parameterReads=new Map(); this.parameterBackups=new Map(); this.parameterBusy=new Set(); this.restoreReports=new Map(); this.openPanels=new Set(); this.pendingEntities=new Map(); this.reloadUntil=0;
   }
-  set hass(value) { this._hass=value; this.style.colorScheme=value?.themes?.darkMode?'dark':'light'; if (this.isConnected && !this.started) this.start(); }
+  set hass(value) { this._hass=value; this.style.colorScheme=value?.themes?.darkMode?'dark':'light'; this.showMenu(); if (this.isConnected && !this.started) this.start(); }
+  set narrow(value) { this._narrow=value; this.showMenu(); }
+  // Same rule as Home Assistant's own menu button: only while its sidebar is out of sight.
+  showMenu() {
+    const hass=this._hass;
+    this.toggleAttribute('menu',!!hass && !hass.kioskMode && !hass.auth?.external?.config?.hasSidebar && (!!this._narrow || hass.dockedSidebar==='always_hidden'));
+  }
   connectedCallback() { if (this._hass) this.start(); }
   disconnectedCallback() { clearInterval(this.timer); this.timer=null; this.resizeObserver?.disconnect(); this.started=false; }
   async start() {
@@ -116,12 +123,13 @@ class IoLinkMasterPanel extends HTMLElement {
   render() {
     const master=this.master;
     this.shadowRoot.innerHTML=`${this.linkStyles?`<link rel="stylesheet" href="${esc(STYLESHEET)}">`:''}<div class="app">
-      <header><div class="brand"><img class="brand-logo" src="${BASE}/images/logo.svg" alt=""><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Übersicht</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a></div></header>
+      <header><div class="brand"><button type="button" class="menu-button" aria-label="Seitenleiste öffnen" title="Seitenleiste öffnen">${icon('menu')}</button><img class="brand-logo" src="${BASE}/images/logo.svg" alt=""><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Übersicht</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a></div></header>
       <div class="toolbar"><nav><button data-page="overview" class="${this.page==='overview'?'active':''}">Portübersicht</button><button data-page="library" class="${this.page==='library'?'active':''}">Gerätebibliothek <span>${this.data.profiles.length}</span></button></nav>
       ${master?`<label class="master-choice">Master <select id="master">${this.data.masters.map(m=>`<option value="${esc(m.entry_id)}" ${m===master?'selected':''}>${esc(m.name)}</option>`).join('')}</select>${icon('chevron')}</label>`:''}</div>
       <div id="notice" role="status"></div>
       ${this.page==='overview'?this.overview():this.library()}
       <footer><span>IO-Link Master · Direkte Verbindung zu Home Assistant</span><span>${this.data.version?`v${esc(this.data.version)}`:''}</span></footer></div>`;
+    this.shadowRoot.querySelector('.menu-button').onclick=()=>this.dispatchEvent(new CustomEvent('hass-toggle-menu',{bubbles:true,composed:true}));
     this.shadowRoot.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{this.page=b.dataset.page;this.render();});
     this.shadowRoot.querySelector('#master')?.addEventListener('change',e=>{this.masterId=e.target.value;this.port=1;this.render();});
     this.shadowRoot.querySelectorAll('.app details').forEach(d=>{const key=d.querySelector('summary').textContent;d.open=this.openPanels.has(key);d.ontoggle=()=>this.openPanels[d.open?'add':'delete'](key);});

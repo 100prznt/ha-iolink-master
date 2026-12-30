@@ -108,6 +108,14 @@ const assert = require('node:assert/strict');
   await page.getByRole('button',{name:'Portzuweisung speichern'}).click();
   assert((await download).suggestedFilename().includes('debug'));
   await page.setViewportSize({width:390,height:844});
+  // Phones hide Home Assistant's sidebar, the panel has to offer the way back.
+  const menu=page.getByRole('button',{name:'Seitenleiste öffnen'}),panel=page.locator('iolink-master-panel');
+  assert.equal(await menu.isVisible(),false);
+  await panel.evaluate(e=>{e.narrow=true;window.toggled=0;document.addEventListener('hass-toggle-menu',()=>window.toggled++);});
+  await menu.click();
+  assert.equal(await page.evaluate(()=>window.toggled),1);
+  await panel.evaluate(e=>{e.narrow=false;});assert.equal(await menu.isVisible(),false);
+  await panel.evaluate(e=>{e.hass={...e._hass,dockedSidebar:'always_hidden'};});assert.equal(await menu.isVisible(),true);
   // Long words have to break inside their card, with or without a hyphenation dictionary.
   const overflowing=await page.evaluate(()=>{
     const root=document.querySelector('iolink-master-panel').shadowRoot;const name=root.querySelector('.port-card .device-row strong');const before=name.textContent;

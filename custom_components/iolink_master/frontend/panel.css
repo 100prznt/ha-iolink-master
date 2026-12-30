@@ -80,3 +80,6 @@ circle.led{fill:var(--led)}
 #parameter-entity-status:not(:empty){color:var(--text)}
 #parameter-entity-status:empty{display:none}
 .master-diagnostics{font-size:var(--fs-s);color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:8px 12px;border-radius:20px;white-space:nowrap}.master-diagnostics.problem{color:var(--bad-text);background:var(--bad-fill);border-color:transparent}@media(max-width:700px){.master-diagnostics{white-space:normal}}
+.menu-button{display:none;flex:none;width:48px;height:48px;padding:12px;margin:0 -4px 0 -12px;border:0;border-radius:50%;background:none;color:var(--text);cursor:pointer}
+.menu-button:hover{background:var(--soft)}
+:host([menu]) .menu-button{display:block}
