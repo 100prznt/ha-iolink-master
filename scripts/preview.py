@@ -23,7 +23,12 @@ masters = []
 backups = {}
 restore_plans = {}
 restore_reports = {}
-for model, count, identifier in [("AL1350", 4, "demo4"), ("AL1352", 8, "demo8")]:
+for model, count, identifier in [
+    ("AL1350", 4, "demo4"),
+    ("AL1352", 8, "demo8"),
+    ("AL1351", 4, "demo4grey"),
+    ("AL1353", 8, "demo8grey"),
+]:
     ports = {}
     for port in range(1, count + 1):
         profile_id = "badu_flowsonic_plus" if port == 1 else "pn7096" if port in (2, 4) else "unknown"

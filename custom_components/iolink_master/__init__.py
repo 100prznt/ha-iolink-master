@@ -1,4 +1,4 @@
-"""ifm AL1350/AL1352 IO-Link masters with local IoT interface."""
+"""ifm AL1350 to AL1353 IO-Link masters with local IoT interface."""
 
 from pathlib import Path
 

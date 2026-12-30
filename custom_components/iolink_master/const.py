@@ -1,7 +1,7 @@
 """Constants for the local IO-Link integration."""
 
 DOMAIN = "iolink_master"
-MODELS = {"AL1350": 4, "AL1352": 8}
+MODELS = {"AL1350": 4, "AL1351": 4, "AL1352": 8, "AL1353": 8}
 PLATFORMS = ["sensor", "binary_sensor", "number", "select", "switch"]
 STATIC_URL = "/iolink_master_static"
 DEFAULT_INTERVAL = 2

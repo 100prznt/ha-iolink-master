@@ -13,6 +13,13 @@ const assert = require('node:assert/strict');
   await page.locator('#master').selectOption('demo8');
   assert.equal(await page.locator('[data-port]').count(),8);
   await page.screenshot({path:'tmp/overview-8ports.png',fullPage:true});
+  for(const [id,ports] of [['demo4grey',4],['demo8grey',8]]){
+    await page.locator('#master').selectOption(id);
+    assert.equal(await page.locator('[data-port]').count(),ports);
+    await page.waitForFunction(()=>document.querySelector('iolink-master-panel').shadowRoot.querySelector('.master-device img').naturalWidth>0);
+    assert.equal(await page.locator('.wires path').count(),ports);
+    await page.screenshot({path:`tmp/overview-${id}.png`,fullPage:true});
+  }
   await page.locator('#master').selectOption('demo4');
   await page.locator('[data-port="2"]').click();
   await page.getByLabel('Gerätebezeichnung',{exact:true}).fill('Poolfilter Test');

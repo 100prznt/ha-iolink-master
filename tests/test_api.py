@@ -23,7 +23,8 @@ async def serve(handler, test):
         await runner.cleanup()
 
 
-def test_identification_uses_deviceinfo_and_accepts_al1352():
+@pytest.mark.parametrize(("model", "ports"), [("AL1350", 4), ("AL1351", 4), ("AL1352", 8), ("AL1353", 8)])
+def test_identification_uses_deviceinfo_and_accepts_supported_models(model, ports):
     async def handler(request):
         body = await request.json()
         assert body["adr"] == "/getdatamulti"
@@ -32,13 +33,13 @@ def test_identification_uses_deviceinfo_and_accepts_al1352():
                 "code": 200,
                 "data": {
                     path: {"code": 200, "data": value}
-                    for path, value in zip(body["data"]["datatosend"], ["AL1352", "SERIAL", "1.0"], strict=True)
+                    for path, value in zip(body["data"]["datatosend"], [model, "SERIAL", "1.0"], strict=True)
                 },
             }
         )
 
     async def check(client):
-        assert await client.identify() == {"model": "AL1352", "serial": "SERIAL", "firmware": "1.0", "ports": 8}
+        assert await client.identify() == {"model": model, "serial": "SERIAL", "firmware": "1.0", "ports": ports}
 
     asyncio.run(serve(handler, check))
 

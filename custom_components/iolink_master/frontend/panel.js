@@ -36,7 +36,7 @@ class IoLinkMasterPanel extends HTMLElement {
   render() {
     const master=this.master;
     this.shadowRoot.innerHTML=`<link rel="stylesheet" href="${BASE}/panel.css?v=${esc(this.data.version || '')}"><div class="app">
-      <header><div class="brand"><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Master</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a><span class="tag">AL1350 or AL1352 with IoT core</span></div></header>
+      <header><div class="brand"><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Master</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a><span class="tag">AL1350 – AL1353 with IoT core</span></div></header>
       <div class="toolbar"><nav><button data-page="overview" class="${this.page==='overview'?'active':''}">Portübersicht</button><button data-page="library" class="${this.page==='library'?'active':''}">Gerätebibliothek <span>${this.data.profiles.length}</span></button></nav>
       ${master?`<label class="master-choice">Master <select id="master">${this.data.masters.map(m=>`<option value="${esc(m.entry_id)}" ${m===master?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>`:''}</div>
       <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -48,7 +48,7 @@ class IoLinkMasterPanel extends HTMLElement {
     this.resizeObserver?.disconnect();const grid=this.shadowRoot.querySelector('.topology-grid');if(grid){this.resizeObserver=new ResizeObserver(()=>this.drawWires());this.resizeObserver.observe(grid);this.shadowRoot.querySelector('.master-device img').onload=()=>this.drawWires();}
   }
   overview() {
-    const master=this.master;if(!master)return `<section class="empty"><h2>Dein erster IO-Link-Master</h2><p>Füge einen AL1350 oder AL1352 hinzu. Du kannst das lokale Netzwerk durchsuchen oder die IoT-Adresse direkt eintragen.</p><a class="primary button" href="/config/integrations/dashboard/add?domain=iolink_master">Master einrichten</a><p>Ein bereits eingerichteter Master erscheint hier, sobald er geladen ist.</p></section>`;
+    const master=this.master;if(!master)return `<section class="empty"><h2>Dein erster IO-Link-Master</h2><p>Füge einen AL1350, AL1351, AL1352 oder AL1353 hinzu. Du kannst das lokale Netzwerk durchsuchen oder die IoT-Adresse direkt eintragen.</p><a class="primary button" href="/config/integrations/dashboard/add?domain=iolink_master">Master einrichten</a><p>Ein bereits eingerichteter Master erscheint hier, sobald er geladen ist.</p></section>`;
     const portCount=master.identity.ports;
     const rows=portCount/2;
     return `<section class="section-heading"><div><span class="eyebrow">DEINE ANLAGE</span><h2>${esc(master.name)}</h2><p>${portCount} IO-Link-Ports · Aktualisierung alle ${master.interval} Sekunden</p></div><div class="master-tools"><span class="master-diagnostics" id="master-diagnostics" role="status"></span><span class="status" id="master-status"></span><button id="manage-master">Master verwalten</button></div></section>
@@ -290,7 +290,7 @@ class IoLinkMasterPanel extends HTMLElement {
     const grid=this.shadowRoot.querySelector('.topology-grid');const svg=this.shadowRoot.querySelector('.wires');const picture=this.shadowRoot.querySelector('.master-device img');if(!grid||!svg||!picture)return;
     const box=grid.getBoundingClientRect(), img=picture.getBoundingClientRect();if(!img.height)return;
     // Port centres as fractions of the drawing (viewBox 240x600 / 240x820).
-    const rows=this.master.identity.model==='AL1350'?[378/600,488/600]:[378/820,488/820,598/820,708/820];
+    const rows=this.master.identity.ports===4?[378/600,488/600]:[378/820,488/820,598/820,708/820];
     const lanes=rows.length===4?[0,1,1,0]:rows.map(()=>0);
     svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);svg.replaceChildren();
     this.shadowRoot.querySelectorAll('[data-port]').forEach(card=>{

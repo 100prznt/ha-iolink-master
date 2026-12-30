@@ -140,7 +140,7 @@ class IfmClient:
         model = str(data_value(values, paths[0]) or "").upper()
         serial = str(data_value(values, paths[1]) or "")
         if model not in MODELS:
-            raise IfmError("Kein unterstützter AL1350/AL1352")
+            raise IfmError(f"Kein unterstützter Master ({', '.join(MODELS)})")
         if not serial:
             raise IfmError("Keine Seriennummer; Zugriff und Security Mode prüfen")
         return {"model": model, "serial": serial, "firmware": data_value(values, paths[2]), "ports": MODELS[model]}
