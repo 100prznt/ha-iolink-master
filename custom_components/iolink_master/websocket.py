@@ -18,7 +18,6 @@ from .iodd import import_iodd
 from .parameters import collect_parameters, read_identity, read_parameter_value
 from .port_mode import execute_mode_change, prepare_mode_change
 from .restore import execute_restore, prepare_restore
-from .version import installed_version
 
 
 def register_commands(hass):
@@ -66,7 +65,7 @@ async def snapshot(hass, connection, message):
     result = {
         "masters": [item.snapshot() for item in data["coordinators"].values()],
         "profile_revision": data["library"].revision,
-        "version": installed_version(),
+        "version": data["version"],
     }
     if message["include_profiles"]:
         result["profiles"] = list(data["library"].all.values())
@@ -112,7 +111,7 @@ async def assign(hass, connection, message):
         hass.config_entries.async_update_entry(coordinator.entry, options={**coordinator.entry.options, "ports": ports})
         sync_area(
             hass,
-            coordinator.identity["serial"],
+            coordinator.entry,
             message["port"],
             current.get("location", ""),
             message["location"].strip(),
@@ -327,7 +326,7 @@ async def rename_master(hass, connection, message):
         if not name or len(name) > 120:
             raise ValueError("Mastername muss 1 bis 120 Zeichen enthalten")
         registry = dr.async_get(hass)
-        device = registry.async_get_device(identifiers={(DOMAIN, entry.unique_id)})
+        device = registry.async_get_device_by_identifier((DOMAIN, entry.unique_id), entry.entry_id)
         if device:
             registry.async_update_device(device.id, name=name, name_by_user=name)
         hass.config_entries.async_update_entry(entry, title=name)
