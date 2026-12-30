@@ -20,7 +20,7 @@ Am tatsächlichen Gerät gelesen: Index 64 = 0 (Float), 121 = 4 (m³/h), 123 = 2
 
 ## Neue Geräte über IODD
 
-1. **ifm IO-Link → Gerätebibliothek → IODD importieren** (Upload bis 2 MB).
+1. **IO-Link → Gerätebibliothek → IODD importieren** (Upload bis 2 MB).
 2. Hersteller-ZIP/XML wählen. Bei mehreren Modellen die Variante anhand ihrer Geräte-ID und des Prozessdatenlayouts auswählen.
 3. Importhinweise prüfen. Statische ifm-Prozesswerte werden vollständig übernommen. Bedingte Formate werden über ihren Parameterindex geprüft; dynamische Einheiten bleiben ausdrücklich unbeschriftet, wenn sie nicht eindeutig aus den statischen Angaben hervorgehen.
 4. Optional Namen, Zweck, Bild und Informationen ergänzen. Einen aktuellen Rohwert mit **Übersetzung testen** prüfen.

@@ -62,7 +62,7 @@ for model, count, identifier in [("AL1350", 4, "demo4"), ("AL1352", 8, "demo8")]
         }
     )
 
-HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ifm IO-Link Command Center - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><ifm-iolink-panel></ifm-iolink-panel><script type="module">import '/ifm_iolink_static/panel.js';document.querySelector('ifm-iolink-panel').hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
+HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><ifm-iolink-panel></ifm-iolink-panel><script type="module">import '/ifm_iolink_static/panel.js';document.querySelector('ifm-iolink-panel').hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):

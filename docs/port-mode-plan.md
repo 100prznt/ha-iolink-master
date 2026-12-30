@@ -92,7 +92,7 @@ Umgesetzt: `IfmClient.write_port_output()` in `api.py`, `pdout`-Read im Coordina
 2. `node --check custom_components/ifm_iolink/frontend/panel.js` nach jeder Panel-Änderung.
 3. `python -m ruff check custom_components tests scripts` und `python -m compileall -q custom_components`.
 4. Vor der `switch.py`-Implementierung noch das exakte `pdout`-Byteformat für den DO-Fall an einem Port mit `mode=DO` gegenlesen (z. B. Ausgang manuell schalten und `pdout` per `getdata` beobachten).
-5. Manueller Test im Command Center (`scripts/preview.py` für UI-Layout, echter Master für Funktionstest): Portmodus-Wechsel eines Test-Ports zu DO, Ausgang per neuem `switch`-Entity schalten, zurück zu IO-Link wechseln und prüfen, dass der ursprüngliche Sensor wieder erkannt wird.
+5. Manueller Test im IO-Link-Panel (`scripts/preview.py` für UI-Layout, echter Master für Funktionstest): Portmodus-Wechsel eines Test-Ports zu DO, Ausgang per neuem `switch`-Entity schalten, zurück zu IO-Link wechseln und prüfen, dass der ursprüngliche Sensor wieder erkannt wird.
 
 ## Teil 3 – Vollständige Portmodus-Auswahl (Deaktiviert/DI/DO/IO-Link) + Pin 4 als Digitaleingang — umgesetzt (ab 0.7.0)
 
