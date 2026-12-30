@@ -5,7 +5,7 @@
 [Deutsch](https://github.com/100prznt/ha-iolink-master/blob/main/README.md) | **English**
 
 [![Version](https://img.shields.io/badge/version-0.11.2-blue)](https://github.com/100prznt/ha-iolink-master/releases)
-[![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20Repository-41BDF5)](https://www.home-assistant.io/integrations/marketplace/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
@@ -86,12 +86,16 @@ The integration never changes the master's network settings.
 - Administrator permissions in Home Assistant for the panel
 - HTTPS if access to the master is password-protected
 
-### Through HACS
+### Through the Marketplace
 
-1. Open **Custom repositories** in HACS.
-2. Add `https://github.com/100prznt/ha-iolink-master` with the category **Integration**.
-3. Download **IO-Link Master**.
-4. Restart Home Assistant.
+From Home Assistant 2026.11, HACS is built in as the **Marketplace**.
+
+1. Open **Settings → Marketplace** and select **Add from link**. This needs a connected GitHub account; Home Assistant guides you through it.
+2. Enter `https://github.com/100prznt/ha-iolink-master` and add it.
+3. Open **IO-Link Master** and install it.
+4. Restart Home Assistant if it asks you to.
+
+Up to Home Assistant 2026.10: add the same address in HACS under **Custom repositories** with the category **Integration**, download **IO-Link Master** and restart Home Assistant.
 
 ### Manual installation
 
@@ -107,14 +111,23 @@ Copy the `custom_components/iolink_master` folder to `/config/custom_components/
 
 ### Upgrading from version 0.9.x or earlier
 
-From 0.10.0 the technical domain is `iolink_master` instead of `ifm_iolink`. Home Assistant treats this as a new integration, so the master has to be added once more. Port assignments, devices, entities with their IDs, custom profiles and parameter backups are carried over.
+From 0.10.0 the technical domain is `iolink_master` instead of `ifm_iolink`. Home Assistant treats this as a new integration, so the Marketplace stops the update with a message that the domain has changed. Create a Home Assistant **backup** first, then choose one of the two ways.
 
-1. Create a Home Assistant **backup**.
-2. Install the new version through HACS.
-3. Delete the folder `/config/custom_components/ifm_iolink` if it still exists. Do **not** delete the old entry under **Devices & services** yet; the data is taken from it.
-4. Restart Home Assistant.
-5. Choose **Add integration → IO-Link Master** and enter the same master with its address and credentials.
-6. Check assignments and entities, then delete the old entry.
+**Simple: set it up again.** Custom device profiles are kept. Port assignments, devices, entities and parameter backups are deleted. Download backups as JSON first.
+
+1. Open **IO-Link Master** in the Marketplace, select **Uninstall** in the three-dot menu and confirm that the setup is deleted.
+2. Restart Home Assistant.
+3. Install **IO-Link Master** from the Marketplace again and restart Home Assistant if it asks you to.
+4. Set up the master and its ports again.
+
+**Keeping all data.** Port assignments, devices, entities with their IDs, custom profiles and parameter backups are carried over. You need access to the `/config` folder.
+
+1. Download the source code of the [latest release](https://github.com/100prznt/ha-iolink-master/releases/latest) as a ZIP and copy `custom_components/iolink_master` from it to `/config/custom_components/iolink_master`.
+2. Delete the folder `/config/custom_components/ifm_iolink`. Do **not** delete the old entry under **Devices & services** yet; the data is taken from it.
+3. Restart Home Assistant.
+4. Choose **Add integration → IO-Link Master** and enter the same master with its address and credentials.
+5. Check assignments and entities, then delete the old entry.
+6. In the Marketplace, uninstall **IO-Link Master** and install it again straight away, then restart Home Assistant. Only then will you receive updates again. The new entry under **Devices & services** stays in place.
 
 The panel address changes from `/ifm_iolink` to `/iolink_master`; update your own links to it.
 
