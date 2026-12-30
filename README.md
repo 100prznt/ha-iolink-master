@@ -2,13 +2,9 @@
 
 **Deutsch** | [English](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.en.md)
 
-<p align="center">
-  <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link Projektlogo" width="100">
-</p>
-
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.8.4-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.5-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml)
@@ -22,10 +18,6 @@ Das **ifm IO-Link Command Center** verbindet die IO-Link-Master **AL1350 und AL1
 Im grafischen Command Center steht der Master in der Mitte. Seine Ports führen zu den angeschlossenen Geräten mit Bild, Bezeichnung, Standort, Verwendungszweck und Live-Messwerten. Eine gemeinsame Gerätebibliothek, IODD-Import und Parametersicherungen machen aus einzelnen Sensoren eine übersichtliche Anlage.
 
 **Ursprünglich von [JS-DE-Tech](https://github.com/JS-DE-Tech) für eine reale Pool-, Heizungs- und Druckluftinstallation entwickelt.**
-
-<p align="center">
-  <img src="docs/images/screenshots/portuebersicht_v0_7.png" alt="Command Center: AL1352 mit verbundenen Sensoren, Live-Messwerten, Portzuweisung und DIO-Anzeige" width="1100">
-</p>
 
 <p align="center"><a href="#funktionen">Funktionen</a> · <a href="#installation">Installation</a> · <a href="#parametersicherung--sensortausch">Parametersicherung</a> · <a href="#eigene-ger%C3%A4te--iodd-import">Eigene Geräte</a></p>
 
@@ -69,7 +61,7 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 ## Ein Blick ins Command Center
 
-**Die Anlage auf einen Blick:** Die Portübersicht oben zeigt den AL1350 im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Standort und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen. Der Screenshot stammt aus meiner laufenden Installation.
+**Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Standort und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
 
 **Einmal anlegen, mehrfach verwenden:** In der Gerätebibliothek stehen mitgelieferte und eigene Profile gemeinsam bereit. Hersteller-IODDs lassen sich importieren; im Profileditor können Geräteinformationen, Bilder und die Übersetzung der Rohdaten ergänzt und getestet werden. Anschließend lässt sich dasselbe Profil an mehreren Ports auswählen.
 
@@ -115,7 +107,7 @@ Den Ordner `custom_components/ifm_iolink` aus diesem Repository oder dem Release
 5. Gerätebezeichnung, Standort und Verwendungszweck eintragen und speichern.
 6. Die erzeugten Entitäten für eigene Dashboards und Automationen verwenden.
 
-**Voraussetzungen:** Home Assistant ab 2025.7 als Mindestzielversion, erreichbarer IoT Core und passend konfigurierte IO-Link-Ports. Getestet wurde mit Home Assistant 2026.8.3. Lokale Integrationslogos werden ab HA 2026.3 unterstützt. Verwaltung im Command Center benötigt Administratorrechte. Netzsuche arbeitet innerhalb erreichbarer privater IPv4-Netze; bei VLANs kann die manuelle Adresse genutzt werden. Passwortzugriffe auf den Master erfordern HTTPS.
+**Voraussetzungen:** Home Assistant ab 2025.7 als Mindestzielversion, erreichbarer IoT Core und passend konfigurierte IO-Link-Ports. Getestet wurde mit Home Assistant 2026.8.3. Verwaltung im Command Center benötigt Administratorrechte. Netzsuche arbeitet innerhalb erreichbarer privater IPv4-Netze; bei VLANs kann die manuelle Adresse genutzt werden. Passwortzugriffe auf den Master erfordern HTTPS.
 
 ## Parametersicherung & Sensortausch
 
@@ -190,6 +182,6 @@ Fehler, Erfahrungen mit dem AL1352 und neue Sensorprofile sind als [GitHub-Issue
 
 ## Lizenz und Projekt
 
-Der selbst erstellte Programmcode steht unter der [MIT-Lizenz](LICENSE). Herstellerbilder, IODD-Auszüge, Logos und Produktnamen behalten ihre jeweiligen Rechte. [Bild- und Quellenhinweise](docs/assets.md)
+Der selbst erstellte Programmcode steht unter der [MIT-Lizenz](LICENSE). Herstellerbilder, IODD-Auszüge und Produktnamen behalten ihre jeweiligen Rechte. [Bild- und Quellenhinweise](docs/assets.md)
 
 Dies ist eine unabhängige Community-Integration von **100prznt**, basierend auf der Arbeit von **JS-DE-Tech**, kein offizielles Produkt von ifm, Speck oder JUMO.

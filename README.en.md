@@ -2,13 +2,9 @@
 
 [Deutsch](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.md) | **English**
 
-<p align="center">
-  <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link project logo" width="100">
-</p>
-
 <p align="center"><strong>Industrial sensors for your smart home.<br>Pool, heating and compressed air – connected locally, monitored together.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.8.4-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.5-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml)
@@ -22,10 +18,6 @@ The **ifm IO-Link Command Center** connects **AL1350 and AL1352 IO-Link masters 
 The graphical Command Center places the master at the centre, with connections to its devices. Each device shows its image, name, location, purpose and live readings. A shared device library, IODD import and parameter backups help you manage the entire installation in one place.
 
 **Originally developed by [JS-DE-Tech](https://github.com/JS-DE-Tech) for a real pool, heating and compressed-air installation.**
-
-<p align="center">
-  <img src="docs/images/screenshots/portuebersicht_v0_7.png" alt="Command Center showing an AL1352 with connected sensors, live readings, port assignment and DIO status" width="1100">
-</p>
 
 <p align="center"><a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#parameter-backup-and-sensor-replacement">Parameter backups</a> · <a href="#custom-devices-and-iodd-import">Custom devices</a></p>
 
@@ -68,7 +60,7 @@ Routine measurement polling reads the devices. Manufacturer parameters selected 
 
 ## A look inside the Command Center
 
-**Your installation at a glance:** The port overview above shows the AL1350 at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, location and purpose on the right, together with process values, manufacturer parameters and backup functions. The screenshot comes from my running installation.
+**Your installation at a glance:** The port overview shows the master at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, location and purpose on the right, together with process values, manufacturer parameters and backup functions.
 
 **Create once, reuse across ports:** The device library contains both bundled and custom profiles. Import manufacturer IODDs or use the profile editor to add device information, images and raw-data decoding, and test the result. The same profile can then be selected on multiple ports.
 
@@ -114,7 +106,7 @@ Copy the `custom_components/ifm_iolink` folder from this repository or the relea
 5. Enter and save the device name, location and purpose.
 6. Use the resulting entities in your dashboards and automations.
 
-**Requirements:** Home Assistant 2025.7 is the minimum target version, with a reachable IoT Core and correctly configured IO-Link ports. Testing used Home Assistant 2026.8.3. Local integration logos are supported from HA 2026.3. Command Center management requires administrator permissions. Network scanning operates within reachable private IPv4 networks; a manual address can be used across VLANs. Password-based access to a master requires HTTPS.
+**Requirements:** Home Assistant 2025.7 is the minimum target version, with a reachable IoT Core and correctly configured IO-Link ports. Testing used Home Assistant 2026.8.3. Command Center management requires administrator permissions. Network scanning operates within reachable private IPv4 networks; a manual address can be used across VLANs. Password-based access to a master requires HTTPS.
 
 ## Parameter backup and sensor replacement
 
@@ -189,6 +181,6 @@ Bug reports, AL1352 hardware experiences and new sensor profiles are welcome thr
 
 ## Licence and project
 
-The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts, logos and product names retain their respective rights. [Image credits and sources (German)](docs/assets.md)
+The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts and product names retain their respective rights. [Image credits and sources (German)](docs/assets.md)
 
 This is an independent community integration by **100prznt**, based on the work of **JS-DE-Tech**, not an official product of ifm, Speck or JUMO.

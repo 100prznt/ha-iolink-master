@@ -17,6 +17,4 @@ Die JUMO-Datei enthält 25 Geräte-IDs mit je zwei Prozessdatenformaten. `0x1868
 
 `tests/fixtures` enthält relevante Auszüge der bereitgestellten ifm-IODDs sowie eine JUMO-Variante zum Prüfen des Imports. Die ursprünglichen privaten Flow-Dateien, IP-Adressen und Seriennummern werden nicht mit dem Installationspaket verteilt.
 
-- Integrationsicon und Panel-Logo: von JS-DE-Tech bereitgestellte PNG in `custom_components/ifm_iolink/brand/icon.png` und `frontend/images/integration-icon.png`.
-- Der Screenshot `docs/images/screenshots/portuebersicht_v0_7.png` wurde von 100prznt erstellt und zeigt die Portübersicht der Integration.
-- Die MIT-Lizenz gilt für den selbst erstellten Programmcode. Herstellerbilder, IODD-Auszüge und Logos werden dadurch nicht unter MIT neu lizenziert. Für eine Weiterverwendung gelten die Rechte der jeweiligen Urheber.
+- Die MIT-Lizenz gilt für den selbst erstellten Programmcode. Herstellerbilder und IODD-Auszüge werden dadurch nicht unter MIT neu lizenziert. Für eine Weiterverwendung gelten die Rechte der jeweiligen Urheber.
