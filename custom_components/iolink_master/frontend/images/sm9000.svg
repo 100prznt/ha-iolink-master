@@ -34,7 +34,13 @@
     <g transform="translate(341 203) skewX(-6)"><use href="#digit"/><use href="#digit" x="25"/><use href="#digit" x="50"/><use href="#digit" x="75"/></g></g>
   <g id="buttons"><rect x="480" y="187" width="26" height="58" rx="13" fill="none" stroke="#7a5c43" stroke-width="1.5"/><use href="#button" x="463" y="216"/><use href="#button" x="493" y="200"/><use href="#button" x="493" y="232"/><path d="M516 206L523 194 530 206ZM516 226H530L523 238Z" fill="#7a5c43"/></g>
   <g id="screw"><ellipse cx="604" cy="216" rx="14" ry="28" fill="#8d959b"/><ellipse cx="604" cy="216" rx="12" ry="25" fill="url(#steel)"/><ellipse cx="604" cy="216" rx="6" ry="13" fill="#a9b0b6"/></g>
-  <g id="m12-plug"><ellipse cx="261" cy="216" rx="20" ry="33" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><path d="M236 194H256Q263 216 256 238H236Z" fill="url(#steel)" stroke="#6f777d"/>
-    <path d="M219 192H242Q250 216 242 240H219Z" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><path d="M229 193Q236 216 229 239M236 193Q243 216 236 239" fill="none" stroke="#5d656b" stroke-opacity=".6" stroke-width="2"/>
-    <ellipse cx="219" cy="216" rx="14" ry="24" fill="#c3c8cc" stroke="#6f777d" stroke-width="1.5"/><ellipse cx="219" cy="216" rx="10.5" ry="19" fill="#1c1a1a"/><g fill="#e8c15a"><ellipse cx="215" cy="209" rx="1.6" ry="2.6"/><ellipse cx="223" cy="209" rx="1.6" ry="2.6"/><ellipse cx="215" cy="223" rx="1.6" ry="2.6"/><ellipse cx="223" cy="223" rx="1.6" ry="2.6"/></g></g>
+  <g id="m12-plug">
+    <!-- Every edge of the barrel is the same ellipse as the face, so that the thread runs parallel to it -->
+    <ellipse cx="262" cy="216" rx="19.3" ry="33" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><ellipse cx="259" cy="216" rx="15.8" ry="27" fill="#a9b0b6"/>
+    <path d="M236 196H255A11.7 20 0 0 1 255 236H236Z" fill="url(#steel)" stroke="#6f777d"/>
+    <path d="M219 192H245A14 24 0 0 1 245 240H219Z" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/>
+    <path d="M223 192A14 24 0 0 1 223 240M227.5 192A14 24 0 0 1 227.5 240M232 192A14 24 0 0 1 232 240M236.5 192A14 24 0 0 1 236.5 240M241 192A14 24 0 0 1 241 240" fill="none" stroke="#5d656b" stroke-opacity=".7" stroke-width="1.7"/>
+    <ellipse cx="219" cy="216" rx="14" ry="24" fill="#d9dde0" stroke="#6f777d" stroke-width="1.2"/><ellipse cx="219" cy="216" rx="11.4" ry="19.5" fill="#1c1a1a"/>
+    <g fill="#e8c15a"><ellipse cx="214.9" cy="209" rx="1.6" ry="2.7"/><ellipse cx="223.1" cy="209" rx="1.6" ry="2.7"/><ellipse cx="214.9" cy="223" rx="1.6" ry="2.7"/><ellipse cx="223.1" cy="223" rx="1.6" ry="2.7"/></g>
+  </g>
 </svg>
