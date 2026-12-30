@@ -4,7 +4,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 
 | Verwendung | Quelle |
 |---|---|
-| AL1350/AL1352-Abbildung | vom Nutzer bereitgestellte PNG-Bilder |
+| AL1350/AL1352-Abbildung | eigene, vereinfachte Vektorgrafiken (`al1350.svg`, `al1352.svg`) ohne Herstellerlogo |
 | PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
