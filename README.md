@@ -1,15 +1,15 @@
 # IO-Link Master für Home Assistant
 
-**Deutsch** | [English](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.en.md)
+**Deutsch** | [English](https://github.com/100prznt/ha-iolink-master/blob/main/README.en.md)
 
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.9.0-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.9.1-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/ifm_iolink/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
-[![Tests](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml)
+[![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![Local](https://img.shields.io/badge/Verbindung-Lokal-success)](#funktionen)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
 > **Eigenständige Weiterentwicklung.** Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt – siehe [Änderungen gegenüber dem Original](#änderungen-gegenüber-dem-original).
 
@@ -88,7 +88,7 @@ Der Tageswert **„Gefiltertes Wasservolumen heute“** kann aus einem Summenzä
 ### Über HACS
 
 1. In HACS **Benutzerdefinierte Repositories** öffnen.
-2. `https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot` als Kategorie **Integration** hinzufügen.
+2. `https://github.com/100prznt/ha-iolink-master` als Kategorie **Integration** hinzufügen.
 3. **IO-Link Master** herunterladen.
 4. Home Assistant neu starten.
 
@@ -178,7 +178,7 @@ Mit `python scripts/preview.py` startet eine lokale Oberflächen-Demo unter `htt
 
 **249 automatisierte Tests** decken unter anderem Dekodierung, IODD-Import, API-Fehler und Wiederherstellungsprüfungen ab. Eine Wiederherstellung ohne Wertänderungen wurde an einem realen PN7094 geprüft; tatsächliche Änderungen und Fehlerfälle wurden bislang simuliert. [Prüfumfang](docs/validation.md)
 
-Fehler, Erfahrungen mit dem AL1352 und neue Sensorprofile sind als [GitHub-Issue](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/issues) willkommen. Bitte Modell, Firmware, Integrationsversion und den beobachteten Fehler nennen. Debug-Dateien und Sicherungen vor dem öffentlichen Hochladen auf private Bezeichnungen, Seriennummern und sonstige anlagenspezifische Angaben prüfen.
+Fehler, Erfahrungen mit dem AL1352 und neue Sensorprofile sind als [GitHub-Issue](https://github.com/100prznt/ha-iolink-master/issues) willkommen. Bitte Modell, Firmware, Integrationsversion und den beobachteten Fehler nennen. Debug-Dateien und Sicherungen vor dem öffentlichen Hochladen auf private Bezeichnungen, Seriennummern und sonstige anlagenspezifische Angaben prüfen.
 
 ## Lizenz und Projekt
 
