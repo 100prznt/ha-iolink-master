@@ -45,6 +45,10 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 ## Ein Blick ins IO-Link-Panel
 
+![Portübersicht des IO-Link-Panels im Dunkelmodus: Master AL1350 mit angeschlossenen Sensoren und den Messwerten des gewählten Ports](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
+
+*Portübersicht im Dunkelmodus mit Beispieldaten*
+
 **Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Bereich und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
 
 **Einmal anlegen, mehrfach verwenden:** In der Gerätebibliothek stehen mitgelieferte und eigene Profile gemeinsam bereit. Hersteller-IODDs lassen sich importieren; im Profileditor können Geräteinformationen, Bilder und die Übersetzung der Rohdaten ergänzt und getestet werden. Anschließend lässt sich dasselbe Profil an mehreren Ports auswählen.

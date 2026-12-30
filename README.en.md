@@ -45,6 +45,10 @@ Routine measurement polling reads the devices. Manufacturer parameters selected 
 
 ## A look inside the IO-Link panel
 
+![Port overview of the IO-Link panel in dark mode: AL1350 master with connected sensors and the readings of the selected port](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
+
+*Port overview in dark mode with sample data (the panel is in German)*
+
 **Your installation at a glance:** The port overview shows the master at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, area and purpose on the right, together with process values, manufacturer parameters and backup functions.
 
 **Create once, reuse across ports:** The device library contains both bundled and custom profiles. Import manufacturer IODDs or use the profile editor to add device information, images and raw-data decoding, and test the result. The same profile can then be selected on multiple ports.
