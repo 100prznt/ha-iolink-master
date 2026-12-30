@@ -275,3 +275,15 @@ def test_failing_led_settings_do_not_affect_readings(coordinator_module):
     result = asyncio.run(c._async_update_data())
     assert result["1"]["values"]["pd_1"] == 0.22
     assert result["1"]["config_error"] is False
+
+
+def test_overview_leaves_out_everything_the_card_does_not_need(coordinator_module):
+    c, _ = instance(coordinator_module)
+    c.data = asyncio.run(c._async_update_data())
+    overview = c.overview()
+    assert set(overview) == {"entry_id", "name", "online", "diagnostics", "cloud", "lan_ports", "identity", "ports"}
+    assert set(overview["identity"]) == {"model", "ports", "firmware"}
+    port = overview["ports"]["1"]
+    assert set(port["identity"]) == {"status"}
+    assert not {"raw", "values", "assignment", "error"} & set(port)
+    assert port["connected"] == c.data["1"]["connected"]

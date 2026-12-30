@@ -21,6 +21,8 @@ from .const import (
 from .decoder import decode
 
 _LOGGER = logging.getLogger(__name__)
+# Everything the LEDs are derived from, see frontend/leds.js.
+OVERVIEW_PORT_KEYS = ("port", "mode", "pin2", "pin4", "pdout", "connected", "config_error", "profile")
 
 
 class IfmCoordinator(DataUpdateCoordinator):
@@ -197,6 +199,21 @@ class IfmCoordinator(DataUpdateCoordinator):
             "diagnostics": self.master_diagnostics,
             "cloud": self._cloud_enabled(),
             "lan_ports": self.entry.options.get("lan_ports", DEFAULT_LAN_PORTS),
+        }
+
+    def overview(self):
+        """What the dashboard card shows; unlike the snapshot it is not limited to administrators."""
+        snapshot = self.snapshot()
+        return {
+            **{key: snapshot[key] for key in ("entry_id", "name", "online", "diagnostics", "cloud", "lan_ports")},
+            "identity": {key: self.identity.get(key) for key in ("model", "ports", "firmware")},
+            "ports": {
+                port: {
+                    **{key: item[key] for key in OVERVIEW_PORT_KEYS},
+                    "identity": {"status": item["identity"].get("status")},
+                }
+                for port, item in snapshot["ports"].items()
+            },
         }
 
     def diagnostic(self, port=None):

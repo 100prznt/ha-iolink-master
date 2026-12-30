@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from homeassistant.components import panel_custom
+from homeassistant.components import frontend, panel_custom
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
@@ -41,6 +41,7 @@ async def async_setup(hass, config):
         module_url=f"{STATIC_URL}/panel.js?v={version}",
         require_admin=True,
     )
+    frontend.add_extra_js_url(hass, f"{STATIC_URL}/card.js?v={version}")  # dashboard card, no resource needed
     return True
 
 
