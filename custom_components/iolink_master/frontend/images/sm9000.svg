@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 432" width="820" height="432" role="img" aria-label="SM9000 flow sensor">
+  <title>SM9000 flow sensor</title>
+  <!-- Own simplified drawing, 4 units per mm, seen from above onto the display -->
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d868d"/><stop offset=".16" stop-color="#d9dde0"/><stop offset=".34" stop-color="#ffffff"/><stop offset=".52" stop-color="#b4bbc0"/><stop offset=".8" stop-color="#dde1e3"/><stop offset="1" stop-color="#757e85"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9399"/><stop offset=".1" stop-color="#c3c9cd"/><stop offset=".25" stop-color="#eef0f1"/><stop offset=".36" stop-color="#c0c6ca"/><stop offset=".64" stop-color="#b4bbc0"/><stop offset=".76" stop-color="#e6e9ea"/><stop offset=".9" stop-color="#b9bfc4"/><stop offset="1" stop-color="#7d868d"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset="1" stop-color="#c3c9cd"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9660f"/><stop offset=".12" stop-color="#f58423"/><stop offset=".88" stop-color="#f58423"/><stop offset="1" stop-color="#d9660f"/></linearGradient>
+    <g id="button"><circle r="9.5" fill="#8d959b"/><circle r="8" fill="#1c1a1a"/><circle cx="-2.4" cy="-2.6" r="2" fill="#6b7075"/></g>
+    <path id="digit" d="M2 1H16M2 33H16M2 17H8M10 17H16M1 3V15M1 19V31M17 3V15M17 19V31M9 4V15M9 19V30" fill="none" stroke="#5a2a20" stroke-width="2.4" stroke-linecap="round"/>
+  </defs>
+  <g id="process-connections">
+    <rect x="100" y="104" width="14" height="224" fill="#6f777d"/><rect x="708" y="104" width="14" height="224" fill="#6f777d"/>
+    <path d="M17 97H98L105 104V328L98 335H17L10 328V104Z" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><path d="M21.6 97V335M28.8 97V335M36.0 97V335M43.1 97V335M50.3 97V335M57.5 97V335M64.7 97V335M71.9 97V335M79.0 97V335M86.2 97V335M93.4 97V335" stroke="#5d656b" stroke-opacity=".55" stroke-width="2.6"/><path d="M21.6 97V335M28.8 97V335M36.0 97V335M43.1 97V335M50.3 97V335M57.5 97V335M64.7 97V335M71.9 97V335M79.0 97V335M86.2 97V335M93.4 97V335" transform="translate(2.4)" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/>
+    <path d="M724 97H803L810 104V328L803 335H724L717 328V104Z" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><path d="M728.5 97V335M735.5 97V335M742.5 97V335M749.5 97V335M756.5 97V335M763.5 97V335M770.5 97V335M777.5 97V335M784.5 97V335M791.5 97V335M798.5 97V335" stroke="#5d656b" stroke-opacity=".55" stroke-width="2.6"/><path d="M728.5 97V335M735.5 97V335M742.5 97V335M749.5 97V335M756.5 97V335M763.5 97V335M770.5 97V335M777.5 97V335M784.5 97V335M791.5 97V335M798.5 97V335" transform="translate(2.4)" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/>
+    <rect x="109" y="97" width="77" height="238" fill="#b9bfc4" stroke="#6f777d" stroke-width="1.5"/><rect x="109.8" y="109" width="75.4" height="95" fill="url(#face)"/><rect x="109.8" y="204" width="75.4" height="24" fill="#8d959b"/><rect x="109.8" y="228" width="75.4" height="95" fill="url(#face)"/><rect x="109.8" y="323" width="75.4" height="11" fill="#8d959b"/>
+    <rect x="636" y="97" width="77" height="238" fill="#b9bfc4" stroke="#6f777d" stroke-width="1.5"/><rect x="636.8" y="109" width="75.4" height="95" fill="url(#face)"/><rect x="636.8" y="204" width="75.4" height="24" fill="#8d959b"/><rect x="636.8" y="228" width="75.4" height="95" fill="url(#face)"/><rect x="636.8" y="323" width="75.4" height="11" fill="#8d959b"/>
+  </g>
+  <g id="housing" stroke="#6f777d" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M189 70H203V362H189L185 358V74Z" fill="url(#steel)"/>
+    <path d="M620 70H632Q636 70 636 74V358Q636 362 632 362H620Z" fill="url(#steel)"/>
+    <path d="M202 70Q203 62 210 62H234Q241 62 246 57L284 19V413L246 375Q241 370 234 370H210Q203 370 202 362Z" fill="url(#shell)"/>
+    <path d="M577 30H583Q587 30 591 34L616 55Q620 59 620 66V366Q620 373 616 377L591 398Q587 402 583 402H577Z" fill="url(#shell)"/>
+    <path d="M284 19Q290 13 302 13H562V419H302Q290 419 284 413Z" fill="url(#shell)"/>
+  </g>
+  <path d="M246 58V374M588 33V399" fill="none" stroke="#7d868d" stroke-opacity=".6" stroke-width="1.5"/>
+  <path id="front" d="M285 125Q292 117 304 117H560V315H304Q292 315 285 307Z" fill="#dfe3e5"/>
+  <path d="M285 155L304 157H560V277H304L285 279Z" fill="#aeb5ba"/>
+  <path d="M285 125Q292 117 304 117H560M285 307Q292 315 304 315H560M285 155L304 157H560M285 279L304 277H560" fill="none" stroke="#7d868d" stroke-opacity=".7" stroke-width="1.5"/>
+  <path id="seal" d="M560 13Q562 11 566 11Q572 11 574 18L577 30V402L574 414Q572 421 566 421Q562 421 560 419Z" fill="url(#ring)" stroke="#c65a0a" stroke-width="1.5"/>
+  <text x="422" y="80" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#5d656b">SM9000</text>
+  <g id="display"><rect x="325" y="187" width="118" height="58" rx="4" fill="#8d959b"/><rect x="328" y="190" width="112" height="52" rx="2" fill="#1d1211"/>
+    <path id="indicators" d="M335 195.5H433" fill="none" stroke="#4a4038" stroke-width="4" stroke-dasharray="6 7.14"/>
+    <g transform="translate(341 203) skewX(-6)"><use href="#digit"/><use href="#digit" x="25"/><use href="#digit" x="50"/><use href="#digit" x="75"/></g></g>
+  <g id="buttons"><rect x="480" y="187" width="26" height="58" rx="13" fill="none" stroke="#7a5c43" stroke-width="1.5"/><use href="#button" x="463" y="216"/><use href="#button" x="493" y="200"/><use href="#button" x="493" y="232"/><path d="M516 206L523 194 530 206ZM516 226H530L523 238Z" fill="#7a5c43"/></g>
+  <g id="screw"><ellipse cx="604" cy="216" rx="14" ry="28" fill="#8d959b"/><ellipse cx="604" cy="216" rx="12" ry="25" fill="url(#steel)"/><ellipse cx="604" cy="216" rx="6" ry="13" fill="#a9b0b6"/></g>
+  <g id="m12-plug"><ellipse cx="261" cy="216" rx="20" ry="33" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><path d="M236 194H256Q263 216 256 238H236Z" fill="url(#steel)" stroke="#6f777d"/>
+    <path d="M219 192H242Q250 216 242 240H219Z" fill="url(#steel)" stroke="#6f777d" stroke-width="1.5"/><path d="M229 193Q236 216 229 239M236 193Q243 216 236 239" fill="none" stroke="#5d656b" stroke-opacity=".6" stroke-width="2"/>
+    <ellipse cx="219" cy="216" rx="14" ry="24" fill="#c3c8cc" stroke="#6f777d" stroke-width="1.5"/><ellipse cx="219" cy="216" rx="10.5" ry="19" fill="#1c1a1a"/><g fill="#e8c15a"><ellipse cx="215" cy="209" rx="1.6" ry="2.6"/><ellipse cx="223" cy="209" rx="1.6" ry="2.6"/><ellipse cx="215" cy="223" rx="1.6" ry="2.6"/><ellipse cx="223" cy="223" rx="1.6" ry="2.6"/></g></g>
+</svg>

@@ -5,6 +5,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Verwendung | Quelle |
 |---|---|
 | Abbildungen AL1350 bis AL1353 | eigene, vereinfachte Vektorgrafiken (`al1350.svg` bis `al1353.svg`) ohne Herstellerlogo |
+| Abbildung SM9000 (`sm9000.svg`) | eigene, vereinfachte Vektorgrafik nach der Maßzeichnung im Datenblatt `SM9000-01`, ohne Herstellerlogo |
 | Logo der Integration (`brand/icon.png`, `frontend/images/logo.svg`) | eigene Zeichnung einer M12-Buchse, ohne Hersteller- oder IO-Link-Logo |
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
 | Symbole im Panel (Meldungen, Pfeile) | Material Design Icons, [Pictogrammers](https://pictogrammers.com/), Apache-Lizenz 2.0 |
