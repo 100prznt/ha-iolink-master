@@ -108,6 +108,14 @@ const assert = require('node:assert/strict');
   await page.getByRole('button',{name:'Portzuweisung speichern'}).click();
   assert((await download).suggestedFilename().includes('debug'));
   await page.setViewportSize({width:390,height:844});
+  // Long words have to break inside their card, with or without a hyphenation dictionary.
+  const overflowing=await page.evaluate(()=>{
+    const root=document.querySelector('iolink-master-panel').shadowRoot;const name=root.querySelector('.port-card .device-row strong');const before=name.textContent;
+    name.textContent='Hauptvolumenstromüberwachung';
+    const wide=[...root.querySelectorAll('.port-card')].filter(card=>card.scrollWidth>card.clientWidth).map(card=>card.dataset.port);
+    name.textContent=before;return wide;
+  });
+  if(overflowing.length)throw Error('Text leaves port card '+overflowing);
   await page.screenshot({path:'tmp/overview-mobile.png',fullPage:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);
