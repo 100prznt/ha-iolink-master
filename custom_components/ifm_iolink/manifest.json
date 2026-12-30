@@ -17,10 +17,10 @@
       "macaddress": "000201*"
     }
   ],
-  "documentation": "https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot",
+  "documentation": "https://github.com/100prznt/ha-iolink-master",
   "integration_type": "hub",
   "iot_class": "local_polling",
   "requirements": [],
-  "version": "0.9.0",
-  "issue_tracker": "https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/issues"
+  "version": "0.9.1",
+  "issue_tracker": "https://github.com/100prznt/ha-iolink-master/issues"
 }
