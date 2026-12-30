@@ -49,6 +49,9 @@ def ws(monkeypatch):
     api.require_admin = require_admin
     api.async_response = async_response
     monkeypatch.setitem(sys.modules, api.__name__, api)
+    devices = ModuleType("homeassistant.helpers.device_registry")
+    devices.async_get = lambda hass: hass.registry
+    monkeypatch.setitem(sys.modules, devices.__name__, devices)
     registry = ModuleType("homeassistant.helpers.entity_registry")
     registry.async_get = lambda hass: hass.registry
     monkeypatch.setitem(sys.modules, registry.__name__, registry)

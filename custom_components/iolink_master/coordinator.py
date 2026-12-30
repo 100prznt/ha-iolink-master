@@ -216,6 +216,32 @@ class IfmCoordinator(DataUpdateCoordinator):
             },
         }
 
+    def sensors(self):
+        """Assigned devices with their readings, for the dashboard cards of single sensors."""
+        result = []
+        for item in (self.data or {}).values():
+            profile = self.library.all.get(item["profile"])
+            if not profile:
+                continue
+            result.append(
+                {
+                    "entry_id": self.entry.entry_id,
+                    "master": self.entry.title,
+                    "online": self.last_update_success,
+                    **{key: item[key] for key in ("port", "profile", "connected", "error")},
+                    "name": item["assignment"].get("name") or f"{self.entry.title} · Port {item['port']}",
+                    "model": profile.get("model", ""),
+                    "fields": [
+                        {
+                            **{key: field.get(key) for key in ("key", "name", "type", "unit", "device_class")},
+                            "value": item["values"].get(field["key"]),
+                        }
+                        for field in profile["fields"]
+                    ],
+                }
+            )
+        return result
+
     def diagnostic(self, port=None):
         ports = [str(port)] if port is not None else list(self.samples)
         profile_ids = {(self.data or {}).get(key, {}).get("profile") for key in ports}

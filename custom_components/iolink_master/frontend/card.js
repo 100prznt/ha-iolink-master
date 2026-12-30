@@ -1,10 +1,10 @@
-// Dashboard card: the master with its LEDs and diagnostics, without the attached sensors.
+// Dashboard cards: the master with its LEDs and diagnostics, and the SM9000 flow sensor with its display.
 const BASE = '/iolink_master_static';
 // Loaded with the version of this file, a plain import could come outdated from the browser cache.
-const leds = import(`./leds.js${new URL(import.meta.url).search}`);
+const load = file => import(`./${file}${new URL(import.meta.url).search}`);
 const number = (value, digits, unit) => value == null ? '—' : `${new Intl.NumberFormat('de-DE',{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value)} ${unit}`;
 // [key, label, text, entity that opens on click]; the current is an attribute of the power sensor.
-const DIAGNOSTICS = [
+const MASTER_ROWS = [
   ['status','Status',d=>d.status==null?'—':d.status?`Störung (Code ${d.status})`:'OK','status'],
   ['temperature','Temperatur',d=>number(d.temperature,0,'°C'),'temperature'],
   ['voltage','Spannung',d=>number(d.voltage,1,'V'),'voltage'],
@@ -33,9 +33,67 @@ h2{margin:0;font-size:var(--ha-font-size-xl,20px);font-weight:500;line-height:1.
 .diagnostics b{font-weight:500}
 .diagnostics .ok{color:var(--success-color,#43a047)}
 .diagnostics .problem{color:var(--error-color,#db4437)}
+.body.wide{display:block}
+.sensor{position:relative;max-width:560px;margin:0 auto 12px}
+.sensor img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px #0004)}
+.sensor .next{position:absolute;left:38%;top:36%;width:30%;height:28%;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.sensor .next:focus-visible{outline:2px solid var(--primary-color,#009ac7)}
+.view{margin:0 0 8px;text-align:center;color:var(--secondary-text-color,#5e5e5e);font-size:var(--ha-font-size-s,12px)}
+.wide .diagnostics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));column-gap:12px;max-width:none}
+.wide .diagnostics button:last-child{border-bottom:1px solid var(--divider-color,#0000001f)}
 `;
 
-class IoLinkMasterCard extends HTMLElement {
+// What both cards have in common: they ask the integration every two seconds and draw the answer.
+class IoLinkCard extends HTMLElement {
+  constructor() { super(); this.attachShadow({mode:'open'}); this.config={}; }
+  setConfig(config) { this.config=config || {}; this.item=null; this.message=''; if(this.timer)this.refresh(); }
+  set hass(value) { this._hass=value; this.start(); }
+  connectedCallback() { this.start(); }
+  disconnectedCallback() { clearInterval(this.timer); this.timer=null; }
+  getGridOptions() { return {columns:12,min_columns:6,rows:'auto'}; }
+  start() {
+    if(this.timer || !this._hass || !this.isConnected)return;
+    this.timer=setInterval(()=>{if(!document.hidden)this.refresh();},2000); this.refresh();
+  }
+  async refresh() {
+    const config=this.config,{command,drawing}=this.constructor;
+    if(this.loading===config)return; this.loading=config;
+    let item,message='';
+    try {
+      this.drawing=await drawing;
+      item=this.select(await this._hass.callWS({type:`iolink_master/${command}`}),config);
+      message=this.explain(item);
+    } catch { message='Keine Verbindung zur IO-Link-Integration.'; }
+    if(this.loading===config)this.loading=null;
+    if(config!==this.config)return;
+    // Keep the picture while a device is missing, but switched off.
+    this.item=item || (this.item && {...this.item,online:false}); this.message=message; this.paint();
+  }
+  paint() {
+    const root=this.shadowRoot;
+    if(!root.querySelector('ha-card'))this.build();
+    const find=selector=>root.querySelector(selector);
+    find('.message').textContent=this.message; find('.message').hidden=!this.message;
+    this.draw(find);
+  }
+  // Rows: [key, label]; a click opens the entity of the row.
+  frame(styles, body, rows) {
+    // Add to what is there instead of replacing it: extensions such as card-mod put their own element in first.
+    this.shadowRoot.prepend(document.createRange().createContextualFragment(`<style>${STYLES}${styles || ''}</style><ha-card lang="de"><h2></h2><p class="subtitle"></p>${body(`<div class="diagnostics">${rows.map(([key,label])=>`<button type="button" data-key="${key}"><span>${label}</span><b></b></button>`).join('')}</div>`)}<p class="message" role="status"></p></ha-card>`));
+    rows.forEach(([key])=>{
+      this.shadowRoot.querySelector(`[data-key="${key}"]`).onclick=()=>this.dispatchEvent(new CustomEvent('hass-more-info',{bubbles:true,composed:true,detail:{entityId:this.entity(key)}}));
+    });
+  }
+  row(key, text, state) {
+    const row=this.shadowRoot.querySelector(`[data-key="${key}"]`),value=row.querySelector('b');
+    value.textContent=text; row.disabled=!this.entity(key);
+    value.classList.toggle('ok',state==='ok'); value.classList.toggle('problem',state==='problem');
+  }
+}
+
+class IoLinkMasterCard extends IoLinkCard {
+  static command = 'masters';
+  static drawing = load('leds.js');
   static getStubConfig() { return {}; }
   static getConfigForm() {
     const labels={entry_id:'Master',name:'Name'},helpers={entry_id:'Ohne Auswahl zeigt die Karte den ersten Master.',name:'Leer lassen für den Namen des Masters.'};
@@ -45,39 +103,13 @@ class IoLinkMasterCard extends HTMLElement {
       computeHelper:field=>helpers[field.name],
     };
   }
-  constructor() { super(); this.attachShadow({mode:'open'}); this.config={}; }
-  setConfig(config) { this.config=config || {}; this.master=null; this.message=''; if(this.timer)this.refresh(); }
-  set hass(value) { this._hass=value; this.start(); }
-  connectedCallback() { this.start(); }
-  disconnectedCallback() { clearInterval(this.timer); this.timer=null; }
-  getCardSize() { return this.master?.identity.ports===8?12:9; }
-  getGridOptions() { return {columns:12,min_columns:6,rows:'auto'}; }
-  start() {
-    if(this.timer || !this._hass || !this.isConnected)return;
-    this.timer=setInterval(()=>{if(!document.hidden)this.refresh();},2000); this.refresh();
-  }
-  async refresh() {
-    const config=this.config;
-    if(this.loading===config)return; this.loading=config;
-    let master,message='';
-    try {
-      this.leds=await leds;
-      const {masters}=await this._hass.callWS({type:'iolink_master/masters'});
-      master=config.entry_id?masters.find(item=>item.entry_id===config.entry_id):masters[0];
-      if(!master)message='Der Master wird geladen oder ist nicht erreichbar.';
-      else if(!master.online)message='Der Master ist nicht erreichbar.';
-    } catch { message='Keine Verbindung zur IO-Link-Integration.'; }
-    if(this.loading===config)this.loading=null;
-    if(config!==this.config)return;
-    // Keep the picture while a master is missing, but with its LEDs off.
-    this.master=master || (this.master && {...this.master,online:false}); this.message=message; this.paint();
-  }
-  paint() {
-    const root=this.shadowRoot,master=this.master;
-    if(!root.querySelector('ha-card'))this.build();
-    const find=selector=>root.querySelector(selector);
+  getCardSize() { return this.item?.identity.ports===8?12:9; }
+  select({masters}, config) { return config.entry_id?masters.find(item=>item.entry_id===config.entry_id):masters[0]; }
+  explain(master) { return !master?'Der Master wird geladen oder ist nicht erreichbar.':master.online?'':'Der Master ist nicht erreichbar.'; }
+  entity(key) { return this.item?.entities?.[MASTER_ROWS.find(row=>row[0]===key)[3]]; }
+  draw(find) {
+    const master=this.item;
     find('h2').textContent=this.config.name || master?.name || 'IO-Link Master';
-    find('.message').textContent=this.message; find('.message').hidden=!this.message;
     find('.subtitle').hidden=find('.body').hidden=!master;
     if(!master)return;
     const {model,ports,firmware}=master.identity;
@@ -85,29 +117,93 @@ class IoLinkMasterCard extends HTMLElement {
     const picture=find('img'),source=`${BASE}/images/${model.toLowerCase()}.svg`;
     if(picture.getAttribute('src')!==source){picture.src=source;picture.alt=`ifm ${model}`;find('.leds').setAttribute('viewBox',`0 0 240 ${ports===4?600:820}`);}
     // Only touch the LEDs on a change, otherwise their blinking would start over every time.
-    const shapes=this.leds.ledStates(master).map(this.leds.ledShape).join('');
+    const shapes=this.drawing.ledStates(master).map(this.drawing.ledShape).join('');
     if(this.shapes!==shapes){this.shapes=shapes;find('.leds').innerHTML=shapes;}
     const values=master.online?master.diagnostics || {}:{};
-    DIAGNOSTICS.forEach(([key,,text,entity])=>{
-      const row=find(`[data-key="${key}"]`),value=row.querySelector('b');
-      value.textContent=text(values); row.disabled=!master.entities?.[entity];
-      if(key==='status'){value.classList.toggle('ok',values.status===0);value.classList.toggle('problem',!!values.status);}
-    });
+    MASTER_ROWS.forEach(([key,,text])=>this.row(key,text(values),key!=='status'||values.status==null?'':values.status?'problem':'ok'));
   }
   build() {
-    // Add to what is there instead of replacing it: extensions such as card-mod put their own element in first.
-    this.shadowRoot.prepend(document.createRange().createContextualFragment(`<style>${STYLES}${this.leds?.LED_STYLES || ''}</style><ha-card lang="de"><h2></h2><p class="subtitle"></p><div class="body"><div class="master"><img alt=""><svg class="leds" aria-hidden="true"></svg></div><div class="diagnostics">${DIAGNOSTICS.map(([key,label])=>`<button type="button" data-key="${key}"><span>${label}</span><b></b></button>`).join('')}</div></div><p class="message" role="status"></p></ha-card>`));
-    DIAGNOSTICS.forEach(([key,,,entity])=>{
-      this.shadowRoot.querySelector(`[data-key="${key}"]`).onclick=()=>this.dispatchEvent(new CustomEvent('hass-more-info',{bubbles:true,composed:true,detail:{entityId:this.master.entities[entity]}}));
-    });
+    this.frame(this.drawing?.LED_STYLES,rows=>`<div class="body"><div class="master"><img alt=""><svg class="leds" aria-hidden="true"></svg></div>${rows}</div>`,MASTER_ROWS);
   }
 }
 
-if(!customElements.get('iolink-master-card')){
-  customElements.define('iolink-master-card',IoLinkMasterCard);
-  (window.customCards=window.customCards || []).push({
-    type:'iolink-master-card',name:'IO-Link Master',preview:true,
-    description:'Der Master mit seinen LEDs und Diagnosewerten',
-    documentationURL:'https://github.com/100prznt/ha-iolink-master#karte-für-dashboards',
-  });
+// What the display can show: [key, name, unit, decimals, indicator]
+const VIEWS = [
+  ['m3h','Durchfluss','m³/h',2,'m3h'],
+  ['lmin','Durchfluss','l/min',1,'lmin'],
+  ['total','Zählerstand','m³',1,'m3'],
+  ['temperature','Temperatur','°C',1,'c'],
+];
+const SM9000_ROWS = [['status','Status'],['flow','Durchfluss'],['total','Zähler'],['temperature','Temperatur'],['OUT1','OUT1'],['OUT2','OUT2']];
+const SM9000_CLASSES = {flow:'volume_flow_rate',total:'volume',temperature:'temperature'};
+
+class Sm9000Card extends IoLinkCard {
+  static command = 'sensors';
+  static drawing = load('display.js');
+  static getStubConfig() { return {}; }
+  static getConfigForm() {
+    const labels={device_id:'Sensor',name:'Name',display:'Display zeigt'};
+    const helpers={device_id:'Ohne Auswahl zeigt die Karte den ersten SM9000.',name:'Leer lassen für den Namen des Sensors.',display:'Ein Tipp auf das Display schaltet für 30 Sekunden weiter.'};
+    return {
+      schema:[
+        {name:'device_id',selector:{device:{filter:{integration:'iolink_master',model:'SM9000'}}}},
+        {name:'name',selector:{text:{}}},
+        {name:'display',selector:{select:{mode:'dropdown',options:VIEWS.map(([value,name,unit])=>({value,label:`${name} in ${unit}`}))}}},
+      ],
+      computeLabel:field=>labels[field.name],
+      computeHelper:field=>helpers[field.name],
+    };
+  }
+  getCardSize() { return 7; }
+  select({sensors}, config) { return sensors.find(item=>item.model==='SM9000'&&(!config.device_id||item.device_id===config.device_id)); }
+  explain(sensor) {
+    if(!sensor)return 'Kein SM9000 gefunden. Weise ihn in der IO-Link Übersicht einem Port zu.';
+    return !sensor.online?'Der Master ist nicht erreichbar.':!sensor.connected?'Der Sensor antwortet nicht.':sensor.error || '';
+  }
+  field(key) { return this.item?.fields.find(field=>SM9000_CLASSES[key]?field.device_class===SM9000_CLASSES[key]:field.name===key); }
+  entity(key) { return key==='status'?this.item?.connection:this.field(key)?.entity_id; }
+  view() {
+    const chosen=Date.now()<this.until?this.chosen:this.config.display;
+    return VIEWS.find(([key])=>key===chosen) || VIEWS[0];
+  }
+  next() {
+    this.chosen=VIEWS[(VIEWS.indexOf(this.view())+1)%VIEWS.length][0]; this.until=Date.now()+30000;
+    clearTimeout(this.back); this.back=setTimeout(()=>this.paint(),30050); this.paint();
+  }
+  draw(find) {
+    const sensor=this.item,on=!!(sensor?.online&&sensor.connected&&!sensor.error);
+    const value=key=>on?this.field(key)?.value ?? null:null;
+    const flow=value('flow'),litres=/^l\/min$/i.test(this.field('flow')?.unit || ''),total=value('total');
+    const cubic=flow==null?null:litres?flow*.06:flow;
+    find('h2').textContent=this.config.name || sensor?.name || 'SM9000';
+    find('.subtitle').textContent=['SM9000',sensor && `Port X0${sensor.port}`,sensor?.master].filter(Boolean).join(' · ');
+
+    const [key,name,unit,decimals,indicator]=this.view(),thousands=key==='total'&&total>=9999.5;
+    // The device resolves half a litre per minute.
+    const shown={m3h:cubic,lmin:flow==null?null:Math.round((litres?flow:flow/.06)*2)/2,total:thousands?total/1000:total,temperature:value('temperature')}[key];
+    const lit=[indicator,thousands&&'k',value('OUT1')&&'OUT1',value('OUT2')&&'OUT2'].filter(Boolean);
+    const text=on?this.drawing.displayText(shown,thousands?2:decimals):'';
+    find('.display').innerHTML=on?this.drawing.displayShapes(text,lit):'';
+    find('.view').textContent=on?`Display: ${name} in ${thousands?'1000 m³':unit}`:'Display aus';
+    find('.next').setAttribute('aria-label',on?`Display: ${name} ${text.replace('.',',')} ${thousands?'mal 1000 m³':unit}. Nächsten Wert anzeigen`:'Display aus');
+    find('.next').disabled=!on;
+
+    const output=state=>state==null?'—':state?'Aktiv':'Inaktiv',invalid=on&&[flow,total,value('temperature')].includes(null);
+    if(!sensor?.online)this.row('status','—');
+    else this.row('status',!sensor.connected?'Keine Verbindung':sensor.error?'Störung':invalid?'Messwert ungültig':'OK',on&&!invalid?'ok':'problem');
+    this.row('flow',number(flow,litres?1:2,litres?'l/min':'m³/h')); this.row('total',number(total,total>=1000?0:1,'m³')); this.row('temperature',number(value('temperature'),1,'°C'));
+    this.row('OUT1',output(value('OUT1'))); this.row('OUT2',output(value('OUT2')));
+  }
+  build() {
+    this.frame(this.drawing?.DISPLAY_STYLES,rows=>`<div class="body wide"><div class="sensor"><img src="${BASE}/images/sm9000.svg" width="820" height="432" alt="ifm SM9000"><svg class="display" viewBox="0 0 820 432" aria-hidden="true"></svg><button type="button" class="next"></button></div><p class="view"></p>${rows}</div>`,SM9000_ROWS);
+    this.shadowRoot.querySelector('.next').onclick=()=>this.next();
+  }
 }
+
+const register = (type, card, name, description) => {
+  if(customElements.get(type))return;
+  customElements.define(type,card);
+  (window.customCards=window.customCards || []).push({type,name,description,preview:true,documentationURL:'https://github.com/100prznt/ha-iolink-master#karten-für-dashboards'});
+};
+register('iolink-master-card',IoLinkMasterCard,'IO-Link Master','Der Master mit seinen LEDs und Diagnosewerten');
+register('iolink-sm9000-card',Sm9000Card,'IO-Link SM9000','Der Durchflusssensor SM9000 mit Live-Display und Diagnosewerten');

@@ -74,9 +74,35 @@ for model, count, identifier in [
         }
     )
 
+SM9000 = next(p for p in PROFILES if p["model"] == "SM9000")
+SM9000_VALUES = decode(SM9000, "4C9CD66403BD0109")
+sensors = [
+    {
+        "entry_id": "demo4",
+        "master": "Filteranlage",
+        "online": True,
+        "port": 1,
+        "profile": SM9000["id"],
+        "connected": True,
+        "error": None,
+        "name": "Hauptvolumenstrom",
+        "model": "SM9000",
+        "device_id": "demo-sm9000",
+        "connection": "binary_sensor.connection",
+        "fields": [
+            {
+                **{key: f.get(key) for key in ("key", "name", "type", "unit", "device_class")},
+                "value": SM9000_VALUES[f["key"]],
+                "entity_id": f"sensor.{f['key']}",
+            }
+            for f in SM9000["fields"]
+        ],
+    }
+]
+
 HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={areas:Object.fromEntries(['Garage','Heizungsraum','Technikraum'].map(name=>[name.toLowerCase(),{area_id:name.toLowerCase(),name}])),callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
-CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const entry_id of [undefined,'demo8']){const card=document.createElement('iolink-master-card');card.setConfig({type:'custom:iolink-master-card',entry_id});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
+CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card,iolink-sm9000-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const [type,config] of [['iolink-master-card',{}],['iolink-master-card',{entry_id:'demo8'}],['iolink-sm9000-card',{}]]){const card=document.createElement(type);card.setConfig({type:`custom:${type}`,...config});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -115,6 +141,8 @@ class Handler(BaseHTTPRequestHandler):
                 entities = {"voltage": "sensor.voltage", "power": "sensor.power", "temperature": "sensor.temperature"}
                 entities["status"] = "binary_sensor.status"
                 result = {"masters": [{**m, "entities": entities} for m in masters]}
+            elif command == "sensors":
+                result = {"sensors": sensors}
             elif command == "test_profile":
                 result = decode(validate_profile(msg["profile"]), msg["raw"])
             elif command == "import_iodd":
