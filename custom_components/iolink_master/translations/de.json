@@ -11,7 +11,7 @@
       },
       "manual": {
         "title": "Mit dem Master verbinden",
-        "description": "AL1350 (4 Ports) oder AL1352 (8 Ports). Nach dem Einrichten steht die Portzuweisung in der Seitenleiste unter IO-Link bereit.",
+        "description": "AL1350/AL1351 (4 Ports) oder AL1352/AL1353 (8 Ports). Nach dem Einrichten steht die Portzuweisung in der Seitenleiste unter IO-Link bereit.",
         "data": {
           "url": "IoT-Adresse (http:// oder https://)",
           "name": "Name des Masters",

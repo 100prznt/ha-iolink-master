@@ -11,8 +11,8 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from custom_components.ifm_iolink.api import IfmError
-from custom_components.ifm_iolink.const import port_path
+from custom_components.iolink_master.api import IfmError
+from custom_components.iolink_master.const import port_path
 
 
 @pytest.fixture
@@ -37,14 +37,14 @@ def coordinator_module(monkeypatch):
     dt = ModuleType("homeassistant.util.dt")
     dt.utcnow = lambda: datetime.now(timezone.utc)
     monkeypatch.setitem(sys.modules, dt.__name__, dt)
-    sys.modules.pop("custom_components.ifm_iolink.coordinator", None)
-    yield importlib.import_module("custom_components.ifm_iolink.coordinator")
-    sys.modules.pop("custom_components.ifm_iolink.coordinator", None)
+    sys.modules.pop("custom_components.iolink_master.coordinator", None)
+    yield importlib.import_module("custom_components.iolink_master.coordinator")
+    sys.modules.pop("custom_components.iolink_master.coordinator", None)
 
 
 def instance(module, condition_value=0):
     profile = json.loads(
-        (Path(__file__).parents[1] / "custom_components/ifm_iolink/profiles/pn7096.json").read_text(encoding="utf-8")
+        (Path(__file__).parents[1] / "custom_components/iolink_master/profiles/pn7096.json").read_text(encoding="utf-8")
     )
     profile["conditions"] = [{"index": 64, "value": 0}]
     library = SimpleNamespace(all={"pn7096": profile}, suggest=lambda identity: ["pn7096"])

@@ -11,7 +11,7 @@
       },
       "manual": {
         "title": "Connect to the master",
-        "description": "AL1350 (4 ports) or AL1352 (8 ports). Assign devices in the IO-Link sidebar panel after setup.",
+        "description": "AL1350/AL1351 (4 ports) or AL1352/AL1353 (8 ports). Assign devices in the IO-Link sidebar panel after setup.",
         "data": {
           "url": "IoT address (http:// or https://)",
           "name": "Master name",

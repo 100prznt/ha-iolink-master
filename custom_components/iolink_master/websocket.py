@@ -56,7 +56,7 @@ def coordinator_for(hass, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/snapshot", vol.Optional("include_profiles", default=True): bool}
+    {vol.Required("type"): "iolink_master/snapshot", vol.Optional("include_profiles", default=True): bool}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -74,7 +74,7 @@ async def snapshot(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/assign",
+        vol.Required("type"): "iolink_master/assign",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("profile"): str,
@@ -96,6 +96,8 @@ async def assign(hass, connection, message):
             if len(message[name]) > 500:
                 raise ValueError("Metadaten dürfen höchstens 500 Zeichen enthalten")
         current = coordinator.entry.options.get("ports", {}).get(str(message["port"]), {})
+        from .areas import sync_area
+
         # Selected parameter entities are profile-specific; drop them if the profile changes.
         entities = current.get("entities", []) if current.get("profile") == message["profile"] else []
         ports = {
@@ -107,6 +109,13 @@ async def assign(hass, connection, message):
             },
         }
         hass.config_entries.async_update_entry(coordinator.entry, options={**coordinator.entry.options, "ports": ports})
+        sync_area(
+            hass,
+            coordinator.identity["serial"],
+            message["port"],
+            current.get("location", ""),
+            message["location"].strip(),
+        )
         connection.send_result(message["id"], {"saved": True})
     except ValueError as err:
         connection.send_error(message["id"], "invalid_input", str(err))
@@ -114,7 +123,7 @@ async def assign(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/set_parameter_entities",
+        vol.Required("type"): "iolink_master/set_parameter_entities",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("indices"): [int],
@@ -143,7 +152,7 @@ async def set_parameter_entities(hass, connection, message):
         connection.send_error(message["id"], "invalid_input", str(err))
 
 
-@websocket_api.websocket_command({vol.Required("type"): "ifm_iolink/save_profile", vol.Required("profile"): dict})
+@websocket_api.websocket_command({vol.Required("type"): "iolink_master/save_profile", vol.Required("profile"): dict})
 @websocket_api.require_admin
 @websocket_api.async_response
 async def save_profile(hass, connection, message):
@@ -160,7 +169,7 @@ async def save_profile(hass, connection, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/import_iodd", vol.Required("content"): str, vol.Required("filename"): str}
+    {vol.Required("type"): "iolink_master/import_iodd", vol.Required("content"): str, vol.Required("filename"): str}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -177,7 +186,7 @@ async def import_profile(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/read_parameter",
+        vol.Required("type"): "iolink_master/read_parameter",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("index"): int,
@@ -203,7 +212,7 @@ async def read_parameter(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/send_command",
+        vol.Required("type"): "iolink_master/send_command",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("index"): int,
@@ -240,7 +249,7 @@ async def send_command(hass, connection, message):
         connection.send_error(message["id"], "command_failed", str(err))
 
 
-@websocket_api.websocket_command({vol.Required("type"): "ifm_iolink/delete_profile", vol.Required("profile_id"): str})
+@websocket_api.websocket_command({vol.Required("type"): "iolink_master/delete_profile", vol.Required("profile_id"): str})
 @websocket_api.require_admin
 @websocket_api.async_response
 async def delete_profile(hass, connection, message):
@@ -258,7 +267,7 @@ async def delete_profile(hass, connection, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/debug", vol.Required("entry_id"): str, vol.Required("port"): int}
+    {vol.Required("type"): "iolink_master/debug", vol.Required("entry_id"): str, vol.Required("port"): int}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -284,7 +293,7 @@ async def debug(hass, connection, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/test_profile", vol.Required("profile"): dict, vol.Required("raw"): str}
+    {vol.Required("type"): "iolink_master/test_profile", vol.Required("profile"): dict, vol.Required("raw"): str}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -304,7 +313,7 @@ def entry_for(hass, entry_id):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/rename_master", vol.Required("entry_id"): str, vol.Required("name"): str}
+    {vol.Required("type"): "iolink_master/rename_master", vol.Required("entry_id"): str, vol.Required("name"): str}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -327,7 +336,7 @@ async def rename_master(hass, connection, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/delete_master", vol.Required("entry_id"): str, vol.Required("confirm_name"): str}
+    {vol.Required("type"): "iolink_master/delete_master", vol.Required("entry_id"): str, vol.Required("confirm_name"): str}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -346,7 +355,7 @@ async def delete_master(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/read_parameters",
+        vol.Required("type"): "iolink_master/read_parameters",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Optional("save", default=False): bool,
@@ -378,7 +387,7 @@ async def read_parameters(hass, connection, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/get_parameter_backup", vol.Required("entry_id"): str, vol.Required("port"): int}
+    {vol.Required("type"): "iolink_master/get_parameter_backup", vol.Required("entry_id"): str, vol.Required("port"): int}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -395,7 +404,7 @@ async def get_parameter_backup(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/preview_restore",
+        vol.Required("type"): "iolink_master/preview_restore",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Optional("backup"): dict,
@@ -449,7 +458,7 @@ async def preview_restore(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/restore_parameters",
+        vol.Required("type"): "iolink_master/restore_parameters",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("token"): str,
@@ -499,7 +508,7 @@ async def restore_parameters(hass, connection, message):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "ifm_iolink/get_restore_report", vol.Required("entry_id"): str, vol.Required("port"): int}
+    {vol.Required("type"): "iolink_master/get_restore_report", vol.Required("entry_id"): str, vol.Required("port"): int}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -514,7 +523,7 @@ async def get_restore_report(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/preview_port_mode",
+        vol.Required("type"): "iolink_master/preview_port_mode",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("target_mode"): int,
@@ -552,7 +561,7 @@ async def preview_port_mode(hass, connection, message):
 
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "ifm_iolink/set_port_mode",
+        vol.Required("type"): "iolink_master/set_port_mode",
         vol.Required("entry_id"): str,
         vol.Required("port"): int,
         vol.Required("token"): str,

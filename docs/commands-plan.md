@@ -99,7 +99,7 @@ frisch prüfen“ ist **nicht** Teil dieses Plans, sondern als offener Punkt in
   `collect_parameters` in `parameters.py`:
   ```python
   @websocket_api.websocket_command({
-      vol.Required("type"): "ifm_iolink/send_command",
+      vol.Required("type"): "iolink_master/send_command",
       vol.Required("entry_id"): str,
       vol.Required("port"): int,
       vol.Required("index"): int,

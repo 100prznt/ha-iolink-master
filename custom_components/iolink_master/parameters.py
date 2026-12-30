@@ -113,6 +113,15 @@ class ParameterBackups:
             await self.store.async_save(updated)
             self.data = updated
 
+    async def move(self, old_id, new_id):
+        async with self.lock:
+            for store, name in ((self.store, "data"), (self.audit_store, "reports")):
+                current = getattr(self, name)
+                if old_id in current:
+                    updated = {new_id if key == old_id else key: value for key, value in current.items()}
+                    await store.async_save(updated)
+                    setattr(self, name, updated)
+
     async def remove(self, entry_id):
         async with self.lock:
             updated = {key: value for key, value in self.data.items() if key != entry_id}

@@ -189,5 +189,5 @@ class IfmCoordinator(DataUpdateCoordinator):
                 for key in ports
             },
             "profiles": profiles,
-            "instructions": "Erstelle ein JSON-Geräteprofil für ifm_iolink nach docs/device-profiles.md. Verwende IODD/Herstellerdokumentation für Bytepositionen, Vorzeichen, Einheiten und Skalierungen. Rohdaten allein beweisen keine Einheit. Keine ausführbaren Skripte. Prüfe mindestens zwei Werte gegen Display/Referenz. Profil-ID beginnt mit custom_.",
+            "instructions": "Erstelle ein JSON-Geräteprofil für iolink_master nach docs/device-profiles.md. Verwende IODD/Herstellerdokumentation für Bytepositionen, Vorzeichen, Einheiten und Skalierungen. Rohdaten allein beweisen keine Einheit. Keine ausführbaren Skripte. Prüfe mindestens zwei Werte gegen Display/Referenz. Profil-ID beginnt mit custom_.",
         }

@@ -6,8 +6,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from custom_components.ifm_iolink.api import IfmError
-from custom_components.ifm_iolink.parameters import ParameterBackups, collect_parameters
+from custom_components.iolink_master.api import IfmError
+from custom_components.iolink_master.parameters import ParameterBackups, collect_parameters
 
 
 def coordinator(failing=False, swapped=False):

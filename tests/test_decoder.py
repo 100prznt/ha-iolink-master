@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from custom_components.ifm_iolink.decoder import (
+from custom_components.iolink_master.decoder import (
     decode,
     encode_command,
     encode_parameter,
@@ -19,11 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def profile(name):
-    return json.loads((ROOT / "custom_components/ifm_iolink/profiles" / (name + ".json")).read_text(encoding="utf-8"))
+    return json.loads((ROOT / "custom_components/iolink_master/profiles" / (name + ".json")).read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize(
-    "path", sorted((ROOT / "custom_components/ifm_iolink/profiles").glob("*.json")), ids=lambda p: p.stem
+    "path", sorted((ROOT / "custom_components/iolink_master/profiles").glob("*.json")), ids=lambda p: p.stem
 )
 def test_shipped_profiles_validate(path):
     validate_profile(json.loads(path.read_text(encoding="utf-8")))

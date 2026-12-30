@@ -6,6 +6,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-package = types.ModuleType("custom_components.ifm_iolink")
-package.__path__ = [str(ROOT / "custom_components/ifm_iolink")]
+package = types.ModuleType("custom_components.iolink_master")
+package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package

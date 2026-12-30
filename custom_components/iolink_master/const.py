@@ -1,9 +1,9 @@
 """Constants for the local IO-Link integration."""
 
-DOMAIN = "ifm_iolink"
-MODELS = {"AL1350": 4, "AL1352": 8}
+DOMAIN = "iolink_master"
+MODELS = {"AL1350": 4, "AL1351": 4, "AL1352": 8, "AL1353": 8}
 PLATFORMS = ["sensor", "binary_sensor", "number", "select", "switch"]
-STATIC_URL = "/ifm_iolink_static"
+STATIC_URL = "/iolink_master_static"
 DEFAULT_INTERVAL = 2
 PORT_PROPERTIES = ("productname", "vendorid", "deviceid", "serial", "status", "applicationspecifictag")
 MASTER_DIAGNOSTIC_PATHS = (

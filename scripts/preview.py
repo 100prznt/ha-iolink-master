@@ -11,19 +11,25 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-package = types.ModuleType("custom_components.ifm_iolink")
-package.__path__ = [str(ROOT / "custom_components/ifm_iolink")]
+package = types.ModuleType("custom_components.iolink_master")
+package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package
-from custom_components.ifm_iolink.decoder import decode, validate_profile
-from custom_components.ifm_iolink.iodd import import_iodd
+from custom_components.iolink_master.decoder import decode, validate_profile
+from custom_components.iolink_master.iodd import import_iodd
+from custom_components.iolink_master.version import installed_version
 
-ASSETS = ROOT / "custom_components/ifm_iolink/frontend"
+ASSETS = ROOT / "custom_components/iolink_master/frontend"
 PROFILES = [json.loads(p.read_text(encoding="utf-8")) for p in (ASSETS.parent / "profiles").glob("*.json")]
 masters = []
 backups = {}
 restore_plans = {}
 restore_reports = {}
-for model, count, identifier in [("AL1350", 4, "demo4"), ("AL1352", 8, "demo8")]:
+for model, count, identifier in [
+    ("AL1350", 4, "demo4"),
+    ("AL1352", 8, "demo8"),
+    ("AL1351", 4, "demo4grey"),
+    ("AL1353", 8, "demo8grey"),
+]:
     ports = {}
     for port in range(1, count + 1):
         profile_id = "badu_flowsonic_plus" if port == 1 else "pn7096" if port in (2, 4) else "unknown"
@@ -62,7 +68,7 @@ for model, count, identifier in [("AL1350", 4, "demo4"), ("AL1352", 8, "demo8")]
         }
     )
 
-HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><ifm-iolink-panel></ifm-iolink-panel><script type="module">import '/ifm_iolink_static/panel.js';document.querySelector('ifm-iolink-panel').hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
+HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={areas:Object.fromEntries(['Garage','Heizungsraum','Technikraum'].map(name=>[name.toLowerCase(),{area_id:name.toLowerCase(),name}])),callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -76,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             return self.send(HTML, "text/html; charset=utf-8")
-        relative = unquote(self.path.split("?", 1)[0]).removeprefix("/ifm_iolink_static/")
+        relative = unquote(self.path.split("?", 1)[0]).removeprefix("/iolink_master_static/")
         path = (ASSETS / relative).resolve()
         if not path.is_relative_to(ASSETS.resolve()) or not path.is_file():
             return self.send(b"not found", status=404)
@@ -94,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             command = msg["type"].split("/")[-1]
             result = {}
             if command == "snapshot":
-                result = {"masters": masters, "profiles": PROFILES}
+                result = {"masters": masters, "profiles": PROFILES, "version": installed_version()}
             elif command == "test_profile":
                 result = decode(validate_profile(msg["profile"]), msg["raw"])
             elif command == "import_iodd":
@@ -177,6 +183,9 @@ class Handler(BaseHTTPRequestHandler):
                 }
                 if msg.get("save"):
                     backups[(msg["entry_id"], msg["port"])] = result
+            elif command == "set_parameter_entities":
+                master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
+                master["ports"][str(msg["port"])]["assignment"]["entities"] = msg["indices"]
             elif command == "assign":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 port = master["ports"][str(msg["port"])]

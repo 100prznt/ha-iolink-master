@@ -49,7 +49,10 @@ def ws(monkeypatch):
     api.require_admin = require_admin
     api.async_response = async_response
     monkeypatch.setitem(sys.modules, api.__name__, api)
-    name = "custom_components.ifm_iolink.websocket"
+    areas = ModuleType("custom_components.iolink_master.areas")
+    areas.sync_area = lambda *args: None  # covered against a real core in tests_ha
+    monkeypatch.setitem(sys.modules, areas.__name__, areas)
+    name = "custom_components.iolink_master.websocket"
     sys.modules.pop(name, None)
     yield importlib.import_module(name)
     sys.modules.pop(name, None)
@@ -64,7 +67,7 @@ def test_existing_masters_load_in_panel(ws, include_profiles):
     hass = SimpleNamespace(
         tasks=[],
         data={
-            "ifm_iolink": {
+            "iolink_master": {
                 "library": library,
                 "coordinators": {m["entry_id"]: SimpleNamespace(snapshot=lambda m=m: m) for m in masters},
             }
@@ -72,7 +75,7 @@ def test_existing_masters_load_in_panel(ws, include_profiles):
     )
 
     async def run():
-        message = ws.snapshot.schema({"id": 1, "type": "ifm_iolink/snapshot", "include_profiles": include_profiles})
+        message = ws.snapshot.schema({"id": 1, "type": "iolink_master/snapshot", "include_profiles": include_profiles})
         ws.snapshot(hass, connection, message)
         await asyncio.gather(*hass.tasks)
 
@@ -122,7 +125,7 @@ def test_commands_reject_non_admin_before_scheduling(ws, name, user):
 
 @pytest.mark.parametrize(
     "domain,confirmation,expected",
-    [("other", "Master", False), ("ifm_iolink", "wrong", False), ("ifm_iolink", "Master", True)],
+    [("other", "Master", False), ("iolink_master", "wrong", False), ("iolink_master", "Master", True)],
 )
 def test_delete_targets_only_confirmed_iolink_entry(ws, domain, confirmation, expected):
     from unittest.mock import AsyncMock
@@ -132,7 +135,7 @@ def test_delete_targets_only_confirmed_iolink_entry(ws, domain, confirmation, ex
     hass = SimpleNamespace(
         tasks=[],
         config_entries=SimpleNamespace(async_get_entry=lambda _: entry, async_remove=removed),
-        data={"ifm_iolink": {"coordinators": {"selected": object(), "other": object()}}},
+        data={"iolink_master": {"coordinators": {"selected": object(), "other": object()}}},
     )
     results, errors = [], []
     connection = SimpleNamespace(
@@ -148,7 +151,7 @@ def test_delete_targets_only_confirmed_iolink_entry(ws, domain, confirmation, ex
     asyncio.run(run())
     assert bool(results) == expected
     assert bool(errors) != expected
-    assert "other" in hass.data["ifm_iolink"]["coordinators"]
+    assert "other" in hass.data["iolink_master"]["coordinators"]
     if expected:
         removed.assert_awaited_once_with("selected")
     else:
@@ -170,7 +173,7 @@ def test_restore_confirmation_bound_to_preview(ws, monkeypatch, issue):
     }
     backups = SimpleNamespace(busy=set(), plans={"token": saved})
     hass = SimpleNamespace(
-        tasks=[], data={"ifm_iolink": {"parameter_backups": backups, "coordinators": {"entry": coordinator}}}
+        tasks=[], data={"iolink_master": {"parameter_backups": backups, "coordinators": {"entry": coordinator}}}
     )
     connection = SimpleNamespace(
         user=SimpleNamespace(is_admin=True, id="admin"),
@@ -214,12 +217,12 @@ def test_assign_preserves_entities_for_same_profile_and_resets_on_change(ws):
         options={"ports": {"1": {"profile": "profA", "name": "", "location": "", "purpose": "", "entities": [10, 20]}}}
     )
     coordinator = SimpleNamespace(
-        entry=entry, identity={"ports": 4}, library=SimpleNamespace(all={"profA": {}, "profB": {}})
+        entry=entry, identity={"ports": 4, "serial": "123"}, library=SimpleNamespace(all={"profA": {}, "profB": {}})
     )
     updates = []
     hass = SimpleNamespace(
         tasks=[],
-        data={"ifm_iolink": {"coordinators": {"entry1": coordinator}, "parameter_backups": SimpleNamespace(busy=set())}},
+        data={"iolink_master": {"coordinators": {"entry1": coordinator}, "parameter_backups": SimpleNamespace(busy=set())}},
         config_entries=SimpleNamespace(async_update_entry=lambda entry, options: updates.append(options)),
     )
     connection = SimpleNamespace(user=SimpleNamespace(is_admin=True), send_result=lambda *a: None, send_error=lambda *a: None)
@@ -246,11 +249,11 @@ def test_assign_preserves_port_mode_set_by_a_previous_mode_change(ws):
     entry = SimpleNamespace(
         options={"ports": {"1": {"profile": "unknown", "name": "", "location": "", "purpose": "", "mode": 2}}}
     )
-    coordinator = SimpleNamespace(entry=entry, identity={"ports": 4}, library=SimpleNamespace(all={}))
+    coordinator = SimpleNamespace(entry=entry, identity={"ports": 4, "serial": "123"}, library=SimpleNamespace(all={}))
     updates = []
     hass = SimpleNamespace(
         tasks=[],
-        data={"ifm_iolink": {"coordinators": {"entry1": coordinator}, "parameter_backups": SimpleNamespace(busy=set())}},
+        data={"iolink_master": {"coordinators": {"entry1": coordinator}, "parameter_backups": SimpleNamespace(busy=set())}},
         config_entries=SimpleNamespace(async_update_entry=lambda entry, options: updates.append(options)),
     )
     connection = SimpleNamespace(user=SimpleNamespace(is_admin=True), send_result=lambda *a: None, send_error=lambda *a: None)
@@ -300,7 +303,7 @@ def test_preview_port_mode_then_set_port_mode_updates_entry_options(ws):
     hass = SimpleNamespace(
         tasks=[],
         data={
-            "ifm_iolink": {
+            "iolink_master": {
                 "coordinators": {"entry1": coordinator},
                 "parameter_backups": SimpleNamespace(busy=set(), plans={}),
             }
@@ -330,7 +333,7 @@ def test_preview_port_mode_then_set_port_mode_updates_entry_options(ws):
     assert saved["mode"] == 2
     assert saved["profile"] == "unknown"  # a DO port cannot decode IO-Link process data
     assert saved["name"] == "Sensor"  # unrelated metadata is preserved
-    assert not hass.data["ifm_iolink"]["parameter_backups"].plans  # single-use token
+    assert not hass.data["iolink_master"]["parameter_backups"].plans  # single-use token
 
 
 @pytest.mark.parametrize("target_mode", [0, 1])
@@ -360,7 +363,7 @@ def test_set_port_mode_resets_profile_for_di_and_disabled_too(ws, target_mode):
     hass = SimpleNamespace(
         tasks=[],
         data={
-            "ifm_iolink": {
+            "iolink_master": {
                 "coordinators": {"entry1": coordinator},
                 "parameter_backups": SimpleNamespace(busy=set(), plans={}),
             }
@@ -405,7 +408,7 @@ def test_port_mode_and_restore_tokens_are_not_interchangeable(ws):
         },
     )
     hass = SimpleNamespace(
-        tasks=[], data={"ifm_iolink": {"parameter_backups": backups, "coordinators": {"entry": coordinator}}}
+        tasks=[], data={"iolink_master": {"parameter_backups": backups, "coordinators": {"entry": coordinator}}}
     )
     errors = []
     connection = SimpleNamespace(
@@ -428,7 +431,7 @@ def test_set_parameter_entities_validates_indices_against_profile(ws):
     updates = []
     hass = SimpleNamespace(
         tasks=[],
-        data={"ifm_iolink": {"coordinators": {"entry1": coordinator}}},
+        data={"iolink_master": {"coordinators": {"entry1": coordinator}}},
         config_entries=SimpleNamespace(async_update_entry=lambda entry, options: updates.append(options)),
     )
     results, errors = [], []
@@ -485,7 +488,7 @@ def _command_coordinator(*, connected=True, identity_vendorid=310, identity_devi
 
 
 def _run_send_command(ws, coordinator, index=2, value=208, port=1):
-    hass = SimpleNamespace(tasks=[], data={"ifm_iolink": {"coordinators": {"entry1": coordinator}}})
+    hass = SimpleNamespace(tasks=[], data={"iolink_master": {"coordinators": {"entry1": coordinator}}})
     results, errors = [], []
     connection = SimpleNamespace(
         user=SimpleNamespace(is_admin=True),

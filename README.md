@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.9.1-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/iolink_master/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
@@ -13,9 +13,9 @@
 
 > **Eigenständige Weiterentwicklung.** Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt – siehe [Änderungen gegenüber dem Original](#änderungen-gegenüber-dem-original).
 
-Die Integration **IO-Link Master** verbindet die ifm-Master **AL1350 und AL1352 mit IoT Core** direkt mit Home Assistant. Druck, Durchfluss, Temperatur und Gerätezustände werden zu nutzbaren Entitäten für Dashboards, Verläufe und eigene Automationen – ohne Cloud, MQTT-Broker oder Node-RED als Zwischenstation.
+Die Integration **IO-Link Master** verbindet die ifm-Master **AL1350, AL1351, AL1352 und AL1353 mit IoT Core** direkt mit Home Assistant. Druck, Durchfluss, Temperatur und Gerätezustände werden zu nutzbaren Entitäten für Dashboards, Verläufe und eigene Automationen – ohne Cloud, MQTT-Broker oder Node-RED als Zwischenstation.
 
-Im grafischen IO-Link-Panel steht der Master in der Mitte. Seine Ports führen zu den angeschlossenen Geräten mit Bild, Bezeichnung, Standort, Verwendungszweck und Live-Messwerten. Eine gemeinsame Gerätebibliothek, IODD-Import und Parametersicherungen machen aus einzelnen Sensoren eine übersichtliche Anlage.
+Im grafischen IO-Link-Panel steht der Master in der Mitte. Seine Ports führen zu den angeschlossenen Geräten mit Bild, Bezeichnung, Bereich, Verwendungszweck und Live-Messwerten. Eine gemeinsame Gerätebibliothek, IODD-Import und Parametersicherungen machen aus einzelnen Sensoren eine übersichtliche Anlage.
 
 **Ursprünglich von [JS-DE-Tech](https://github.com/JS-DE-Tech) für eine reale Pool-, Heizungs- und Druckluftinstallation entwickelt.**
 
@@ -27,7 +27,7 @@ Im grafischen IO-Link-Panel steht der Master in der Mitte. Seine Ports führen z
 Gegenüber dem Original-Projekt von JS-DE-Tech ergänzt dieses Projekt bisher:
 
 - **Parameter als Home-Assistant-Entity (ab 0.2.0):** Herstellerparameter lassen sich in der Parameterliste je Port gezielt auswählen und als eigene Entity anlegen – als `sensor` (nur lesend) oder, bei schreibbaren Ganzzahlparametern, als `number` (freier Wertebereich) oder `select` (feste Werteliste, z. B. Prozentstufen), jeweils auch aus Home Assistant heraus setzbar. Alle drei werden unabhängig vom schnellen Prozessdaten-Poll gelesen: beim Hinzufügen, nach jeder Änderung und stündlich. Details unter [Parameter als Home-Assistant-Entity](docs/device-profiles.md#parameter-als-home-assistant-entity).
-- **Master-Diagnose als Entity (ab 0.3.0):** Versorgungsspannung, Leistungsaufnahme (aus Spannung × Strom berechnet, da der Master selbst keinen Leistungswert liefert), Temperatur und Supervision-Status des Masters (AL1350/AL1352 selbst, nicht der angeschlossenen Sensoren) stehen als eigene `sensor`- bzw. `binary_sensor`-Entität zur Verfügung und werden zusätzlich als Kennzahl auf der Portübersicht angezeigt.
+- **Master-Diagnose als Entity (ab 0.3.0):** Versorgungsspannung, Leistungsaufnahme (aus Spannung × Strom berechnet, da der Master selbst keinen Leistungswert liefert), Temperatur und Supervision-Status des Masters (AL1350 bis AL1353 selbst, nicht der angeschlossenen Sensoren) stehen als eigene `sensor`- bzw. `binary_sensor`-Entität zur Verfügung und werden zusätzlich als Kennzahl auf der Portübersicht angezeigt.
 - **Digitaleingang Pin 2 als Entity (ab 0.4.0):** Pin 2 jedes IO-Link-Ports ist hardwareseitig immer ein digitaler Eingang, unabhängig vom Portmodus oder einem zugewiesenen Geräteprofil. Steht ab sofort als eigene `binary_sensor`-Entität je Port zur Verfügung und wird zusätzlich im IO-Link-Panel angezeigt.
 - **Portmodus-Umschaltung für Pin 4 (ab 0.5.0):** Pin 4 (C/Q) jedes Ports lässt sich im IO-Link-Panel zwischen IO-Link-Kommunikation und Digitalausgang umschalten – mit geprüfter Vorschau und Bestätigung, analog zur Parameter-Wiederherstellung, da ein Wechsel einen ggf. angeschlossenen IO-Link-Sensor vom Port trennt. Ein Port im DO-Modus bekommt zusätzlich eine eigene `switch`-Entität für den reinen Ausgangszustand (an/aus) – automatisierbar wie jede andere Home-Assistant-Entity.
 - **Versionsanzeige (ab 0.6.0):** Der Footer der Portübersicht zeigt die installierte Version. Für Update-Benachrichtigungen selbst ist bewusst kein eigener Mechanismus eingebaut – das übernimmt HACS bereits über seine eigene `update`-Entity (sichtbar unter Einstellungen → Geräte & Dienste bzw. der Updates-Übersicht), sobald für dieses Repository Releases gepflegt werden.
@@ -43,7 +43,7 @@ Gegenüber dem Original-Projekt von JS-DE-Tech ergänzt dieses Projekt bisher:
 | **Master finden und einrichten** | DHCP-Erkennung, Suche in einem angegebenen privaten IPv4-Netz oder manuelle IoT-Adresse. Modell und Seriennummer werden geprüft. |
 | **Grafische Portübersicht** | Masterabbildung, Verbindungslinien, Gerätekarten und aktuelle Werte in einem eigenen HA-Seitenleisteneintrag **IO-Link**. |
 | **Mehrere Master verwalten** | Zwischen Anlagen wechseln, Master umbenennen und bei Bedarf aus Home Assistant entfernen. |
-| **Gerätebibliothek für alle Ports** | Ein Geräteprofil einmal anlegen und an mehreren Ports verwenden. Bezeichnung, Standort und Zweck bleiben je Anschluss individuell. |
+| **Gerätebibliothek für alle Ports** | Ein Geräteprofil einmal anlegen und an mehreren Ports verwenden. Bezeichnung, Bereich und Zweck bleiben je Anschluss individuell. |
 | **Herstellerdateien importieren** | IODD-ZIP/XML auswerten, Varianten auswählen und unterstützte Prozessdaten, Parameter und Bilder übernehmen. |
 | **Eigene Geräte ergänzen** | Beschreibungen, Bilder und JSON-Übersetzungsprofile bearbeiten und die Übersetzung an einem Rohwert testen. |
 | **Unbekannte Geräte untersuchen** | Debug-Datei mit Rohwerten und Gerätekennung herunterladen – als Grundlage für die Profilerstellung, auch mit Unterstützung durch ChatGPT. |
@@ -61,7 +61,7 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 ## Ein Blick ins IO-Link-Panel
 
-**Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Standort und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
+**Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Bereich und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
 
 **Einmal anlegen, mehrfach verwenden:** In der Gerätebibliothek stehen mitgelieferte und eigene Profile gemeinsam bereit. Hersteller-IODDs lassen sich importieren; im Profileditor können Geräteinformationen, Bilder und die Übersetzung der Rohdaten ergänzt und getestet werden. Anschließend lässt sich dasselbe Profil an mehreren Ports auswählen.
 
@@ -70,7 +70,9 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 | Gerät | Umfang | Erprobung |
 |---|---|---|
 | **ifm AL1350** | IoT-Master mit vier IO-Link-Ports | Zwei reale Master getestet |
+| **ifm AL1351** | wie AL1350, graue Ausführung für die Lebensmittelindustrie | Implementiert; Hardwaretest ausstehend |
 | **ifm AL1352** | IoT-Master mit acht IO-Link-Ports | Implementiert; Hardwaretest ausstehend |
+| **ifm AL1353** | wie AL1352, graue Ausführung für die Lebensmittelindustrie | Implementiert; Hardwaretest ausstehend |
 | **ifm PN7094** | Druck, Gerätestatus, OUT1/OUT2; Profile für Default und Status B | Status B an realen Sensoren geprüft |
 | **ifm PN7096** | Druck, Gerätestatus, OUT1/OUT2; Profile für Default und Status B | Status B an realen Sensoren geprüft |
 | **ifm LDH292** | Luftfeuchte, Temperatur, Gerätestatus | Implementiert; Hardwaretest ausstehend |
@@ -96,7 +98,20 @@ Das Repository wird als benutzerdefiniertes HACS-Repository verwendet; es ist ni
 
 ### Manuell
 
-Den Ordner `custom_components/ifm_iolink` aus diesem Repository oder dem Release-ZIP nach `/config/custom_components/ifm_iolink` kopieren und Home Assistant neu starten.
+Den Ordner `custom_components/iolink_master` aus diesem Repository oder dem Release-ZIP nach `/config/custom_components/iolink_master` kopieren und Home Assistant neu starten.
+
+### Umstieg von Version 0.9.x oder älter
+
+Ab 0.10.0 heißt die technische Domain `iolink_master` statt `ifm_iolink`. Home Assistant behandelt das als neue Integration, der Master muss deshalb einmal neu hinzugefügt werden. Portzuweisungen, Geräte, Entitäten mit ihren IDs, eigene Profile und Parametersicherungen werden dabei übernommen.
+
+1. **Backup** von Home Assistant erstellen.
+2. Die neue Version über HACS installieren.
+3. Falls noch vorhanden, den Ordner `/config/custom_components/ifm_iolink` löschen. Den alten Eintrag unter **Geräte & Dienste** noch **nicht** löschen, aus ihm werden die Daten übernommen.
+4. Home Assistant neu starten.
+5. **Integration hinzufügen → IO-Link Master** wählen und denselben Master mit Adresse und Zugangsdaten eintragen.
+6. Zuweisungen und Entitäten prüfen, danach den alten Eintrag löschen.
+
+Die Adresse des Panels ändert sich von `/ifm_iolink` zu `/iolink_master`; eigene Links darauf müssen angepasst werden.
 
 ### Master und Sensoren einrichten
 
@@ -104,7 +119,7 @@ Den Ordner `custom_components/ifm_iolink` aus diesem Repository oder dem Release
 2. Das private Netzwerk durchsuchen oder die IoT-Adresse des Masters eingeben.
 3. In der HA-Seitenleiste **IO-Link** öffnen.
 4. Einen Port auswählen und ein passendes Geräteprofil zuweisen. Übereinstimmende Hersteller-/Gerätekennungen werden im Dropdown markiert.
-5. Gerätebezeichnung, Standort und Verwendungszweck eintragen und speichern.
+5. Gerätebezeichnung und Verwendungszweck eintragen, den Home-Assistant-Bereich auswählen und speichern. Das Gerät wird diesem Bereich zugeordnet.
 6. Die erzeugten Entitäten für eigene Dashboards und Automationen verwenden.
 
 **Voraussetzungen:** Home Assistant ab 2025.7 als Mindestzielversion, erreichbarer IoT Core und passend konfigurierte IO-Link-Ports. Getestet wurde mit Home Assistant 2026.8.3. Verwaltung im IO-Link-Panel benötigt Administratorrechte. Netzsuche arbeitet innerhalb erreichbarer privater IPv4-Netze; bei VLANs kann die manuelle Adresse genutzt werden. Passwortzugriffe auf den Master erfordern HTTPS.
@@ -169,16 +184,16 @@ Im IO-Link-Panel erscheint das Kommando unter **Kommandos anzeigen** neben der P
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
-python -m ruff check custom_components tests scripts
+python -m ruff check custom_components tests tests_ha scripts
 python -m compileall -q custom_components
-node --check custom_components/ifm_iolink/frontend/panel.js
+node --check custom_components/iolink_master/frontend/panel.js
 ```
 
 Mit `python scripts/preview.py` startet eine lokale Oberflächen-Demo unter `http://127.0.0.1:8765/`. Sie arbeitet ausschließlich mit Beispielwerten. Das Installationspaket erstellt `python scripts/package.py`.
 
-**249 automatisierte Tests** decken unter anderem Dekodierung, IODD-Import, API-Fehler und Wiederherstellungsprüfungen ab. Eine Wiederherstellung ohne Wertänderungen wurde an einem realen PN7094 geprüft; tatsächliche Änderungen und Fehlerfälle wurden bislang simuliert. [Prüfumfang](docs/validation.md)
+**252 automatisierte Tests** decken unter anderem Dekodierung, IODD-Import, API-Fehler und Wiederherstellungsprüfungen ab. Eine Wiederherstellung ohne Wertänderungen wurde an einem realen PN7094 geprüft; tatsächliche Änderungen und Fehlerfälle wurden bislang simuliert. [Prüfumfang](docs/validation.md)
 
-Fehler, Erfahrungen mit dem AL1352 und neue Sensorprofile sind als [GitHub-Issue](https://github.com/100prznt/ha-iolink-master/issues) willkommen. Bitte Modell, Firmware, Integrationsversion und den beobachteten Fehler nennen. Debug-Dateien und Sicherungen vor dem öffentlichen Hochladen auf private Bezeichnungen, Seriennummern und sonstige anlagenspezifische Angaben prüfen.
+Fehler, Erfahrungen mit AL1351, AL1352 und AL1353 und neue Sensorprofile sind als [GitHub-Issue](https://github.com/100prznt/ha-iolink-master/issues) willkommen. Bitte Modell, Firmware, Integrationsversion und den beobachteten Fehler nennen. Debug-Dateien und Sicherungen vor dem öffentlichen Hochladen auf private Bezeichnungen, Seriennummern und sonstige anlagenspezifische Angaben prüfen.
 
 ## Lizenz und Projekt
 

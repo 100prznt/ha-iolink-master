@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.ifm_iolink.api import IfmError
-from custom_components.ifm_iolink.restore import execute_restore, prepare_restore
+from custom_components.iolink_master.api import IfmError
+from custom_components.iolink_master.restore import execute_restore, prepare_restore
 
 
 def setup():

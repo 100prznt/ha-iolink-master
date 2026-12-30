@@ -33,6 +33,6 @@ Getestet mit Home Assistant 2026.8.3 auf einer Entwicklungsinstanz:
 
 ## Noch nicht an realer Hardware geprüft
 
-AL1352, PN-Default-Varianten, tatsächliches Zurückschreiben geänderter Sensorwerte und physischer Sensortausch. Unterstützung weiterer IODDs hängt von deren Datenformaten ab. Nicht unterstützte Angaben werden als Importhinweise ausgegeben.
+AL1351, AL1352, AL1353, PN-Default-Varianten, tatsächliches Zurückschreiben geänderter Sensorwerte und physischer Sensortausch. Unterstützung weiterer IODDs hängt von deren Datenformaten ab. Nicht unterstützte Angaben werden als Importhinweise ausgegeben.
 
 Die Integration liefert Entitäten. Pool-Wintersteuerung, Filterverschmutzungsbewertung, Heizungs- und Druckluftalarme sind anlagenspezifische Home-Assistant-Automationen und nicht Teil des getesteten Integrationsumfangs.
