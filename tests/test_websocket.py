@@ -16,7 +16,7 @@ import voluptuous as vol
 
 @pytest.fixture
 def ws(monkeypatch):
-    for name in ("homeassistant", "homeassistant.components"):
+    for name in ("homeassistant", "homeassistant.components", "homeassistant.helpers"):
         module = ModuleType(name)
         module.__path__ = []
         monkeypatch.setitem(sys.modules, name, module)
@@ -49,6 +49,9 @@ def ws(monkeypatch):
     api.require_admin = require_admin
     api.async_response = async_response
     monkeypatch.setitem(sys.modules, api.__name__, api)
+    registry = ModuleType("homeassistant.helpers.entity_registry")
+    registry.async_get = lambda hass: hass.registry
+    monkeypatch.setitem(sys.modules, registry.__name__, registry)
     areas = ModuleType("custom_components.iolink_master.areas")
     areas.sync_area = lambda *args: None  # covered against a real core in tests_ha
     monkeypatch.setitem(sys.modules, areas.__name__, areas)
@@ -89,6 +92,26 @@ def test_existing_masters_load_in_panel(ws, include_profiles):
         assert results[0][1]["profiles"] == [{"id": "pn7096"}]
     else:
         assert "profiles" not in results[0][1]
+
+
+def test_card_data_is_available_to_every_user(ws):
+    results = []
+    connection = SimpleNamespace(user=SimpleNamespace(is_admin=False), send_result=lambda *args: results.append(args))
+    known = {("sensor", "iolink_master", "42_master_voltage"): "sensor.spannung"}
+    coordinator = SimpleNamespace(identity={"serial": "42"}, overview=lambda: {"entry_id": "garage"})
+    hass = SimpleNamespace(
+        tasks=[],
+        registry=SimpleNamespace(async_get_entity_id=lambda *key: known.get(key)),
+        data={"iolink_master": {"coordinators": {"garage": coordinator}}},
+    )
+
+    async def run():
+        ws.masters(hass, connection, ws.masters.schema({"id": 1, "type": "iolink_master/masters"}))
+        await asyncio.gather(*hass.tasks)
+
+    asyncio.run(run())
+    entities = {"voltage": "sensor.spannung", "power": None, "temperature": None, "status": None}
+    assert results == [(1, {"masters": [{"entry_id": "garage", "entities": entities}]})]
 
 
 @pytest.mark.parametrize(

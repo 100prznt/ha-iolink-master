@@ -5,6 +5,8 @@ const styles = fetch(STYLESHEET).then(async response=>{
   if(!response.ok)throw Error(response.statusText);
   const sheet=new CSSStyleSheet();sheet.replaceSync(await response.text());return sheet;
 }).catch(()=>null);
+// Loaded with the version of this file, a plain import could come outdated from the browser cache.
+const leds = import(`./leds.js${new URL(import.meta.url).search}`);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initialProfile = () => ({id:'custom_mein_sensor',name:'Mein Sensor',manufacturer:'',model:'',description:'',purpose:'',image:'',notes:'',length:2,fields:[{key:'value',name:'Messwert',type:'int',offset:0,length:2,scale:0.01,precision:2}]});
 const formatValue = (value, field) => value == null ? '—' : typeof value === 'boolean' ? (value ? 'Aktiv' : 'Inaktiv') : `${new Intl.NumberFormat('de-DE',{maximumFractionDigits:field.precision ?? 3}).format(value)}${field.unit ? ' '+field.unit : ''}`;
@@ -31,41 +33,6 @@ const alertBox = (type, message, title='', dismissable=false) => `<div class="al
 const sentence = error => String(error?.message || error).trim().replace(/([^.!?…])$/,'$1.');
 const areaKey = name => String(name ?? '').toLowerCase().replace(/\s/g,'');
 
-// What the LEDs of the real master show, derived from what its IoT interface reports (see docs/technical-notes.md):
-// [name, x, y, side, half, state]. RDY blinking (gateway error, firmware update) is not reported.
-const ledStates = master => {
-  if(!master.online)return [];
-  const supply=Number(master.diagnostics?.status) || 0,overload=supply&3,undervoltage=supply&8;
-  const leds=[['rdy',97,84,0,0,'green']];
-  if(master.cloud)leds.push(['iot',120,84,0,0,'green']);
-  (master.lan_ports || []).forEach(name=>{const left=name==='X21',x=left?54:186,side=left?1:-1;leds.push([`la-${name}`,x,158,side,-1,'green activity'],[`speed-${name}`,x,158,side,1,'yellow']);});
-  if(master.diagnostics?.voltage>0&&!undervoltage)leds.push(['us',54,268,1,-1,'green']);
-  Object.values(master.ports).forEach(item=>{
-    const left=item.port%2===1,y=378+110*Math.floor((item.port-1)/2),x=left?54:186,side=left?1:-1;
-    const io=ioLed(item,overload);
-    if(io)leds.push([`io-${item.port}`,x,y,side,-1,io]);
-    if(item.pin2)leds.push([`di-${item.port}`,x,y,side,1,'yellow']);
-  });
-  return leds;
-};
-const ioLed = (item, overload) => {
-  if(item.mode===0)return '';
-  if(item.mode===1)return item.pin4?'yellow':'';
-  if(item.mode===2)return item.pdout&&item.pdout!=='00'?'yellow':'';
-  const status=item.identity?.status;
-  if(item.connected||status===2)return 'green';
-  if(status===3)return 'red';
-  // An overload is reported for the whole master; show it where an assigned device has dropped out.
-  if(item.config_error||(overload&&item.profile&&item.profile!=='unknown'))return 'red blink-fast';
-  if(status===1)return 'green blink-fast';
-  return item.mode===3&&!status?'green blink':'';
-};
-// Arcs around the centre of the socket, measured in the manufacturer's DXF drawing: upper and lower LED.
-const LED_ARCS = {'-1':'M38.3-29.4A48.3 48.3 0 0 1 47.2-10.4',1:'M38.3 25.3A48.3 48.3 0 0 0 47.2 6.3'};
-const ledShape = ([name,x,y,side,half,state]) => side
-  ? `<path data-led="${name}" class="led ${state}" transform="translate(${x} ${y}) scale(${side} 1)" d="${LED_ARCS[half]}"/>`
-  : `<circle data-led="${name}" class="led ${state}" cx="${x}" cy="${y}" r="5"/>`;
-
 class IoLinkMasterPanel extends HTMLElement {
   constructor() {
     super(); this.attachShadow({mode:'open'}); this.data={masters:[],profiles:[]}; this.page='overview'; this.port=1; this.draft=initialProfile(); this.parameterReads=new Map(); this.parameterBackups=new Map(); this.parameterBusy=new Set(); this.restoreReports=new Map(); this.openPanels=new Set(); this.pendingEntities=new Map(); this.reloadUntil=0;
@@ -81,7 +48,7 @@ class IoLinkMasterPanel extends HTMLElement {
   disconnectedCallback() { clearInterval(this.timer); this.timer=null; this.resizeObserver?.disconnect(); this.started=false; }
   async start() {
     if(this.started)return; this.started=true;
-    const sheet=await styles;
+    const sheet=await styles;this.leds=await leds;
     if(!this.started || this.timer)return;
     if(sheet)this.shadowRoot.adoptedStyleSheets=[sheet];else this.linkStyles=true;
     this.timer=setInterval(()=>this.refresh(),2000); this.render(); this.refresh();
@@ -122,7 +89,7 @@ class IoLinkMasterPanel extends HTMLElement {
   setStatus(el,type,message){if(el)el.innerHTML=message?alertBox(type,message):'';}
   render() {
     const master=this.master;
-    this.shadowRoot.innerHTML=`${this.linkStyles?`<link rel="stylesheet" href="${esc(STYLESHEET)}">`:''}<div class="app">
+    this.shadowRoot.innerHTML=`${this.linkStyles?`<link rel="stylesheet" href="${esc(STYLESHEET)}">`:''}<style>${this.leds.LED_STYLES}</style><div class="app">
       <header><div class="brand"><button type="button" class="menu-button" aria-label="Seitenleiste öffnen" title="Seitenleiste öffnen">${icon('menu')}</button><img class="brand-logo" src="${BASE}/images/logo.svg" alt=""><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Übersicht</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a></div></header>
       <div class="toolbar"><nav><button data-page="overview" class="${this.page==='overview'?'active':''}">Portübersicht</button><button data-page="library" class="${this.page==='library'?'active':''}">Gerätebibliothek <span>${this.data.profiles.length}</span></button></nav>
       ${master?`<label class="master-choice">Master <select id="master">${this.data.masters.map(m=>`<option value="${esc(m.entry_id)}" ${m===master?'selected':''}>${esc(m.name)}</option>`).join('')}</select>${icon('chevron')}</label>`:''}</div>
@@ -401,7 +368,7 @@ class IoLinkMasterPanel extends HTMLElement {
     const error=this.shadowRoot.querySelector('#decode-error');const problem=this.selected?.error || '';if(error && error.dataset.problem!==problem){error.dataset.problem=problem;error.innerHTML=problem?alertBox('error',`${sentence(problem)} Prüfe Sensor, Kabel und Geräteprofil.`,'Messwerte nicht verfügbar'):'';}
     const updated=this.shadowRoot.querySelector('#updated');if(updated)updated.textContent=this.selected?.updated?'Letzte Antwort: '+new Date(this.selected.updated).toLocaleTimeString('de-DE'):'';
     const leds=this.shadowRoot.querySelector('.leds');
-    if(leds){const shapes=ledStates(master).map(ledShape).join('');if(leds.dataset.shapes!==shapes){leds.dataset.shapes=shapes;leds.innerHTML=shapes;}}
+    if(leds){const shapes=this.leds.ledStates(master).map(this.leds.ledShape).join('');if(leds.dataset.shapes!==shapes){leds.dataset.shapes=shapes;leds.innerHTML=shapes;}}
     this.drawWires();
   }
   drawWires(){

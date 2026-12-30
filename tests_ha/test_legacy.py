@@ -35,6 +35,7 @@ def master():
         patch(path + "multi", AsyncMock(return_value={})),
         patch(path + "request", AsyncMock(return_value={})),
         patch("homeassistant.components.panel_custom.async_register_panel", AsyncMock()),
+        patch("homeassistant.components.frontend.add_extra_js_url"),
     ):
         yield
 

@@ -1,4 +1,4 @@
-"""Authenticated panel commands; all configuration actions require admin."""
+"""Authenticated panel and card commands; everything but the card's read-only data requires admin."""
 
 import asyncio
 import base64
@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 
 import voluptuous as vol
 from homeassistant.components import websocket_api
+from homeassistant.helpers import entity_registry as er
 
 from .api import IfmError
 from .const import DOMAIN
@@ -19,10 +20,13 @@ from .parameters import collect_parameters, read_identity, read_parameter_value
 from .port_mode import execute_mode_change, prepare_mode_change
 from .restore import execute_restore, prepare_restore
 
+MASTER_ENTITIES = {"voltage": "sensor", "power": "sensor", "temperature": "sensor", "status": "binary_sensor"}
+
 
 def register_commands(hass):
     for command in (
         snapshot,
+        masters,
         assign,
         set_parameter_entities,
         save_profile,
@@ -70,6 +74,28 @@ async def snapshot(hass, connection, message):
     if message["include_profiles"]:
         result["profiles"] = list(data["library"].all.values())
     connection.send_result(message["id"], result)
+
+
+@websocket_api.websocket_command({vol.Required("type"): "iolink_master/masters"})
+@websocket_api.async_response
+async def masters(hass, connection, message):
+    """Data of the dashboard card, for every user who can see a dashboard."""
+    registry = er.async_get(hass)
+    connection.send_result(
+        message["id"],
+        {
+            "masters": [
+                {
+                    **item.overview(),
+                    "entities": {
+                        key: registry.async_get_entity_id(platform, DOMAIN, f"{item.identity['serial']}_master_{key}")
+                        for key, platform in MASTER_ENTITIES.items()
+                    },
+                }
+                for item in hass.data[DOMAIN]["coordinators"].values()
+            ]
+        },
+    )
 
 
 @websocket_api.websocket_command(

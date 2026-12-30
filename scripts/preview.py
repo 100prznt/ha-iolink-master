@@ -76,6 +76,8 @@ for model, count, identifier in [
 
 HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={areas:Object.fromEntries(['Garage','Heizungsraum','Technikraum'].map(name=>[name.toLowerCase(),{area_id:name.toLowerCase(),name}])),callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
+CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const entry_id of [undefined,'demo8']){const card=document.createElement('iolink-master-card');card.setConfig({type:'custom:iolink-master-card',entry_id});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
+
 
 class Handler(BaseHTTPRequestHandler):
     def send(self, body, content_type="application/json", status=200):
@@ -88,6 +90,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             return self.send(HTML, "text/html; charset=utf-8")
+        if self.path == "/card":
+            return self.send(CARD_HTML, "text/html; charset=utf-8")
         relative = unquote(self.path.split("?", 1)[0]).removeprefix("/iolink_master_static/")
         path = (ASSETS / relative).resolve()
         if not path.is_relative_to(ASSETS.resolve()) or not path.is_file():
@@ -107,6 +111,10 @@ class Handler(BaseHTTPRequestHandler):
             result = {}
             if command == "snapshot":
                 result = {"masters": masters, "profiles": PROFILES, "version": installed_version()}
+            elif command == "masters":
+                entities = {"voltage": "sensor.voltage", "power": "sensor.power", "temperature": "sensor.temperature"}
+                entities["status"] = "binary_sensor.status"
+                result = {"masters": [{**m, "entities": entities} for m in masters]}
             elif command == "test_profile":
                 result = decode(validate_profile(msg["profile"]), msg["raw"])
             elif command == "import_iodd":

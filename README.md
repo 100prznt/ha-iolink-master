@@ -15,7 +15,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 *Portübersicht im Dunkelmodus mit Beispieldaten*
 
-[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
+[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karte](#karte-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
 > Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt. [Änderungen gegenüber dem Original](docs/changes.md)
 
@@ -31,6 +31,10 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 - Portübersicht mit Masterabbildung, LEDs, Verbindungslinien und Live-Messwerten
 - Bezeichnung, Home-Assistant-Bereich und Verwendungszweck je Port
 - Pin 4 zwischen IO-Link, Digitalausgang, Digitaleingang und Deaktiviert umschalten
+
+**Karte für Dashboards**
+
+- Master mit leuchtenden LEDs, Status, Temperatur, Spannung, Strom und Leistung
 
 **Entitäten in Home Assistant**
 
@@ -105,6 +109,22 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 4. Ein Geräteprofil zuweisen. Zum Gerät passende Profile sind in der Auswahl markiert.
 5. Gerätebezeichnung, Bereich und Verwendungszweck festlegen und speichern.
 
+## Karte für Dashboards
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="400">
+
+Dashboard bearbeiten, **Karte hinzufügen** wählen und nach **IO-Link Master** suchen. Eine Ressource muss nicht eingetragen werden. Fehlt die Karte nach der Installation, die Seite neu laden.
+
+- **Master:** welcher Master gezeigt wird, ohne Auswahl der erste
+- **Name:** eigene Überschrift, sonst der Name des Masters
+
+Ein Klick auf einen Diagnosewert öffnet den Verlauf. Die Karte funktioniert auch für Benutzer ohne Administratorrechte. In YAML:
+
+```yaml
+type: custom:iolink-master-card
+name: Heizungsraum
+```
+
 ## Parametersicherung & Sensortausch
 
 Im Panel unter **Sensortausch & Sicherung**:
@@ -140,10 +160,10 @@ Mehr dazu: [Profilformat und Beispiele](docs/device-profiles.md) · [Eigene Komm
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m ruff check custom_components tests tests_ha scripts
-node --check custom_components/iolink_master/frontend/panel.js
+for file in custom_components/iolink_master/frontend/*.js; do node --check "$file"; done
 ```
 
-`python scripts/preview.py` startet eine Demo des Panels mit Beispielwerten unter `http://127.0.0.1:8765/`. `python scripts/package.py` erstellt das Installationspaket. [Prüfumfang](docs/validation.md)
+`python scripts/preview.py` startet eine Demo mit Beispielwerten: das Panel unter `http://127.0.0.1:8765/`, die Karte unter `http://127.0.0.1:8765/card`. `python scripts/package.py` erstellt das Installationspaket. [Prüfumfang](docs/validation.md)
 
 ## Rückmeldungen
 
