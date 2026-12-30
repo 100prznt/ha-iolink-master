@@ -41,7 +41,7 @@ class IfmIolinkPanel extends HTMLElement {
       ${master?`<label class="master-choice">Master <select id="master">${this.data.masters.map(m=>`<option value="${esc(m.entry_id)}" ${m===master?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>`:''}</div>
       <div id="notice" class="notice" role="status" aria-live="polite"></div>
       ${this.page==='overview'?this.overview():this.library()}
-      <footer><span>ifm IO-Link · Direkte Verbindung zu Home Assistant</span><span>by JS-DE-Tech${this.data.version?` · v${esc(this.data.version)}`:''}</span></footer></div>`;
+      <footer><span>ifm IO-Link · Direkte Verbindung zu Home Assistant</span><span>by 100prznt${this.data.version?` · v${esc(this.data.version)}`:''}</span></footer></div>`;
     this.shadowRoot.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{this.page=b.dataset.page;this.render();});
     this.shadowRoot.querySelector('#master')?.addEventListener('change',e=>{this.masterId=e.target.value;this.port=1;this.render();});
     this.bindOverview(); this.bindLibrary(); this.paint(); this.paintParameters();

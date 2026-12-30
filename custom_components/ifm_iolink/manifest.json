@@ -2,7 +2,7 @@
   "domain": "ifm_iolink",
   "name": "ifm IO-Link Master AL13xx IoT",
   "codeowners": [
-    "@JS-DE-Tech"
+    "@100prznt"
   ],
   "config_flow": true,
   "dependencies": [
@@ -17,10 +17,10 @@
       "macaddress": "000201*"
     }
   ],
-  "documentation": "https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot",
+  "documentation": "https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot",
   "integration_type": "hub",
   "iot_class": "local_polling",
   "requirements": [],
-  "version": "0.8.3",
-  "issue_tracker": "https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/issues"
+  "version": "0.8.4",
+  "issue_tracker": "https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/issues"
 }
