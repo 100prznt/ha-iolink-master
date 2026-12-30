@@ -102,7 +102,7 @@ class IoLinkMasterPanel extends HTMLElement {
   render() {
     const master=this.master;
     this.shadowRoot.innerHTML=`<link rel="stylesheet" href="${BASE}/panel.css?v=${esc(this.data.version || '')}"><div class="app">
-      <header><div class="brand"><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Übersicht</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a></div></header>
+      <header><div class="brand"><img class="brand-logo" src="${BASE}/images/logo.svg" alt=""><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Übersicht</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a></div></header>
       <div class="toolbar"><nav><button data-page="overview" class="${this.page==='overview'?'active':''}">Portübersicht</button><button data-page="library" class="${this.page==='library'?'active':''}">Gerätebibliothek <span>${this.data.profiles.length}</span></button></nav>
       ${master?`<label class="master-choice">Master <select id="master">${this.data.masters.map(m=>`<option value="${esc(m.entry_id)}" ${m===master?'selected':''}>${esc(m.name)}</option>`).join('')}</select>${icon('chevron')}</label>`:''}</div>
       <div id="notice" role="status"></div>

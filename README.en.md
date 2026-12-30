@@ -1,15 +1,17 @@
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/custom_components/iolink_master/brand/icon@2x.png" alt="Logo" width="96">
+
 # IO-Link Master for Home Assistant
 
 [Deutsch](https://github.com/100prznt/ha-iolink-master/blob/main/README.md) | **English**
 
-[![Version](https://img.shields.io/badge/version-0.11.1-blue)](https://github.com/100prznt/ha-iolink-master/releases)
+[![Version](https://img.shields.io/badge/version-0.11.2-blue)](https://github.com/100prznt/ha-iolink-master/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
 This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and AL1353 with IoT Core** directly to Home Assistant. Pressure, flow, temperature and device status become entities for dashboards, history and automations. No cloud, MQTT broker or Node-RED is needed.
 
-![Port overview of the IO-Link panel in dark mode: AL1351 master with connected sensors and the readings of the selected port](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
+![Port overview of the IO-Link panel in dark mode: AL1351 master with connected sensors and the readings of the selected port](https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/panel-dark.png)
 
 *Port overview in dark mode with sample data. The panel is in German.*
 
