@@ -5,11 +5,15 @@
     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a9b0b6"/><stop offset=".6" stop-color="#e9ecee"/><stop offset="1" stop-color="#7d868d"/></linearGradient>
     <g id="collar"><circle r="39" fill="#959ca2"/><circle r="36" fill="#bcc2c6"/><circle r="28" fill="url(#metal)"/><circle r="24.5" fill="#1c1a1a"/></g>
     <!-- M12 socket, A-coded: IO-Link port class A -->
-    <g id="m12-iolink"><use href="#collar"/><path d="M-3-17.7V-13H3V-17.7A18 18 0 1 1-3-17.7Z" fill="#a9b0b5"/><g fill="#26201d"><circle cx="-7" cy="-7" r="2.5"/><circle cx="7" cy="-7" r="2.5"/><circle cx="-7" cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/><circle cx="0" cy="0" r="2.5"/></g></g>
+    <g id="insert-iolink"><path d="M-3-17.7V-14.4A2.6 2.6 0 0 0-.4-11.8H.4A2.6 2.6 0 0 0 3-14.4V-17.7A18 18 0 1 1-3-17.7Z" fill="#a9b0b5"/><g fill="#26201d"><circle cx="-7" cy="-7" r="2.5"/><circle cx="7" cy="-7" r="2.5"/><circle cx="-7" cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/><circle cx="0" cy="0" r="2.5"/></g></g>
+    <g id="m12-iolink"><use href="#collar"/><use href="#insert-iolink"/></g>
+    <g id="m12-iolink-right"><use href="#collar"/><use href="#insert-iolink" transform="rotate(-90)"/></g>
     <!-- M12 socket, D-coded: Ethernet -->
-    <g id="m12-ethernet"><use href="#collar"/><path d="M-3-17.7V-13H3V-17.7A18 18 0 1 1-3-17.7Z" fill="#4a4d52"/><g fill="#0f0f10"><circle cx="-7" cy="-7" r="2.5"/><circle cx="7" cy="-7" r="2.5"/><circle cx="-7" cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/></g></g>
+    <g id="insert-ethernet"><path d="M-3.9-17.6A18 18 0 0 1 3.9-17.6V-13.7H11.6A18 18 0 0 1 17.7 3L14.6 2 13.4 6.2 16.5 7.1A18 18 0 1 1-11.6-13.7H-3.9Z" fill="#4a4d52"/><g fill="#0f0f10"><circle cx="-7" cy="-7" r="2.5"/><circle cx="7" cy="-7" r="2.5"/><circle cx="-7" cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/></g></g>
+    <g id="m12-ethernet"><use href="#collar"/><use href="#insert-ethernet"/></g>
+    <g id="m12-ethernet-right"><use href="#collar"/><use href="#insert-ethernet" transform="rotate(-90)"/></g>
     <!-- M12 plug: supply voltage -->
-    <g id="m12-power"><use href="#collar"/><circle r="21.5" fill="#c3c8cc"/><circle r="18" fill="#8b9197"/><g fill="#e8c15a" stroke="#8a6a1c" stroke-width=".8"><circle cx="-7" cy="-7" r="2.5"/><circle cx="7" cy="-7" r="2.5"/><circle cx="-7" cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/></g></g>
+    <g id="m12-power"><use href="#collar"/><circle r="21.5" fill="#c3c8cc"/><path d="M17.8-2.6H15.7A2.6 2.6 0 0 0 15.7 2.6H17.8A18 18 0 1 1 17.8-2.6Z" fill="#8b9197"/><g fill="#e8c15a" stroke="#8a6a1c" stroke-width=".8"><circle cx="-7" cy="-7" r="2.5"/><circle cx="7" cy="-7" r="2.5"/><circle cx="-7" cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/></g></g>
     <path id="led-upper" d="M38.3-29.4A48.3 48.3 0 0 1 47.2-10.4" fill="none" stroke-width="8" stroke-linecap="round"/>
     <path id="led-lower" d="M38.3 25.3A48.3 48.3 0 0 0 47.2 6.3" fill="none" stroke-width="8" stroke-linecap="round"/>
     <g id="mount"><path d="M-33-19H33L20 14Q0 30-20 14Z" fill="#33383d"/><circle r="17" fill="url(#metal)"/><circle r="11.5" fill="#2a2a2c"/></g>
@@ -33,16 +37,16 @@
   </g>
   <g id="ports">
     <use id="X21" href="#m12-ethernet" x="54" y="158"/>
-    <use id="X22" href="#m12-ethernet" x="186" y="158"/>
+    <use id="X22" href="#m12-ethernet-right" x="186" y="158"/>
     <use id="X31" href="#m12-power" x="54" y="268"/>
     <use id="X01" href="#m12-iolink" x="54" y="378"/>
-    <use id="X02" href="#m12-iolink" x="186" y="378"/>
+    <use id="X02" href="#m12-iolink-right" x="186" y="378"/>
     <use id="X03" href="#m12-iolink" x="54" y="488"/>
-    <use id="X04" href="#m12-iolink" x="186" y="488"/>
+    <use id="X04" href="#m12-iolink-right" x="186" y="488"/>
     <use id="X05" href="#m12-iolink" x="54" y="598"/>
-    <use id="X06" href="#m12-iolink" x="186" y="598"/>
+    <use id="X06" href="#m12-iolink-right" x="186" y="598"/>
     <use id="X07" href="#m12-iolink" x="54" y="708"/>
-    <use id="X08" href="#m12-iolink" x="186" y="708"/>
+    <use id="X08" href="#m12-iolink-right" x="186" y="708"/>
   </g>
   <!-- LED ids: led-<port>-1 (upper), led-<port>-2 (lower); set stroke to light them -->
   <g id="leds" fill="#33383d">
