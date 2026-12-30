@@ -221,3 +221,57 @@ def test_snapshot_exposes_master_diagnostics(coordinator_module):
     asyncio.run(c._async_update_data())
     assert c.snapshot()["diagnostics"] == c.master_diagnostics
     assert c.snapshot()["diagnostics"]["status"] == 4
+
+
+def with_settings(client, settings):
+    original = client.multi
+
+    async def multi(paths):
+        known = {path: {"code": 200, "data": settings[path]} for path in paths if path in settings}
+        return {**await original(paths), **known}
+
+    client.multi = multi
+
+
+@pytest.mark.parametrize(
+    "address,interval,expected",
+    [("192.168.1.5", 500, True), ("255.255.255.255", 500, False), ("192.168.1.5", 0, False), (None, None, False)],
+)
+def test_cloud_led_needs_address_and_interval(coordinator_module, address, interval, expected):
+    c, client = instance(coordinator_module)
+    with_settings(client, {"/iotsetup/smobip": address, "/iotsetup/smobinterval": interval})
+    asyncio.run(c._async_update_data())
+    assert c._cloud_enabled() is expected
+
+
+@pytest.mark.parametrize(
+    "mode,vendor,status,expected", [(3, 999, 0, True), (3, 310, 0, False), (0, 999, 0, False), (4, 999, 2, False)]
+)
+def test_config_error_for_a_device_the_port_rejects(coordinator_module, mode, vendor, status, expected):
+    c, client = instance(coordinator_module)
+    port = "/iolinkmaster/port[1]"
+    with_settings(
+        client,
+        {
+            f"{port}/validation_datastorage_mode": mode,
+            f"{port}/validation_vendorid": vendor,
+            f"{port}/validation_deviceid": 602,
+            f"{port}/iolinkdevice/status": status,
+        },
+    )
+    assert asyncio.run(c._async_update_data())["1"]["config_error"] is expected
+
+
+def test_failing_led_settings_do_not_affect_readings(coordinator_module):
+    c, client = instance(coordinator_module)
+    original = client.multi
+
+    async def multi(paths):
+        if "/iotsetup/smobip" in paths:
+            raise IfmError("unsupported")
+        return await original(paths)
+
+    client.multi = multi
+    result = asyncio.run(c._async_update_data())
+    assert result["1"]["values"]["pd_1"] == 0.22
+    assert result["1"]["config_error"] is False

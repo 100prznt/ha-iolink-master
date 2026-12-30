@@ -6,6 +6,9 @@ PLATFORMS = ["sensor", "binary_sensor", "number", "select", "switch"]
 STATIC_URL = "/iolink_master_static"
 DEFAULT_INTERVAL = 2
 PORT_PROPERTIES = ("productname", "vendorid", "deviceid", "serial", "status", "applicationspecifictag")
+VALIDATION_PROPERTIES = ("validation_datastorage_mode", "validation_vendorid", "validation_deviceid")
+# The master does not report which Ethernet socket is in use.
+DEFAULT_LAN_PORTS = ["X21"]
 MASTER_DIAGNOSTIC_PATHS = (
     "/processdatamaster/temperature",
     "/processdatamaster/voltage",

@@ -30,18 +30,22 @@ Am tatsächlichen Gerät gelesen: Index 64 = 0 (Float), 121 = 4 (m³/h), 123 = 2
 
 ## LEDs in der Masterabbildung
 
-Die Abbildung zeigt die LEDs aus den Werten der letzten Abfrage. Der Master meldet seine LEDs nicht selbst, sie werden deshalb abgeleitet:
+Bedeutung und Farben folgen der Betriebsanleitung AL1352 (80284138 / 04, Kapitel 7.2). Der Master meldet seine LEDs nicht selbst, sie werden aus den Werten der letzten Abfrage abgeleitet:
 
-| LED | Anzeige |
-|---|---|
-| RDY | grün, solange der Master antwortet |
-| US | grün, solange der Master eine Versorgungsspannung meldet |
-| IO im Modus IO-Link | grün bei OPERATE; blinkt mit 2 Hz bei PREOPERATE und mit 1 Hz ohne Gerät |
-| IO als Digitaleingang oder -ausgang | gelb, solange Pin 4 eingeschaltet ist |
-| DI | gelb, solange Pin 2 eingeschaltet ist |
-| IoT, L/A, X21, X22 und rote Fehleranzeigen | immer aus, dafür fragt die Integration keine Werte ab |
+| LED | Anzeige | Abgeleitet aus |
+|---|---|---|
+| RDY | grün | Master antwortet |
+| IoT | grün | Adresse und Intervall für LR AGENT / LR SMARTOBSERVER eingestellt (nicht: Gegenstelle erreichbar) |
+| L/A an X21/X22 | grün flackernd | Master ist über Ethernet erreichbar; Buchse unter **Master verwalten** wählbar, Vorgabe X21 |
+| 10/100 Mbit/s | gelb | Annahme 100 Mbit/s, die Geschwindigkeit wird nicht abgefragt |
+| US | grün | Spannung vorhanden, keine Unterspannung gemeldet |
+| IO-Link | grün; blinkt mit 2 Hz (PREOPERATE) oder 1 Hz (kein Gerät) | `iolinkdevice/status` 2, 1, 0 |
+| IO-Link | rot | `iolinkdevice/status` 3 (Übertragungsfehler) |
+| IO-Link | rot, blinkt mit 2 Hz | angeschlossenes Gerät passt nicht zur Gerätevalidierung des Ports; oder der Master meldet Kurzschluss/Überlast und ein zugewiesenes Gerät ist ausgefallen |
+| IO als Digitaleingang/-ausgang | gelb | Pin 4 eingeschaltet |
+| DI | gelb | Pin 2 eingeschaltet |
 
-Ist der Master nicht erreichbar, bleiben alle LEDs aus. Die Blinkmuster laufen nicht synchron zum Gerät. RDY, DI und die grünen IO-Zustände folgen Auszügen aus ifm-Betriebsanleitungen. US in Grün, Gelb bei Digitaleingang/-ausgang und die Statuswerte 0 (kein Gerät) und 1 (PREOPERATE) sind noch nicht am Gerät geprüft.
+Kurzschluss und Überlast meldet der Master nur insgesamt (`supervisionstatus` 1 und 2, Unterspannung 8), nicht je Port. Die Zuordnung zum Port ist deshalb eine Näherung. Diese drei Werte stehen nicht in der Anleitung, sondern stammen aus einer älteren Drittquelle. Gatewayfehler und Firmware-Update (RDY blinkt) sind nicht erkennbar. Ist der Master nicht erreichbar, bleiben alle LEDs aus. IoT und Validierung werden höchstens alle 60 Sekunden gelesen. Die Blinkmuster laufen nicht synchron zum Gerät. Fehleranzeigen sind noch nicht am Gerät geprüft.
 
 ## Betrieb
 

@@ -24,20 +24,34 @@ const alertBox = (type, message, title='', dismissable=false) => `<div class="al
 const sentence = error => String(error?.message || error).trim().replace(/([^.!?…])$/,'$1.');
 const areaKey = name => String(name ?? '').toLowerCase().replace(/\s/g,'');
 
-// What the LEDs of the real master show, as far as its IoT interface reports it: [name, x, y, side, half, state].
-// Not reported and therefore left dark: IoT (cloud connection) and the Ethernet sockets.
+// What the LEDs of the real master show, derived from what its IoT interface reports (see docs/technical-notes.md):
+// [name, x, y, side, half, state]. RDY blinking (gateway error, firmware update) is not reported.
 const ledStates = master => {
   if(!master.online)return [];
+  const supply=Number(master.diagnostics?.status) || 0,overload=supply&3,undervoltage=supply&8;
   const leds=[['rdy',97,84,0,0,'green']];
-  if(master.diagnostics?.voltage>0)leds.push(['us',98,268,1,-1,'green']);
+  if(master.cloud)leds.push(['iot',120,84,0,0,'green']);
+  (master.lan_ports || []).forEach(name=>{const left=name==='X21',x=left?98:142,side=left?1:-1;leds.push([`la-${name}`,x,158,side,-1,'green activity'],[`speed-${name}`,x,158,side,1,'yellow']);});
+  if(master.diagnostics?.voltage>0&&!undervoltage)leds.push(['us',98,268,1,-1,'green']);
   Object.values(master.ports).forEach(item=>{
-    const left=item.port%2===1,y=378+110*Math.floor((item.port-1)/2),x=left?98:142,side=left?1:-1,status=item.identity?.status;
-    const io=item.mode===3||item.mode==null?(item.connected||status===2?'green':status===1?'green blink-fast':item.mode===3&&!status?'green blink':'')
-      :item.mode===2?(item.pdout&&item.pdout!=='00'?'yellow':''):item.mode===1&&item.pin4?'yellow':'';
+    const left=item.port%2===1,y=378+110*Math.floor((item.port-1)/2),x=left?98:142,side=left?1:-1;
+    const io=ioLed(item,overload);
     if(io)leds.push([`io-${item.port}`,x,y,side,-1,io]);
     if(item.pin2)leds.push([`di-${item.port}`,x,y,side,1,'yellow']);
   });
   return leds;
+};
+const ioLed = (item, overload) => {
+  if(item.mode===0)return '';
+  if(item.mode===1)return item.pin4?'yellow':'';
+  if(item.mode===2)return item.pdout&&item.pdout!=='00'?'yellow':'';
+  const status=item.identity?.status;
+  if(item.connected||status===2)return 'green';
+  if(status===3)return 'red';
+  // An overload is reported for the whole master; show it where an assigned device has dropped out.
+  if(item.config_error||(overload&&item.profile&&item.profile!=='unknown'))return 'red blink-fast';
+  if(status===1)return 'green blink-fast';
+  return item.mode===3&&!status?'green blink':'';
 };
 const ledShape = ([name,x,y,side,half,state]) => side
   ? `<path data-led="${name}" class="led ${state}" transform="translate(${x} ${y}) scale(${side} ${-half})" d="M-5-29Q-1-17 6-9"/>`
@@ -301,12 +315,13 @@ class IoLinkMasterPanel extends HTMLElement {
   manageMaster(){
     const master=this.master;if(!master)return;
     const dialog=document.createElement('dialog');dialog.className='master-dialog';
-    dialog.innerHTML=`<h3>Master verwalten</h3><form id="rename-master"><label class="field"><span>Mastername</span><input name="name" value="${esc(master.name)}" required maxlength="120"></label><button class="primary" type="submit">Namen speichern</button></form><hr><h4>Master löschen</h4><p>Entfernt „${esc(master.name)}“ mit Portzuweisungen, zugehörigen Entitäten und Parametersicherungen aus Home Assistant. Eigene Geräteprofile bleiben in der Bibliothek. Am physischen Master wird nichts zurückgesetzt.</p><form id="delete-master"><label class="field"><span>Zum Löschen Masternamen eingeben</span><input name="confirm_name" autocomplete="off" required placeholder="${esc(master.name)}"></label><button class="danger" type="submit" disabled>Master endgültig löschen</button></form><div id="master-dialog-status" role="status"></div><button id="close-master-dialog">Schließen</button>`;
+    dialog.innerHTML=`<h3>Master verwalten</h3><form id="rename-master"><label class="field"><span>Mastername</span><input name="name" value="${esc(master.name)}" required maxlength="120"></label><button class="primary" type="submit">Namen speichern</button></form><hr><form id="lan-ports"><label class="field"><span>Netzwerkkabel angeschlossen an</span><select name="ports">${[['X21','X21'],['X22','X22'],['X21,X22','X21 und X22']].map(([v,l])=>`<option value="${v}" ${v===(master.lan_ports || []).join()?'selected':''}>${l}</option>`).join('')}</select>${icon('chevron')}</label><p class="field-help">Nur für die LEDs in der Abbildung. Der Master meldet nicht, welche Buchse belegt ist.</p><button type="submit">Buchse speichern</button></form><hr><h4>Master löschen</h4><p>Entfernt „${esc(master.name)}“ mit Portzuweisungen, zugehörigen Entitäten und Parametersicherungen aus Home Assistant. Eigene Geräteprofile bleiben in der Bibliothek. Am physischen Master wird nichts zurückgesetzt.</p><form id="delete-master"><label class="field"><span>Zum Löschen Masternamen eingeben</span><input name="confirm_name" autocomplete="off" required placeholder="${esc(master.name)}"></label><button class="danger" type="submit" disabled>Master endgültig löschen</button></form><div id="master-dialog-status" role="status"></div><button id="close-master-dialog">Schließen</button>`;
     this.shadowRoot.append(dialog);dialog.showModal();
     dialog.querySelector('#close-master-dialog').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();
     const deleteForm=dialog.querySelector('#delete-master');deleteForm.elements.confirm_name.oninput=()=>{deleteForm.querySelector('button').disabled=deleteForm.elements.confirm_name.value!==master.name;};
-    const submit=async(e,type,values)=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const result=await this.call(type,{entry_id:master.entry_id,...values});dialog.close();if(type==='delete_master')this.reloadUntil=0;else this.expectReload();await this.refresh(true);this.notify(type==='rename_master'?'Mastername gespeichert.':`Master entfernt.${result.require_restart?' Home Assistant muss neu gestartet werden.':''}`);}catch(error){this.setStatus(dialog.querySelector('#master-dialog-status'),'error',`${sentence(error)} Es wurde nichts geändert.`);button.disabled=false;}};
+    const submit=async(e,type,values)=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const result=await this.call(type,{entry_id:master.entry_id,...values});dialog.close();if(type==='delete_master')this.reloadUntil=0;else this.expectReload();await this.refresh(true);this.notify(type==='rename_master'?'Mastername gespeichert.':type==='set_lan_ports'?'Netzwerkbuchse gespeichert.':`Master entfernt.${result.require_restart?' Home Assistant muss neu gestartet werden.':''}`);}catch(error){this.setStatus(dialog.querySelector('#master-dialog-status'),'error',`${sentence(error)} Es wurde nichts geändert.`);button.disabled=false;}};
     dialog.querySelector('#rename-master').onsubmit=e=>submit(e,'rename_master',{name:e.target.elements.name.value});
+    dialog.querySelector('#lan-ports').onsubmit=e=>submit(e,'set_lan_ports',{ports:e.target.elements.ports.value.split(',')});
     deleteForm.onsubmit=e=>submit(e,'delete_master',{confirm_name:e.target.elements.confirm_name.value});
   }
   bindLibrary(){

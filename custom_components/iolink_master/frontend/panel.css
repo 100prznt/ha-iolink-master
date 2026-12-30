@@ -51,12 +51,15 @@ details p{font-size:var(--fs-m);white-space:pre-wrap}details small{overflow-wrap
 .leds{position:absolute;z-index:3;pointer-events:none;overflow:visible}
 .led{--led:#2ee65c;filter:drop-shadow(0 0 5px var(--led))}
 .led.yellow{--led:#ffd21f}
+.led.red{--led:#ff3b30}
 path.led{fill:none;stroke:var(--led);stroke-width:8;stroke-linecap:round}
 circle.led{fill:var(--led)}
 .led.blink{animation:led 1s steps(1) infinite}
 .led.blink-fast{animation:led .5s steps(1) infinite}
+.led.activity{animation:led-activity 2s steps(1) infinite}
+@keyframes led-activity{0%,8%,20%{opacity:.25}4%,12%,24%{opacity:1}}
 @keyframes led{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.led.blink,.led.blink-fast{animation:none;opacity:.55}}.port-card{z-index:4}@media(max-width:700px){.device-row{flex-wrap:wrap}.device-row>div{flex:1;min-width:60px}.unknown-device{min-width:24px;width:24px;height:30px;font-size:var(--fs-l)}.unknown-device.compact{font-size:var(--fs-s)}.device-row strong{overflow-wrap:normal;word-break:normal}.card-values>div{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.led{animation:none!important}.led.blink,.led.blink-fast{opacity:.55}}.port-card{z-index:4}@media(max-width:700px){.device-row{flex-wrap:wrap}.device-row>div{flex:1;min-width:60px}.unknown-device{min-width:24px;width:24px;height:30px;font-size:var(--fs-l)}.unknown-device.compact{font-size:var(--fs-s)}.device-row strong{overflow-wrap:normal;word-break:normal}.card-values>div{max-width:100%}}
 
 .brand>div{min-width:0}h1{overflow-wrap:anywhere}.master-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.parameter-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.parameter-heading h4{margin:16px 0}.manufacturer-parameters{margin-top:18px;border-top:1px solid var(--line)}.manufacturer-parameters .action-row{flex-wrap:wrap}.master-dialog{max-width:480px;width:calc(100% - 30px);border:1px solid var(--line);border-radius:16px;padding:24px;color:inherit;background:var(--card)}.master-dialog::backdrop{background:#00000080}.master-dialog hr{border:0;border-top:1px solid var(--line);margin:24px 0}.danger{color:var(--bad-text);border-color:var(--bad-text)}.master-dialog [role=status]:not(:empty){margin-top:16px}@media(max-width:700px){h1{font-size:var(--fs-l)}.brand{gap:9px}.master-tools{gap:7px}.parameter-heading button{white-space:nowrap}}
 
