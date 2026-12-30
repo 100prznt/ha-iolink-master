@@ -45,7 +45,7 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 ## Ein Blick ins IO-Link-Panel
 
-![Portübersicht des IO-Link-Panels im Dunkelmodus: Master AL1350 mit angeschlossenen Sensoren und den Messwerten des gewählten Ports](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
+![Portübersicht des IO-Link-Panels im Dunkelmodus: Master AL1351 mit angeschlossenen Sensoren und den Messwerten des gewählten Ports](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
 
 *Portübersicht im Dunkelmodus mit Beispieldaten*
 

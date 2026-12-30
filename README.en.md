@@ -45,7 +45,7 @@ Routine measurement polling reads the devices. Manufacturer parameters selected 
 
 ## A look inside the IO-Link panel
 
-![Port overview of the IO-Link panel in dark mode: AL1350 master with connected sensors and the readings of the selected port](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
+![Port overview of the IO-Link panel in dark mode: AL1351 master with connected sensors and the readings of the selected port](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
 
 *Port overview in dark mode with sample data (the panel is in German)*
 
