@@ -11,13 +11,13 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-package = types.ModuleType("custom_components.ifm_iolink")
-package.__path__ = [str(ROOT / "custom_components/ifm_iolink")]
+package = types.ModuleType("custom_components.iolink_master")
+package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package
-from custom_components.ifm_iolink.decoder import decode, validate_profile
-from custom_components.ifm_iolink.iodd import import_iodd
+from custom_components.iolink_master.decoder import decode, validate_profile
+from custom_components.iolink_master.iodd import import_iodd
 
-ASSETS = ROOT / "custom_components/ifm_iolink/frontend"
+ASSETS = ROOT / "custom_components/iolink_master/frontend"
 PROFILES = [json.loads(p.read_text(encoding="utf-8")) for p in (ASSETS.parent / "profiles").glob("*.json")]
 masters = []
 backups = {}
@@ -62,7 +62,7 @@ for model, count, identifier in [("AL1350", 4, "demo4"), ("AL1352", 8, "demo8")]
         }
     )
 
-HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><ifm-iolink-panel></ifm-iolink-panel><script type="module">import '/ifm_iolink_static/panel.js';document.querySelector('ifm-iolink-panel').hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
+HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -76,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             return self.send(HTML, "text/html; charset=utf-8")
-        relative = unquote(self.path.split("?", 1)[0]).removeprefix("/ifm_iolink_static/")
+        relative = unquote(self.path.split("?", 1)[0]).removeprefix("/iolink_master_static/")
         path = (ASSETS / relative).resolve()
         if not path.is_relative_to(ASSETS.resolve()) or not path.is_file():
             return self.send(b"not found", status=404)

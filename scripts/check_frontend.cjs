@@ -28,7 +28,7 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('#variant option').count(),2);
   await page.locator('#test-raw').fill('4E5C0100');
   await page.getByRole('button',{name:'Übersetzung testen'}).click();
-  await page.waitForFunction(()=>document.querySelector('ifm-iolink-panel').shadowRoot.querySelector('#test-output').textContent.includes('2.006'));
+  await page.waitForFunction(()=>document.querySelector('iolink-master-panel').shadowRoot.querySelector('#test-output').textContent.includes('2.006'));
   await page.screenshot({path:'tmp/library-import.png',fullPage:true});
   await page.getByRole('button',{name:'Geräteprofil speichern'}).click();
   await page.getByText('Geräteprofil gespeichert.',{exact:false}).waitFor();

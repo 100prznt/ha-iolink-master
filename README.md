@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.9.1-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/iolink_master/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
@@ -96,7 +96,20 @@ Das Repository wird als benutzerdefiniertes HACS-Repository verwendet; es ist ni
 
 ### Manuell
 
-Den Ordner `custom_components/ifm_iolink` aus diesem Repository oder dem Release-ZIP nach `/config/custom_components/ifm_iolink` kopieren und Home Assistant neu starten.
+Den Ordner `custom_components/iolink_master` aus diesem Repository oder dem Release-ZIP nach `/config/custom_components/iolink_master` kopieren und Home Assistant neu starten.
+
+### Umstieg von Version 0.9.x oder älter
+
+Ab 0.10.0 heißt die technische Domain `iolink_master` statt `ifm_iolink`. Home Assistant behandelt das als neue Integration, der Master muss deshalb einmal neu hinzugefügt werden. Portzuweisungen, Geräte, Entitäten mit ihren IDs, eigene Profile und Parametersicherungen werden dabei übernommen.
+
+1. **Backup** von Home Assistant erstellen.
+2. Die neue Version über HACS installieren.
+3. Falls noch vorhanden, den Ordner `/config/custom_components/ifm_iolink` löschen. Den alten Eintrag unter **Geräte & Dienste** noch **nicht** löschen, aus ihm werden die Daten übernommen.
+4. Home Assistant neu starten.
+5. **Integration hinzufügen → IO-Link Master** wählen und denselben Master mit Adresse und Zugangsdaten eintragen.
+6. Zuweisungen und Entitäten prüfen, danach den alten Eintrag löschen.
+
+Die Adresse des Panels ändert sich von `/ifm_iolink` zu `/iolink_master`; eigene Links darauf müssen angepasst werden.
 
 ### Master und Sensoren einrichten
 
@@ -169,9 +182,9 @@ Im IO-Link-Panel erscheint das Kommando unter **Kommandos anzeigen** neben der P
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
-python -m ruff check custom_components tests scripts
+python -m ruff check custom_components tests tests_ha scripts
 python -m compileall -q custom_components
-node --check custom_components/ifm_iolink/frontend/panel.js
+node --check custom_components/iolink_master/frontend/panel.js
 ```
 
 Mit `python scripts/preview.py` startet eine lokale Oberflächen-Demo unter `http://127.0.0.1:8765/`. Sie arbeitet ausschließlich mit Beispielwerten. Das Installationspaket erstellt `python scripts/package.py`.

@@ -5,7 +5,7 @@
   "model": "BADU FlowSonic Plus",
   "description": "Speck BADU FlowSonic Plus: Ultraschall-Durchflussmessgerät für den Poolkreislauf mit Temperaturmessung und Summenzählern. Das vorhandene Gerät meldet sich als JUMO flowTRANS US W02 mit Device-ID 0x186831. Originalbild vom Nutzer bereitgestellt.",
   "purpose": "Poolkreislauf: Durchfluss, Wassertemperatur, Summenzähler und Zustandsüberwachung",
-  "image": "/ifm_iolink_static/images/badu-flowsonic-plus.png",
+  "image": "/iolink_master_static/images/badu-flowsonic-plus.png",
   "notes": "Messwerte und Statusanzeigen entsprechen der vom Nutzer bestätigten Node-RED-Übersetzung. Float-Format und Einheiten am Gerät lesend geprüft (64=0, 121=4, 123=2). Das verwandte JUMO-Archiv von 2022 enthält Device-ID 0x186831 nicht und ersetzt dieses Profil daher nicht. Systemfehler bildet wie im Flow das ODER der überwachten Statusflags, einschließlich Grenzwert-/Chargenaktivität. Bytes 8–11 zusätzlich roh sichtbar.",
   "source": "JUMO-flowTRANS_US-20220908-IODD1.1.zip (verwandte Modelle); BADU-Betriebsanleitung 01/2025; bereitgestellter Node-RED-Flow; lesender Hardwareabgleich 12.09.2026.",
   "match": [

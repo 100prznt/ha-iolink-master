@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from custom_components.ifm_iolink.decoder import decode
-from custom_components.ifm_iolink.iodd import import_iodd
+from custom_components.iolink_master.decoder import decode
+from custom_components.iolink_master.iodd import import_iodd
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

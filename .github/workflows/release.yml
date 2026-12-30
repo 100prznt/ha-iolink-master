@@ -22,7 +22,7 @@ jobs:
       - name: Check whether manifest.json's version already has a tag
         id: check
         run: |
-          version=$(python3 -c "import json; print(json.load(open('custom_components/ifm_iolink/manifest.json'))['version'])")
+          version=$(python3 -c "import json; print(json.load(open('custom_components/iolink_master/manifest.json'))['version'])")
           tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           if git rev-parse "$tag" >/dev/null 2>&1; then

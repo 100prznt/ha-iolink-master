@@ -12,12 +12,14 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import IfmClient, IfmError
 from .const import DOMAIN, PLATFORMS, STATIC_URL
 from .coordinator import IfmCoordinator
+from .legacy import adopt_entry, import_storage
 from .parameters import ParameterBackups
 from .profiles import ProfileLibrary
 from .version import installed_version
 
 
 async def async_setup(hass, config):
+    await import_storage(hass)
     library = ProfileLibrary(hass)
     await library.load()
     backups = ParameterBackups(hass)
@@ -32,7 +34,7 @@ async def async_setup(hass, config):
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=DOMAIN,
-        webcomponent_name="ifm-iolink-panel",
+        webcomponent_name="iolink-master-panel",
         sidebar_title="IO-Link",
         sidebar_icon="mdi:lan-connect",
         module_url=f"{STATIC_URL}/panel.js?v={installed_version()}",
@@ -42,6 +44,7 @@ async def async_setup(hass, config):
 
 
 async def async_setup_entry(hass, entry):
+    await adopt_entry(hass, entry, hass.data[DOMAIN]["parameter_backups"])
     client = IfmClient(
         async_get_clientsession(hass),
         entry.data["url"],

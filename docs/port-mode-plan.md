@@ -36,29 +36,29 @@ Falls für Teil 2 weitere direkt-unter-Port-liegende Knoten gebraucht werden (z.
 
 Folgt strukturell exakt dem bestehenden Parameter-Restore-Flow (`restore.py` + `websocket.py:preview_restore`/`restore_parameters`), der genau für "seltene, risikobehaftete, bestätigungspflichtige Schreibaktion" gebaut ist.
 
-**`custom_components/ifm_iolink/api.py`**
+**`custom_components/iolink_master/api.py`**
 - `request()`-Whitelist um den Lesepfad für den aktuellen Portmodus erweitern (`adr.endswith("/mode")`), damit `client.multi()` ihn wie `pdin`/`pin2in` batchen kann.
 - Neue eigenständige Methode `write_port_mode(self, port, mode)`, analog zu `write_parameter()`: eigene strikte Validierung (`port` int 1–8, `mode` int aus `{0, 1, 2, 3}` – Disabled/DI/DO/IO-Link, **nicht** aus `request()`-Whitelist erreichbar), ruft `self._request(f"/iolinkmaster/port[{port}]/mode/setdata", {"newvalue": mode}, empty_response=True)`. Payload-Form live verifiziert.
 
-**`custom_components/ifm_iolink/coordinator.py`**
+**`custom_components/iolink_master/coordinator.py`**
 - Portmodus ändert sich selten – wie `PORT_PROPERTIES` nur alle 60 s im `refresh_metadata`-Zweig mitlesen und im Item-Dict als `item["mode"]` ablegen, damit Panel und Websocket-Snapshot den aktuellen Modus ohne Extra-Request anzeigen können. **Pfad direkt bauen** (`f"/iolinkmaster/port[{port}]/mode"`), nicht über `port_path()`.
 
-**Neues Modul `custom_components/ifm_iolink/port_mode.py`** (Geschwistermodul zu `restore.py`)
+**Neues Modul `custom_components/iolink_master/port_mode.py`** (Geschwistermodul zu `restore.py`)
 - `prepare_mode_change(coordinator, port, target_mode)`: liest aktuellen Modus + Portidentität, warnt falls aktuell ein IO-Link-Gerät verbunden ist (`connected`), baut ein reines Vorschau-Dict `{port, current_mode, target_mode, device_connected, assignment_name, profile_id}`. Keine Schreibzugriffe – Vorbild: `prepare_restore` in `restore.py`.
 - `execute_mode_change(coordinator, port, plan, record, still_current)`: prüft `still_current()` + unveränderten Zustand seit Vorschau erneut, ruft `coordinator.client.write_port_mode(...)`, liest zurück zur Bestätigung, invalidiert `coordinator.metadata_at = 0` (erzwingt sofortigen Metadaten-Refresh) und räumt `coordinator.condition_values` für den Port auf. Vorbild: `execute_restore` in `restore.py`.
 
-**`custom_components/ifm_iolink/websocket.py`**
-- Zwei neue Commands, registriert in `register_commands()`: `ifm_iolink/preview_port_mode` und `ifm_iolink/set_port_mode`.
+**`custom_components/iolink_master/websocket.py`**
+- Zwei neue Commands, registriert in `register_commands()`: `iolink_master/preview_port_mode` und `iolink_master/set_port_mode`.
 - Beide nutzen **denselben** `hass.data[DOMAIN]["parameter_backups"].busy`-Set und dieselbe `backups.plans`-Token-Struktur wie `preview_restore`/`restore_parameters` – 1:1 dasselbe Muster (Token via `secrets.token_urlsafe(24)`, 300 s TTL, an `connection.user.id` + `(entry_id, port)` + Coordinator-Objektidentität gebunden, Single-Use-Pop vor Ausführung). Dadurch blockieren sich Parameter-Restore und Moduswechsel am selben Port automatisch gegenseitig.
 - `assign` prüft bereits `busy` vor einer Profilzuweisung – das greift unverändert auch während eines laufenden Moduswechsels.
 - Nach erfolgreichem `set_port_mode`: `hass.config_entries.async_update_entry(...)` schreibt `entry.options["ports"][port]["mode"]` (neuer Schlüssel neben `profile`/`name`/`location`/`purpose`/`entities`, Default beim Fehlen: `3` = IO-Link). Wechselt ein Port in den DO-Modus (`2`), sollte `profile` dabei auf `"unknown"` zurückgesetzt werden (ein IO-Link-Profil kann keine DO-Prozessdaten decodieren).
 
-**Neues `custom_components/ifm_iolink/switch.py`** (neue Plattform)
+**Neues `custom_components/iolink_master/switch.py`** (neue Plattform)
 - `const.py` – `PLATFORMS` um `"switch"` erweitern.
 - Eine Entity **nur für Ports, deren `mode == 2`** (DO, aus `entry.options["ports"][port]["mode"]`): `IfmPin4Switch(IfmEntity, SwitchEntity)`, liest/schreibt den reinen Ausgangszustand über `/iolinkmaster/port[X]/iolinkdevice/pdout` (Hex-String – Struktur bestätigt, exakte Bit-/Byte-Kodierung für den DO-Fall vor der Implementierung noch an einem Port mit `mode=DO` gegenlesen). Das ist die einzige Stelle, an der eine normale, automatisierbare HA-Entity entsteht – der Moduswechsel selbst bleibt Panel-only.
 - `__init__.py`s erwartete-`unique_id`-Menge um `prefix + "pin4_do"` erweitern, aber **nur** wenn `mode == 2`, sonst greift die Aufräumlogik korrekt und entfernt das Switch-Entity, sobald ein Port zurück auf IO-Link umgeschaltet wird.
 
-**Frontend (`custom_components/ifm_iolink/frontend/panel.js`)**
+**Frontend (`custom_components/iolink_master/frontend/panel.js`)**
 - Im Inspector (Bereich analog zu „Sensortausch & Sicherung“) ein neues `<details>` „Portmodus“ mit: aktuellem Modus, einer Auswahl (IO-Link / Digitalausgang), einem Hinweistext bei aktuell verbundenem Sensor, und demselben Vorschau→Bestätigen-Dialogmuster wie `previewRestore()` – neue Methode `previewPortMode()` ruft `preview_port_mode`, öffnet einen `<dialog>` mit Warnung + Checkbox-Bestätigung, ruft bei Bestätigung `set_port_mode`.
 
 ## Stand nach 0.5.0
@@ -89,7 +89,7 @@ Umgesetzt: `IfmClient.write_port_output()` in `api.py`, `pdout`-Read im Coordina
 ## Verifikation (Teil 1 + 2)
 
 1. `python -m pytest -q` (bestehende Suite darf nicht brechen – v. a. `tests/test_coordinator.py`, `tests/test_websocket.py`, `tests/test_api.py`, die um Tests für `write_port_mode`, `preview_port_mode`/`set_port_mode` und die `switch`-Plattform zu ergänzen sind).
-2. `node --check custom_components/ifm_iolink/frontend/panel.js` nach jeder Panel-Änderung.
+2. `node --check custom_components/iolink_master/frontend/panel.js` nach jeder Panel-Änderung.
 3. `python -m ruff check custom_components tests scripts` und `python -m compileall -q custom_components`.
 4. Vor der `switch.py`-Implementierung noch das exakte `pdout`-Byteformat für den DO-Fall an einem Port mit `mode=DO` gegenlesen (z. B. Ausgang manuell schalten und `pdout` per `getdata` beobachten).
 5. Manueller Test im IO-Link-Panel (`scripts/preview.py` für UI-Layout, echter Master für Funktionstest): Portmodus-Wechsel eines Test-Ports zu DO, Ausgang per neuem `switch`-Entity schalten, zurück zu IO-Link wechseln und prüfen, dass der ursprüngliche Sensor wieder erkannt wird.

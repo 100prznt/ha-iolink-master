@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.ifm_iolink.port_mode import execute_mode_change, prepare_mode_change
+from custom_components.iolink_master.port_mode import execute_mode_change, prepare_mode_change
 
 
 def setup(mode=3, connected=True):

@@ -35,7 +35,7 @@ Am tatsächlichen Gerät gelesen: Index 64 = 0 (Float), 121 = 4 (m³/h), 123 = 2
 - Lokale Netzsuche bis 1024 IPv4-Adressen, maximal 24 gleichzeitige Prüfungen. VLANs werden nicht automatisch überbrückt. Bei aktiviertem Security Mode manuell per HTTPS einrichten.
 - Zugangsdaten nur bei Bedarf; Passwortzugriffe erfordern HTTPS. TLS-Prüfung ist standardmäßig an und kann für eigene Gerätezertifikate explizit deaktiviert werden.
 - Profilverwaltung, Portzuweisung und Debug-Export benötigen einen Home-Assistant-Administrator.
-- Eigene Profile liegen in Home Assistants `.storage/ifm_iolink.profiles`, Portzuweisungen in den Config-Entry-Optionen. Zusätzlich liegen Parametersicherungen in `.storage/ifm_iolink.parameter_backups`. Alle gehören in das normale HA-Backup.
+- Eigene Profile liegen in Home Assistants `.storage/iolink_master.profiles`, Portzuweisungen in den Config-Entry-Optionen. Zusätzlich liegen Parametersicherungen in `.storage/iolink_master.parameter_backups`. Alle gehören in das normale HA-Backup.
 - Bei Profilwechsel entfernt die Integration die alten, nicht mehr passenden Entitätsregistrierungen dieses Ports. Automationen, die auf solche Entitäten zeigen, müssen entsprechend angepasst werden.
 
 

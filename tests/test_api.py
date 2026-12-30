@@ -5,7 +5,7 @@ import aiohttp
 import pytest
 from aiohttp import web
 
-from custom_components.ifm_iolink.api import IfmAuthError, IfmClient, IfmError, discover, normalize_url
+from custom_components.iolink_master.api import IfmAuthError, IfmClient, IfmError, discover, normalize_url
 
 
 async def serve(handler, test):

@@ -55,7 +55,7 @@ def safe_image(value: str) -> bool:
         return False
     if not value:
         return True
-    if value.startswith(("/local/", "/ifm_iolink_static/")):
+    if value.startswith(("/local/", "/iolink_master_static/")):
         return not any(c in value for c in ("..", "\\", "\n", "\r"))
     if re.fullmatch(r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+", value):
         return True

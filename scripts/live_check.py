@@ -10,18 +10,18 @@ import aiohttp
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-package = types.ModuleType("custom_components.ifm_iolink")
-package.__path__ = [str(ROOT / "custom_components/ifm_iolink")]
+package = types.ModuleType("custom_components.iolink_master")
+package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package
-from custom_components.ifm_iolink.api import IfmClient, data_value
-from custom_components.ifm_iolink.const import port_path
-from custom_components.ifm_iolink.decoder import decode
+from custom_components.iolink_master.api import IfmClient, data_value
+from custom_components.iolink_master.const import port_path
+from custom_components.iolink_master.decoder import decode
 
 
 async def main(urls):
     profiles = [
         json.loads(p.read_text(encoding="utf-8"))
-        for p in (ROOT / "custom_components/ifm_iolink/profiles").glob("*.json")
+        for p in (ROOT / "custom_components/iolink_master/profiles").glob("*.json")
     ]
     async with aiohttp.ClientSession() as session:
         for url in urls:
