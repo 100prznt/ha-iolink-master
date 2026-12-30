@@ -2,78 +2,87 @@
 
 [Deutsch](https://github.com/100prznt/ha-iolink-master/blob/main/README.md) | **English**
 
-<p align="center"><strong>Industrial sensors for your smart home.<br>Pool, heating and compressed air – connected locally, monitored together.</strong></p>
-
-[![Version](https://img.shields.io/badge/version-0.11.0-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/iolink_master/manifest.json)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
+[![Version](https://img.shields.io/badge/version-0.11.0-blue)](https://github.com/100prznt/ha-iolink-master/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
-[![Local](https://img.shields.io/badge/Connection-Local-success)](#features)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
-> **Independent continuation.** This project is based on [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) and is developed independently by [100prznt](https://github.com/100prznt) – see [Changes from the original](docs/changes.en.md).
-
-The **IO-Link Master** integration connects the ifm masters **AL1350, AL1351, AL1352 and AL1353 with IoT Core** directly to Home Assistant. Pressure, flow, temperature and device status become useful entities for dashboards, history and your own automations – without a cloud service, MQTT broker or Node-RED in between.
-
-The graphical IO-Link panel places the master at the centre, with connections to its devices. Each device shows its image, name, area, purpose and live readings. A shared device library, IODD import and parameter backups help you manage the entire installation in one place.
-
-<p align="center"><a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#parameter-backup-and-sensor-replacement">Parameter backups</a> · <a href="#custom-devices-and-iodd-import">Custom devices</a></p>
-
-## Features
-
-| Feature | What it offers |
-|---|---|
-| **Direct local connection** | Process data goes directly from the IoT Core to Home Assistant. The default polling interval is two seconds and can be configured per master. |
-| **Master discovery and setup** | DHCP discovery, scanning a specified private IPv4 network or entering the IoT address manually. Model and serial number are checked. |
-| **Graphical port overview** | Master image, connecting lines, device cards and current readings in the dedicated **IO-Link** Home Assistant sidebar panel. |
-| **Multiple masters** | Switch between installations, rename masters and remove them from Home Assistant when needed. |
-| **Shared device library** | Create a profile once and reuse it on several ports. Device name, area and purpose remain individual to each connection. |
-| **Manufacturer file import** | Read IODD ZIP/XML files, select variants and import supported process data, parameters and images. |
-| **Custom devices** | Edit descriptions, images and JSON decoding profiles, then test the decoding against a raw value. |
-| **Unknown device diagnostics** | Download a debug file containing raw values and device identification to help create a profile, including with assistance from ChatGPT. |
-| **Read device parameters** | Read individual values or all manufacturer parameters defined in the profile at the click of a button. |
-| **Backup and restore** | Store parameter backups per port, export/import JSON, review a restore preview and download the restore report. |
-| **Home Assistant entities** | Sensors and binary sensors for measurements and status, ready for your own charts, notifications and automations. |
-| **Parameters as entities** | Pick individual manufacturer parameters per port in the parameter list; each becomes its own `sensor` (read-only) or, for writable integer parameters, a `number` or `select` entity you can also set from Home Assistant. |
-| **Master diagnostics as entities** | Supply voltage, power consumption, temperature and supervision status of the master itself as a `sensor` or `binary_sensor` entity, and as a summary on the port overview. |
-| **Pin 2 digital input as an entity** | Pin 2 of every IO-Link port is always a digital input at the hardware level, regardless of port mode or assigned profile – available as its own `binary_sensor` entity per port. |
-| **Port-mode switching (pin 4)** | Switch between IO-Link, digital output, digital input and disabled in the IO-Link panel – with preview and confirmation, since switching disconnects a connected sensor from the port. A DO-mode port exposes the output state as a `switch` entity, a DI-mode port the input state as a `binary_sensor` entity. |
-| **Version display** | The installed version is visible directly on the port overview. HACS shows updates themselves via its own `update` entity. |
-| **Manufacturer commands** | Fixed write commands (index + integer value) defined in the profile, for actions the IODD doesn't cover, e.g. starting a calibration – sent directly from the IO-Link panel. |
-
-Routine measurement polling reads the devices. Manufacturer parameters selected as entities are read on startup, after every change and once an hour. **Writes otherwise only happen during an explicitly confirmed parameter restore, or when you set a parameter's `number` entity.** The integration does not configure master network settings; the IO-Link port operating mode (IO-Link/digital output/digital input/disabled) can only be changed via the checked preview in the IO-Link panel since 0.5.0, never automatically or through an automation.
-
-## A look inside the IO-Link panel
+This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and AL1353 with IoT Core** directly to Home Assistant. Pressure, flow, temperature and device status become entities for dashboards, history and automations. No cloud, MQTT broker or Node-RED is needed.
 
 ![Port overview of the IO-Link panel in dark mode: AL1351 master with connected sensors and the readings of the selected port](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
 
-*Port overview in dark mode with sample data (the panel is in German)*
+*Port overview in dark mode with sample data. The panel is in German.*
 
-**Your installation at a glance:** The port overview shows the master at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, area and purpose on the right, together with process values, manufacturer parameters and backup functions.
+[Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Upgrading from 0.9.x](#upgrading-from-version-09x-or-earlier) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
-**Create once, reuse across ports:** The device library contains both bundled and custom profiles. Import manufacturer IODDs or use the profile editor to add device information, images and raw-data decoding, and test the result. The same profile can then be selected on multiple ports.
+> This project is based on [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) and is developed independently by [100prznt](https://github.com/100prznt). [Changes from the original](docs/changes.en.md)
+
+## Features
+
+**Connection**
+
+- Local polling of the IoT Core, every two seconds by default and configurable per master
+- Set up one or more masters through DHCP discovery, a network scan or their address
+
+**“IO-Link” panel in the sidebar**
+
+- Port overview with master image, LEDs, connecting lines and live readings
+- Name, Home Assistant area and purpose for each port
+- Switch pin 4 between IO-Link, digital output, digital input and disabled
+
+**Home Assistant entities**
+
+| Source | Entity |
+|---|---|
+| Sensor readings and status | `sensor`, `binary_sensor` |
+| Selected device parameters | `sensor`, or `number` / `select` for writable integers |
+| Pin 2 (always a digital input) | `binary_sensor` |
+| Pin 4 as digital input / digital output | `binary_sensor` / `switch` |
+| Voltage, power, temperature and status of the master | `sensor`, `binary_sensor` |
+
+**Devices and parameters**
+
+- Device library: create a profile once and use it on several ports
+- Import manufacturer IODD files, or write and test your own profiles
+- Read parameters, back them up and restore them after replacing a sensor
+- Send fixed manufacturer commands, e.g. to start a calibration
+
+### When does it write to devices?
+
+Routine polling only reads. Values are written only when
+
+- you confirm a parameter restore or a port-mode change after its preview,
+- you send a manufacturer command from the panel,
+- a `number`, `select` or `switch` entity is set, by hand or by an automation.
+
+The integration never changes the master's network settings.
 
 ## Supported devices
 
 | Device | Scope | Validation |
 |---|---|---|
 | **ifm AL1350** | IoT master with four IO-Link ports | Tested on two physical masters |
-| **ifm AL1351** | Same as AL1350, grey version for the food industry | Implemented; physical hardware testing pending |
-| **ifm AL1352** | IoT master with eight IO-Link ports | Implemented; physical hardware testing pending |
-| **ifm AL1353** | Same as AL1352, grey version for the food industry | Implemented; physical hardware testing pending |
+| **ifm AL1351** | Same as AL1350, grey version for the food industry | Hardware test pending |
+| **ifm AL1352** | IoT master with eight IO-Link ports | Hardware test pending |
+| **ifm AL1353** | Same as AL1352, grey version for the food industry | Hardware test pending |
 | **ifm PN7094** | Pressure, device status, OUT1/OUT2; Default and Status B profiles | Status B checked on physical sensors |
 | **ifm PN7096** | Pressure, device status, OUT1/OUT2; Default and Status B profiles | Status B checked on physical sensors |
-| **ifm LDH292** | Humidity, temperature, device status | Implemented; physical hardware testing pending |
-| **ifm PG1406** | Pressure (-0.124…2.5 bar), device status | Implemented; physical hardware testing pending |
-| **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Implemented; physical hardware testing pending |
-| **ifm SV4200** | Flow (1.0…20.0 l/min), temperature, OUT1/OUT2 | Implemented; physical hardware testing pending |
-| **ifm KQ1000** | Fill level (distance), device status, OUT1/OUT2/OUT3; tank calibration commands (empty/full), factory reset, blink | Implemented; physical hardware testing pending |
+| **ifm LDH292** | Humidity, temperature, device status | Hardware test pending |
+| **ifm PG1406** | Pressure (-0.124…2.5 bar), device status | Hardware test pending |
+| **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Hardware test pending |
+| **ifm SV4200** | Flow (1.0…20.0 l/min), temperature, OUT1/OUT2 | Hardware test pending |
+| **ifm KQ1000** | Fill level (distance), device status, OUT1/OUT2/OUT3; tank calibration commands (empty/full), factory reset, blink | Hardware test pending |
 | **Speck BADU FlowSonic Plus** | Flow, temperature, two totalizers and status flags | Real readings and Node-RED mapping checked |
 | **Other IO-Link devices** | IODD import or a custom JSON profile | Depends on the device format and supported data types |
 
-The daily value **“Filtered water volume today”** can be derived from a totalizer using a Home Assistant Utility Meter. It is not a separate IO-Link process value supplied by the device.
-
 ## Installation
+
+**Requirements**
+
+- Home Assistant 2025.7 or later, tested with 2026.8.3
+- A master with a reachable IoT Core
+- Administrator permissions in Home Assistant for the panel
+- HTTPS if access to the master is password-protected
 
 ### Through HACS
 
@@ -82,11 +91,17 @@ The daily value **“Filtered water volume today”** can be derived from a tota
 3. Download **IO-Link Master**.
 4. Restart Home Assistant.
 
-This is a custom HACS repository; it is not automatically included in the default HACS catalogue. [HACS documentation](https://www.hacs.xyz/docs/faq/custom_repositories/)
-
 ### Manual installation
 
-Copy the `custom_components/iolink_master` folder from this repository or the release ZIP to `/config/custom_components/iolink_master`, then restart Home Assistant.
+Copy the `custom_components/iolink_master` folder to `/config/custom_components/iolink_master` and restart Home Assistant.
+
+### Setting up masters and sensors
+
+1. Open **Settings → Devices & services → Add integration → IO-Link Master**.
+2. Scan the private network or enter the master's address. If it is in another VLAN, enter the address.
+3. Open **IO-Link** in the sidebar and select a port.
+4. Assign a device profile. Profiles matching the device are marked in the list.
+5. Set the device name, area and purpose, then save.
 
 ### Upgrading from version 0.9.x or earlier
 
@@ -101,22 +116,9 @@ From 0.10.0 the technical domain is `iolink_master` instead of `ifm_iolink`. Hom
 
 The panel address changes from `/ifm_iolink` to `/iolink_master`; update your own links to it.
 
-### Setting up masters and sensors
-
-1. Open **Settings → Devices & services → Add integration → IO-Link Master**.
-2. Scan the private network or enter the master's IoT address.
-3. Open **IO-Link** in the Home Assistant sidebar.
-4. Select a port and assign a suitable device profile. Matching vendor/device identifiers are highlighted in the dropdown.
-5. Enter the device name and purpose, choose the Home Assistant area and save. The device is assigned to that area.
-6. Use the resulting entities in your dashboards and automations.
-
-**Requirements:** Home Assistant 2025.7 is the minimum target version, with a reachable IoT Core and correctly configured IO-Link ports. Testing used Home Assistant 2026.8.3. IO-Link panel management requires administrator permissions. Network scanning operates within reachable private IPv4 networks; a manual address can be used across VLANs. Password-based access to a master requires HTTPS.
-
 ## Parameter backup and sensor replacement
 
-Use **Parameterliste anzeigen → Alle Gerätedaten lesen → Lesen** (“Show parameter list → Read all device data → Read”) to fetch all profile parameters. Individual parameters also have their own **Lesen** (“Read”) button.
-
-The **Sensortausch & Sicherung** (“Sensor replacement & backup”) section offers these actions in order. The German labels below match the current interface:
+In the panel under **Sensortausch & Sicherung** (“Sensor replacement & backup”):
 
 | Interface action | Meaning |
 |---|---|
@@ -126,62 +128,37 @@ The **Sensortausch & Sicherung** (“Sensor replacement & backup”) section off
 | **JSON-Sicherung wiederherstellen** | Select an existing JSON backup and restore it through the same validation and confirmation process. |
 | **Protokoll herunterladen** | Download the report showing original values, confirmed changes and errors from the last restore attempt. |
 
-When replacing a sensor, its device identification and profile must match; the replacement's serial number may differ. Supported writable parameters are transferred individually and read back. Unchanged values, read-only values and system commands are skipped. The process stops on an error, leaving any values already written in place. The report records the result; there is no automatic rollback.
+- **Matching device:** device identification and profile must match; the serial number may differ.
+- **Transfer:** writable parameters are transferred one by one and read back. Unchanged values, read-only values and system commands are skipped.
+- **On an error:** the process stops. Values already written stay in place; there is no automatic rollback.
+- **Scope:** only the parameters in the profile are backed up, not a complete device image.
 
-The backup covers **the parameters defined in the profile**, not a complete device image. The BADU profile currently contains three verified format/unit parameters. The master's automatic IO-Link Data Storage function is separate and is not enabled by this integration. Details and limitations: [Technical notes (German)](docs/technical-notes.md).
+The master's own Data Storage function is separate and is not enabled. [Technical notes (German)](docs/technical-notes.md)
 
 ## Custom devices and IODD import
 
-In the **Gerätebibliothek** (“Device library”), import a manufacturer's IODD as ZIP or XML, select the appropriate variant and review the preview. Device images included in a ZIP are imported; a standalone XML file does not contain external image files.
+**With an IODD:** import the manufacturer's ZIP or XML file in the **Gerätebibliothek** (“Device library”), select the variant and check the preview. Device images are only taken from ZIP files. Anything the importer does not support is shown as a note.
 
-The importer supports integers, booleans, IEEE-754 floats, simple records, bit positions and static scaling, among other features. Unsupported or ambiguous definitions are reported as notes. Depending on the sensor, the profile may need further adjustments.
+**Without an IODD:** assign the port as **Unbekannt** (“Unknown”) and download the debug file. Its raw values and device identification help you create a JSON profile, which you can test directly in the panel. Profiles contain only data, no executable code.
 
-Without a suitable IODD, assign the device as **Unbekannt** (“Unknown”) and export a debug file. This can help you create a custom JSON decoding profile, test it directly in the IO-Link panel, add an image and description, and assign it to several ports. Profiles describe data decoding; they do not contain executable Python or JavaScript code. [Profile format and examples (German)](docs/device-profiles.md)
+More: [Profile format and examples (German)](docs/device-profiles.md) · [Custom commands](docs/commands.en.md)
 
-### Defining a custom command
+**Daily consumption:** a Utility Meter helper in Home Assistant turns a totalizer into a daily value, e.g. the volume of water filtered today.
 
-A command writes a fixed integer value to index/subindex 0 of the sensor – meant for manufacturer commands not covered by the IODD, e.g. "start calibration". In the profile editor this is a top-level `commands` array, next to `parameters`:
-
-```json
-{
-  "commands": [
-    {
-      "index": 2,
-      "value": 208,
-      "name": "Calibrate empty tank",
-      "description": "Calibrates the sensor against the empty tank"
-    },
-    {
-      "index": 2,
-      "value": 209,
-      "name": "Calibrate full tank",
-      "description": "Calibrates the sensor against the full tank"
-    }
-  ]
-}
-```
-
-- `index`: the parameter index (0–65535). Several commands may share the same index, as shown here – typical for a "system command" parameter where different values trigger different actions. What must be unique is the combination of `index` **and** `value`.
-- `value`: the value to write, a single byte (0–255). Subindex is always 0.
-- `name`, `description`: label and help text for the "Send" button in the IO-Link panel.
-
-The command shows up in the IO-Link panel under **Show commands**, next to the parameter list; clicking **Send** writes the value immediately, with no further confirmation dialog. Before every send, the connected device's identity is checked fresh against `match`, so a sensor swapped in the meantime doesn't accidentally receive the same command.
-
-## Development, testing and feedback
+## Development
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m ruff check custom_components tests tests_ha scripts
-python -m compileall -q custom_components
 node --check custom_components/iolink_master/frontend/panel.js
 ```
 
-Run `python scripts/preview.py` to start a local interface demo at `http://127.0.0.1:8765/`. It uses sample values only. Build the installation archive with `python scripts/package.py`.
+`python scripts/preview.py` starts a demo of the panel with sample values at `http://127.0.0.1:8765/`. `python scripts/package.py` builds the installation archive. [Validation scope (German)](docs/validation.md)
 
-**264 automated tests** cover decoding, IODD import, API errors and restore validation, among other areas. A restore without value changes has been checked on a physical PN7094; actual changes and failure scenarios have so far been simulated. [Validation scope (German)](docs/validation.md)
+## Feedback
 
-Bug reports, AL1351, AL1352 and AL1353 hardware experiences and new sensor profiles are welcome through [GitHub Issues](https://github.com/100prznt/ha-iolink-master/issues). Please include the model, firmware, integration version and observed problem. Before uploading debug files or backups publicly, check them for private names, serial numbers and other installation-specific information.
+Bug reports, experiences with AL1351, AL1352 and AL1353 and new sensor profiles are welcome as [GitHub issues](https://github.com/100prznt/ha-iolink-master/issues). Please include the model, firmware and integration version. Debug files and backups can contain private names and serial numbers, so check them before uploading.
 
 ## Licence and project
 
