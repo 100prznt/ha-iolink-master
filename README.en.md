@@ -81,21 +81,17 @@ The integration never changes the master's network settings.
 
 **Requirements**
 
-- Home Assistant 2025.7 or later, tested with 2026.8.3
+- Home Assistant 2026.11 or later, tested with 2026.12.4
 - A master with a reachable IoT Core
 - Administrator permissions in Home Assistant for the panel
 - HTTPS if access to the master is password-protected
 
 ### Through the Marketplace
 
-From Home Assistant 2026.11, HACS is built in as the **Marketplace**.
-
 1. Open **Settings → Marketplace** and select **Add from link**. This needs a connected GitHub account; Home Assistant guides you through it.
 2. Enter `https://github.com/100prznt/ha-iolink-master` and add it.
 3. Open **IO-Link Master** and install it.
 4. Restart Home Assistant if it asks you to.
-
-Up to Home Assistant 2026.10: add the same address in HACS under **Custom repositories** with the category **Integration**, download **IO-Link Master** and restart Home Assistant.
 
 ### Manual installation
 
