@@ -13,6 +13,11 @@ const assert = require('node:assert/strict');
   await page.evaluate(()=>document.documentElement.style.setProperty('--primary-color','rgb(120, 60, 180)'));
   assert.equal(await background(),'rgb(120, 60, 180)'); // follows the Home Assistant theme
   await page.evaluate(()=>document.documentElement.style.removeProperty('--primary-color'));
+  const surface=()=>page.locator('.inspector').evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]);
+  const dark={'--card-background-color':'rgb(28, 28, 28)','--primary-text-color':'rgb(225, 225, 225)'};
+  await page.evaluate(v=>Object.entries(v).forEach(([k,c])=>document.documentElement.style.setProperty(k,c)),dark);
+  assert.deepEqual(await surface(),Object.values(dark)); // dark mode comes from the same theme variables
+  await page.evaluate(v=>Object.keys(v).forEach(k=>document.documentElement.style.removeProperty(k)),dark);
   assert.match(await page.locator('footer span').last().textContent(),/^v\d+\.\d+\.\d+$/);
   assert.equal(await page.locator('[data-port]').count(),4);
   assert.equal(await page.locator('[data-value="1:flow"]').first().textContent(),'4,424 m³/h');

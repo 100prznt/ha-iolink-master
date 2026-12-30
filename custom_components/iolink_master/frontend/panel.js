@@ -13,7 +13,7 @@ class IoLinkMasterPanel extends HTMLElement {
   constructor() {
     super(); this.attachShadow({mode:'open'}); this.data={masters:[],profiles:[]}; this.page='overview'; this.port=1; this.draft=initialProfile(); this.parameterReads=new Map(); this.parameterBackups=new Map(); this.parameterBusy=new Set(); this.restoreReports=new Map();
   }
-  set hass(value) { this._hass=value; if (this.isConnected && !this.started) this.start(); }
+  set hass(value) { this._hass=value; this.style.colorScheme=value?.themes?.darkMode?'dark':'light'; if (this.isConnected && !this.started) this.start(); }
   connectedCallback() { if (this._hass) this.start(); }
   disconnectedCallback() { clearInterval(this.timer); this.resizeObserver?.disconnect(); this.started=false; }
   start() { if(this.started)return; this.started=true; this.render(); this.refresh(); this.timer=setInterval(()=>this.refresh(),2000); }
@@ -297,7 +297,7 @@ class IoLinkMasterPanel extends HTMLElement {
       const port=Number(card.dataset.port),left=port%2===1,rect=card.getBoundingClientRect(),rowIndex=Math.floor((port-1)/2);
       const x=(left?rect.right:rect.left)-box.left,y=(rect.top+rect.height/2)-box.top;
       const endX=img.left-box.left+img.width*(left?54/240:186/240),endY=img.top-box.top+img.height*rows[rowIndex];
-      const elbow=(left?img.left-9-lanes[rowIndex]*7:img.right+9+lanes[rowIndex]*7)-box.left,color=port===this.port?'var(--accent-line)':'#a9becd';
+      const elbow=(left?img.left-9-lanes[rowIndex]*7:img.right+9+lanes[rowIndex]*7)-box.left,color=port===this.port?'var(--accent-line)':'var(--wire)';
       const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M ${x} ${y} H ${elbow} V ${endY} H ${endX}`);path.setAttribute('fill','none');path.setAttribute('stroke',color);path.setAttribute('stroke-width','1.5');svg.append(path);
       const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',endX);dot.setAttribute('cy',endY);dot.setAttribute('r','3');dot.setAttribute('fill',color);svg.append(dot);
     });
