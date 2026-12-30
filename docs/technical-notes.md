@@ -28,6 +28,21 @@ Am tatsächlichen Gerät gelesen: Index 64 = 0 (Float), 121 = 4 (m³/h), 123 = 2
 
 **Importumfang:** IODD 1.1, Ganzzahlen, Bool, IEEE-754-Floats, einfache Records, Datentypreferenzen, Bitpositionen, statische Skalierungen, ausgewählte Standardeinheiten, Bilder und explizite Herstellerparameter. Nicht unterstützte Datentypen/Einheiten und bedingte Darstellungen werden angezeigt. Dies ist kein vollständiger IODD-Interpreter für jeden Sensor am Markt. Geräteeinstellungen werden nicht automatisch geschrieben. XML allein enthält keine Bilddateien; dafür das vollständige ZIP verwenden.
 
+## LEDs in der Masterabbildung
+
+Die Abbildung zeigt die LEDs aus den Werten der letzten Abfrage. Der Master meldet seine LEDs nicht selbst, sie werden deshalb abgeleitet:
+
+| LED | Anzeige |
+|---|---|
+| RDY | grün, solange der Master antwortet |
+| US | grün, solange der Master eine Versorgungsspannung meldet |
+| IO im Modus IO-Link | grün bei OPERATE; blinkt mit 2 Hz bei PREOPERATE und mit 1 Hz ohne Gerät |
+| IO als Digitaleingang oder -ausgang | gelb, solange Pin 4 eingeschaltet ist |
+| DI | gelb, solange Pin 2 eingeschaltet ist |
+| IoT, L/A, X21, X22 und rote Fehleranzeigen | immer aus, dafür fragt die Integration keine Werte ab |
+
+Ist der Master nicht erreichbar, bleiben alle LEDs aus. Die Blinkmuster laufen nicht synchron zum Gerät. RDY, DI und die grünen IO-Zustände folgen Auszügen aus ifm-Betriebsanleitungen. US in Grün, Gelb bei Digitaleingang/-ausgang und die Statuswerte 0 (kein Gerät) und 1 (PREOPERATE) sind noch nicht am Gerät geprüft.
+
 ## Betrieb
 
 - Standardintervall 2 Sekunden; pro Master in den Integrationsoptionen einstellbar. Requests sind serialisiert.
