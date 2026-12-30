@@ -1,4 +1,10 @@
 const BASE = '/iolink_master_static';
+const STYLESHEET = `${BASE}/panel.css${new URL(import.meta.url).search}`;
+// Loaded once and before the first render, a <link> would show the page unstyled until it has loaded.
+const styles = fetch(STYLESHEET).then(async response=>{
+  if(!response.ok)throw Error(response.statusText);
+  const sheet=new CSSStyleSheet();sheet.replaceSync(await response.text());return sheet;
+}).catch(()=>null);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initialProfile = () => ({id:'custom_mein_sensor',name:'Mein Sensor',manufacturer:'',model:'',description:'',purpose:'',image:'',notes:'',length:2,fields:[{key:'value',name:'Messwert',type:'int',offset:0,length:2,scale:0.01,precision:2}]});
 const formatValue = (value, field) => value == null ? '—' : typeof value === 'boolean' ? (value ? 'Aktiv' : 'Inaktiv') : `${new Intl.NumberFormat('de-DE',{maximumFractionDigits:field.precision ?? 3}).format(value)}${field.unit ? ' '+field.unit : ''}`;
@@ -63,8 +69,14 @@ class IoLinkMasterPanel extends HTMLElement {
   }
   set hass(value) { this._hass=value; this.style.colorScheme=value?.themes?.darkMode?'dark':'light'; if (this.isConnected && !this.started) this.start(); }
   connectedCallback() { if (this._hass) this.start(); }
-  disconnectedCallback() { clearInterval(this.timer); this.resizeObserver?.disconnect(); this.started=false; }
-  start() { if(this.started)return; this.started=true; this.render(); this.refresh(); this.timer=setInterval(()=>this.refresh(),2000); }
+  disconnectedCallback() { clearInterval(this.timer); this.timer=null; this.resizeObserver?.disconnect(); this.started=false; }
+  async start() {
+    if(this.started)return; this.started=true;
+    const sheet=await styles;
+    if(!this.started || this.timer)return;
+    if(sheet)this.shadowRoot.adoptedStyleSheets=[sheet];else this.linkStyles=true;
+    this.timer=setInterval(()=>this.refresh(),2000); this.render(); this.refresh();
+  }
   async call(type, values={}) { return this._hass.callWS({type:`iolink_master/${type}`,...values}); }
   async refresh(force=false) {
     if(this.loading)return; this.loading=true;
@@ -78,7 +90,7 @@ class IoLinkMasterPanel extends HTMLElement {
     try {
       if(next.profiles){this.profilesLoaded=true;this.profileRevision=next.profile_revision;}else{next.profiles=this.data.profiles;if(next.profile_revision!==this.profileRevision)this.profilesLoaded=false;}
       const signature=JSON.stringify([next.masters.map(m=>[m.entry_id,m.name]),next.profiles.map(p=>[p.id,p.name])]);
-      this.data=next; if(!next.masters.some(m=>m.entry_id===this.masterId)) this.masterId=next.masters[0]?.entry_id;
+      this.data=next; this.loaded=true; if(!next.masters.some(m=>m.entry_id===this.masterId)) this.masterId=next.masters[0]?.entry_id;
       if(force || signature!==this.signature){this.signature=signature;this.render();}else this.paint();
     } catch(error) { this.fail('Anzeige konnte nicht aktualisiert werden',error,'Lade die Seite neu.'); }
   }
@@ -101,7 +113,7 @@ class IoLinkMasterPanel extends HTMLElement {
   setStatus(el,type,message){if(el)el.innerHTML=message?alertBox(type,message):'';}
   render() {
     const master=this.master;
-    this.shadowRoot.innerHTML=`<link rel="stylesheet" href="${BASE}/panel.css?v=${esc(this.data.version || '')}"><div class="app">
+    this.shadowRoot.innerHTML=`${this.linkStyles?`<link rel="stylesheet" href="${esc(STYLESHEET)}">`:''}<div class="app">
       <header><div class="brand"><img class="brand-logo" src="${BASE}/images/logo.svg" alt=""><div><span class="eyebrow">LOKAL VERBUNDEN</span><h1>IO-Link Übersicht</h1></div></div><div class="header-actions"><a href="/config/integrations/dashboard/add?domain=iolink_master">+ Master hinzufügen</a></div></header>
       <div class="toolbar"><nav><button data-page="overview" class="${this.page==='overview'?'active':''}">Portübersicht</button><button data-page="library" class="${this.page==='library'?'active':''}">Gerätebibliothek <span>${this.data.profiles.length}</span></button></nav>
       ${master?`<label class="master-choice">Master <select id="master">${this.data.masters.map(m=>`<option value="${esc(m.entry_id)}" ${m===master?'selected':''}>${esc(m.name)}</option>`).join('')}</select>${icon('chevron')}</label>`:''}</div>
@@ -115,7 +127,8 @@ class IoLinkMasterPanel extends HTMLElement {
     this.resizeObserver?.disconnect();const grid=this.shadowRoot.querySelector('.topology-grid');if(grid){this.resizeObserver=new ResizeObserver(()=>this.drawWires());this.resizeObserver.observe(grid);this.shadowRoot.querySelector('.master-device img').onload=()=>this.drawWires();}
   }
   overview() {
-    const master=this.master;if(!master)return `<section class="empty"><h2>Dein erster IO-Link-Master</h2><p>Füge einen AL1350, AL1351, AL1352 oder AL1353 hinzu. Du kannst das lokale Netzwerk durchsuchen oder die IoT-Adresse direkt eintragen.</p><a class="primary button" href="/config/integrations/dashboard/add?domain=iolink_master">Master einrichten</a><p>Ein bereits eingerichteter Master erscheint hier, sobald er geladen ist.</p></section>`;
+    const master=this.master;if(!this.loaded)return '';
+    if(!master)return `<section class="empty"><h2>Dein erster IO-Link-Master</h2><p>Füge einen AL1350, AL1351, AL1352 oder AL1353 hinzu. Du kannst das lokale Netzwerk durchsuchen oder die IoT-Adresse direkt eintragen.</p><a class="primary button" href="/config/integrations/dashboard/add?domain=iolink_master">Master einrichten</a><p>Ein bereits eingerichteter Master erscheint hier, sobald er geladen ist.</p></section>`;
     const portCount=master.identity.ports;
     const rows=portCount/2;
     return `<section class="section-heading"><div><span class="eyebrow">DEINE ANLAGE</span><h2>${esc(master.name)}</h2><p>${portCount} IO-Link-Ports · Aktualisierung alle ${master.interval} Sekunden</p></div><div class="master-tools"><span class="master-diagnostics" id="master-diagnostics" role="status"></span><span class="status" id="master-status"></span><button id="manage-master">Master verwalten</button></div></section>
