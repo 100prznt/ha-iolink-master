@@ -5,6 +5,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Verwendung | Quelle |
 |---|---|
 | Abbildungen AL1350 bis AL1353 | eigene, vereinfachte Vektorgrafiken (`al1350.svg` bis `al1353.svg`) ohne Herstellerlogo |
+| Logo der Integration (`brand/icon.png`, `docs/images/logo.svg`) | eigene Zeichnung einer M12-Buchse, ohne Hersteller- oder IO-Link-Logo |
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
 | Symbole im Panel (Meldungen, Pfeile) | Material Design Icons, [Pictogrammers](https://pictogrammers.com/), Apache-Lizenz 2.0 |
 | PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |

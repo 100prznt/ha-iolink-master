@@ -2,7 +2,7 @@
 
 **Deutsch** | [English](https://github.com/100prznt/ha-iolink-master/blob/main/README.en.md)
 
-[![Version](https://img.shields.io/badge/version-0.11.0-blue)](https://github.com/100prznt/ha-iolink-master/releases)
+[![Version](https://img.shields.io/badge/version-0.11.1-blue)](https://github.com/100prznt/ha-iolink-master/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
