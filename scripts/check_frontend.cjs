@@ -7,6 +7,12 @@ const assert = require('node:assert/strict');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8765');
   await page.getByRole('heading',{name:'Heizungsraum · AL1350 (Demo)'}).waitFor();
+  const button=page.locator('#assignment > .primary'),background=()=>button.evaluate(e=>getComputedStyle(e).backgroundColor);
+  await page.mouse.move(0,0);
+  assert.equal(await background(),'rgb(0, 154, 199)');
+  await page.evaluate(()=>document.documentElement.style.setProperty('--primary-color','rgb(120, 60, 180)'));
+  assert.equal(await background(),'rgb(120, 60, 180)'); // follows the Home Assistant theme
+  await page.evaluate(()=>document.documentElement.style.removeProperty('--primary-color'));
   assert.match(await page.locator('footer span').last().textContent(),/^v\d+\.\d+\.\d+$/);
   assert.equal(await page.locator('[data-port]').count(),4);
   assert.equal(await page.locator('[data-value="1:flow"]').first().textContent(),'4,424 m³/h');
