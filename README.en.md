@@ -1,6 +1,6 @@
 # ifm IO-Link Command Center for Home Assistant
 
-[Deutsch](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.md) | **English**
+[Deutsch](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.md) | **English**
 
 <p align="center">
   <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link project logo" width="100">
@@ -8,21 +8,21 @@
 
 <p align="center"><strong>Industrial sensors for your smart home.<br>Pool, heating and compressed air – connected locally, monitored together.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.8.3-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.4-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml)
 [![Local](https://img.shields.io/badge/Connection-Local-success)](#features)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/LICENSE)
 [![Support via PayPal](https://img.shields.io/badge/Support%20via-PayPal-0070BA?logo=paypal&logoColor=white)](https://paypal.me/JensSaffrich)
 
-> 🔀 **This is a fork.** This repository is a fork of [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot), maintained by [100prznt](https://github.com/100prznt). It includes additional changes made in this fork on top of the original – see [Changes in this fork](#changes-in-this-fork).
+> **Independent continuation.** This project is based on [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) and is developed independently by [100prznt](https://github.com/100prznt) – see [Changes from the original](#changes-from-the-original).
 
 The **ifm IO-Link Command Center** connects **AL1350 and AL1352 IO-Link masters with IoT Core** directly to Home Assistant. Pressure, flow, temperature and device status become useful entities for dashboards, history and your own automations – without a cloud service, MQTT broker or Node-RED in between.
 
 The graphical Command Center places the master at the centre, with connections to its devices. Each device shows its image, name, location, purpose and live readings. A shared device library, IODD import and parameter backups help you manage the entire installation in one place.
 
-**A project by [JS-DE-Tech](https://github.com/JS-DE-Tech), developed for a real pool, heating and compressed-air installation.**
+**Originally developed by [JS-DE-Tech](https://github.com/JS-DE-Tech) for a real pool, heating and compressed-air installation.**
 
 <p align="center">
   <img src="docs/images/screenshots/portuebersicht_v0_7.png" alt="Command Center showing an AL1352 with connected sensors, live readings, port assignment and DIO status" width="1100">
@@ -30,9 +30,9 @@ The graphical Command Center places the master at the centre, with connections t
 
 <p align="center"><a href="#features">Features</a> · <a href="#my-real-world-project">My project</a> · <a href="#installation">Installation</a> · <a href="#parameter-backup-and-sensor-replacement">Parameter backups</a> · <a href="#custom-devices-and-iodd-import">Custom devices</a></p>
 
-## Changes in this fork
+## Changes from the original
 
-Compared to the original project by JS-DE-Tech, this fork so far adds:
+Compared to the original project by JS-DE-Tech, this project so far adds:
 
 - **Parameters as Home Assistant entities (from 0.2.0):** manufacturer parameters can be opted into per port in the parameter list, each becoming its own entity – a `sensor` (read-only) or, for writable integer parameters, a `number` (free numeric range) or `select` (fixed set of values, e.g. percentage steps) entity, both settable from Home Assistant too. All three read independently of the fast process-data poll: on startup, after every change, and hourly. See [Parameters as a Home Assistant entity](docs/device-profiles.md#parameter-als-home-assistant-entity) for details.
 - **Master diagnostics as entities (from 0.3.0):** supply voltage, power consumption (derived from voltage × current, since the master itself reports no direct power value), temperature and supervision status of the master (the AL1350/AL1352 itself, not the connected sensors) are each exposed as a `sensor` or `binary_sensor` entity, and shown as a summary on the port overview page too.
@@ -124,7 +124,7 @@ The daily value **“Filtered water volume today”** can be derived from a tota
 ### Through HACS
 
 1. Open **Custom repositories** in HACS.
-2. Add `https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot` with the category **Integration**.
+2. Add `https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot` with the category **Integration**.
 3. Download **ifm IO-Link Master AL13xx IoT**.
 4. Restart Home Assistant.
 
@@ -214,7 +214,7 @@ Run `python scripts/preview.py` to start a local interface demo at `http://127.0
 
 **249 automated tests** cover decoding, IODD import, API errors and restore validation, among other areas. A restore without value changes has been checked on a physical PN7094; actual changes and failure scenarios have so far been simulated. [Validation scope (German)](docs/validation.md)
 
-Bug reports, AL1352 hardware experiences and new sensor profiles are welcome through [GitHub Issues](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/issues). Please include the model, firmware, integration version and observed problem. Before uploading debug files or backups publicly, check them for private names, serial numbers and other installation-specific information.
+Bug reports, AL1352 hardware experiences and new sensor profiles are welcome through [GitHub Issues](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/issues). Please include the model, firmware, integration version and observed problem. Before uploading debug files or backups publicly, check them for private names, serial numbers and other installation-specific information.
 
 ## Support development
 
@@ -226,4 +226,4 @@ Enjoying the integration and want to support its continued development? Voluntar
 
 The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts, logos and product names retain their respective rights. [Image credits and sources (German)](docs/assets.md)
 
-This is an independent community integration by **JS-DE-Tech**, not an official product of ifm, Speck or JUMO.
+This is an independent community integration by **100prznt**, based on the work of **JS-DE-Tech**, not an official product of ifm, Speck or JUMO.
