@@ -69,6 +69,7 @@ def test_existing_masters_load_in_panel(ws, include_profiles):
         data={
             "iolink_master": {
                 "library": library,
+                "version": "1.2.3",
                 "coordinators": {m["entry_id"]: SimpleNamespace(snapshot=lambda m=m: m) for m in masters},
             }
         },
@@ -83,7 +84,7 @@ def test_existing_masters_load_in_panel(ws, include_profiles):
     assert results[0][0] == 1
     assert results[0][1]["masters"] == masters
     assert results[0][1]["profile_revision"] == 3
-    assert results[0][1]["version"].count(".") == 2
+    assert results[0][1]["version"] == "1.2.3"
     if include_profiles:
         assert results[0][1]["profiles"] == [{"id": "pn7096"}]
     else:

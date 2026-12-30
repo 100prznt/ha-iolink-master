@@ -33,6 +33,7 @@ class IfmCoordinator(DataUpdateCoordinator):
             update_interval=timedelta(seconds=entry.options.get("interval", DEFAULT_INTERVAL)),
         )
         self.entry, self.client, self.identity, self.library = entry, client, identity, library
+        self.device_id = None  # registry id of the master, set once its device exists
         self.metadata = {}
         self.metadata_at = None
         self.condition_values = {}

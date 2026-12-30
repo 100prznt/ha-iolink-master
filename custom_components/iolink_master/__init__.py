@@ -24,7 +24,8 @@ async def async_setup(hass, config):
     await library.load()
     backups = ParameterBackups(hass)
     await backups.load()
-    hass.data[DOMAIN] = {"library": library, "coordinators": {}, "parameter_backups": backups}
+    version = await hass.async_add_executor_job(installed_version)
+    hass.data[DOMAIN] = {"library": library, "coordinators": {}, "parameter_backups": backups, "version": version}
     from .websocket import register_commands
 
     register_commands(hass)
@@ -37,7 +38,7 @@ async def async_setup(hass, config):
         webcomponent_name="iolink-master-panel",
         sidebar_title="IO-Link",
         sidebar_icon="mdi:lan-connect",
-        module_url=f"{STATIC_URL}/panel.js?v={installed_version()}",
+        module_url=f"{STATIC_URL}/panel.js?v={version}",
         require_admin=True,
     )
     return True
@@ -62,7 +63,7 @@ async def async_setup_entry(hass, entry):
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     hass.data[DOMAIN]["coordinators"][entry.entry_id] = coordinator
-    dr.async_get(hass).async_get_or_create(
+    coordinator.device_id = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, identity["serial"])},
         manufacturer="ifm electronic",
@@ -71,7 +72,7 @@ async def async_setup_entry(hass, entry):
         sw_version=identity.get("firmware"),
         serial_number=identity["serial"],
         configuration_url=client.url,
-    )
+    ).id
     expected = {f"{identity['serial']}_master_{key}" for key in ("voltage", "power", "temperature", "status")}
     for port in range(1, identity["ports"] + 1):
         prefix = f"{identity['serial']}_port_{port}_"

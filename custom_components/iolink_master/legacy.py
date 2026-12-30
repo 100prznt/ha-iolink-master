@@ -47,14 +47,11 @@ async def adopt_entry(hass, entry, backups):
 @callback
 def _move_registries(hass, legacy, entry):
     devices, entities = dr.async_get(hass), er.async_get(hass)
-    moved = dr.async_entries_for_config_entry(devices, legacy.entry_id)
-    # Devices must know the new entry before, and lose the former one after, their entities move.
-    for device in moved:
-        identifiers = {(DOMAIN if domain == LEGACY_DOMAIN else domain, key) for domain, key in device.identifiers}
-        devices.async_update_device(device.id, add_config_entry_id=entry.entry_id, new_identifiers=identifiers)
+    # Entities first: a device that changes its entry takes the entities still on the former one out of the registry.
     for entity in er.async_entries_for_config_entry(entities, legacy.entry_id):
         # Home Assistant only keeps a restored placeholder state for entities without integration.
         hass.states.async_remove(entity.entity_id)
         entities.async_update_entity_platform(entity.entity_id, DOMAIN, new_config_entry_id=entry.entry_id)
-    for device in moved:
-        devices.async_update_device(device.id, remove_config_entry_id=legacy.entry_id)
+    for device in dr.async_entries_for_config_entry(devices, legacy.entry_id):
+        identifiers = {(DOMAIN if domain == LEGACY_DOMAIN else domain, key) for domain, key in device.identifiers}
+        devices.async_update_device(device.id, new_config_entry_id=entry.entry_id, new_identifiers=identifiers)

@@ -8,12 +8,12 @@ from .const import DOMAIN
 
 
 @callback
-def sync_area(hass, serial, port, previous, current):
+def sync_area(hass, entry, port, previous, current):
     """Apply a changed location. New devices get their area through ``suggested_area`` instead."""
     if previous == current:
         return
     devices, areas = dr.async_get(hass), ar.async_get(hass)
-    device = devices.async_get_device(identifiers={(DOMAIN, f"{serial}_port_{port}")})
+    device = devices.async_get_device_by_identifier((DOMAIN, f"{entry.unique_id}_port_{port}"), entry.entry_id)
     if device is None:
         return
     if current:

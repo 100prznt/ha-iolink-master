@@ -4,8 +4,8 @@
 
 **Deutsch** | [English](https://github.com/100prznt/ha-iolink-master/blob/main/README.en.md)
 
-[![Version](https://img.shields.io/badge/version-0.11.2-blue)](https://github.com/100prznt/ha-iolink-master/releases)
-[![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
+[![Version](https://img.shields.io/badge/version-0.11.3-blue)](https://github.com/100prznt/ha-iolink-master/releases)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20Repository-41BDF5)](https://www.home-assistant.io/integrations/marketplace/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
@@ -15,7 +15,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 *Portübersicht im Dunkelmodus mit Beispieldaten*
 
-[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Umstieg von 0.9.x](#umstieg-von-version-09x-oder-älter) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
+[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
 > Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt. [Änderungen gegenüber dem Original](docs/changes.md)
 
@@ -81,17 +81,17 @@ Die Netzwerkeinstellungen des Masters ändert die Integration nie.
 
 **Voraussetzungen**
 
-- Home Assistant ab 2025.7, getestet mit 2026.8.3
+- Home Assistant ab 2026.11, getestet mit 2026.12.4
 - Master mit erreichbarem IoT Core
 - Administratorrechte in Home Assistant für das Panel
 - HTTPS, falls der Zugriff auf den Master mit einem Passwort geschützt ist
 
-### Über HACS
+### Über den Marketplace
 
-1. In HACS **Benutzerdefinierte Repositories** öffnen.
-2. `https://github.com/100prznt/ha-iolink-master` als Kategorie **Integration** hinzufügen.
-3. **IO-Link Master** herunterladen.
-4. Home Assistant neu starten.
+1. **Einstellungen → Marketplace** öffnen und **Über Link hinzufügen** wählen. Dafür muss ein GitHub-Konto verbunden sein, Home Assistant führt dich hindurch.
+2. `https://github.com/100prznt/ha-iolink-master` eintragen und hinzufügen.
+3. **IO-Link Master** öffnen und installieren.
+4. Home Assistant neu starten, falls es dazu auffordert.
 
 ### Manuell
 
@@ -104,19 +104,6 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 3. In der Seitenleiste **IO-Link** öffnen und einen Port auswählen.
 4. Ein Geräteprofil zuweisen. Zum Gerät passende Profile sind in der Auswahl markiert.
 5. Gerätebezeichnung, Bereich und Verwendungszweck festlegen und speichern.
-
-### Umstieg von Version 0.9.x oder älter
-
-Ab 0.10.0 heißt die technische Domain `iolink_master` statt `ifm_iolink`. Home Assistant behandelt das als neue Integration, der Master muss deshalb einmal neu hinzugefügt werden. Portzuweisungen, Geräte, Entitäten mit ihren IDs, eigene Profile und Parametersicherungen werden dabei übernommen.
-
-1. **Backup** von Home Assistant erstellen.
-2. Die neue Version über HACS installieren.
-3. Falls noch vorhanden, den Ordner `/config/custom_components/ifm_iolink` löschen. Den alten Eintrag unter **Geräte & Dienste** noch **nicht** löschen, aus ihm werden die Daten übernommen.
-4. Home Assistant neu starten.
-5. **Integration hinzufügen → IO-Link Master** wählen und denselben Master mit Adresse und Zugangsdaten eintragen.
-6. Zuweisungen und Entitäten prüfen, danach den alten Eintrag löschen.
-
-Die Adresse des Panels ändert sich von `/ifm_iolink` zu `/iolink_master`; eigene Links darauf müssen angepasst werden.
 
 ## Parametersicherung & Sensortausch
 

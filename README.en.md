@@ -4,8 +4,8 @@
 
 [Deutsch](https://github.com/100prznt/ha-iolink-master/blob/main/README.md) | **English**
 
-[![Version](https://img.shields.io/badge/version-0.11.2-blue)](https://github.com/100prznt/ha-iolink-master/releases)
-[![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
+[![Version](https://img.shields.io/badge/version-0.11.3-blue)](https://github.com/100prznt/ha-iolink-master/releases)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20Repository-41BDF5)](https://www.home-assistant.io/integrations/marketplace/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
@@ -15,7 +15,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 *Port overview in dark mode with sample data. The panel is in German.*
 
-[Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Upgrading from 0.9.x](#upgrading-from-version-09x-or-earlier) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
+[Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
 > This project is based on [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) and is developed independently by [100prznt](https://github.com/100prznt). [Changes from the original](docs/changes.en.md)
 
@@ -81,17 +81,17 @@ The integration never changes the master's network settings.
 
 **Requirements**
 
-- Home Assistant 2025.7 or later, tested with 2026.8.3
+- Home Assistant 2026.11 or later, tested with 2026.12.4
 - A master with a reachable IoT Core
 - Administrator permissions in Home Assistant for the panel
 - HTTPS if access to the master is password-protected
 
-### Through HACS
+### Through the Marketplace
 
-1. Open **Custom repositories** in HACS.
-2. Add `https://github.com/100prznt/ha-iolink-master` with the category **Integration**.
-3. Download **IO-Link Master**.
-4. Restart Home Assistant.
+1. Open **Settings → Marketplace** and select **Add from link**. This needs a connected GitHub account; Home Assistant guides you through it.
+2. Enter `https://github.com/100prznt/ha-iolink-master` and add it.
+3. Open **IO-Link Master** and install it.
+4. Restart Home Assistant if it asks you to.
 
 ### Manual installation
 
@@ -104,19 +104,6 @@ Copy the `custom_components/iolink_master` folder to `/config/custom_components/
 3. Open **IO-Link** in the sidebar and select a port.
 4. Assign a device profile. Profiles matching the device are marked in the list.
 5. Set the device name, area and purpose, then save.
-
-### Upgrading from version 0.9.x or earlier
-
-From 0.10.0 the technical domain is `iolink_master` instead of `ifm_iolink`. Home Assistant treats this as a new integration, so the master has to be added once more. Port assignments, devices, entities with their IDs, custom profiles and parameter backups are carried over.
-
-1. Create a Home Assistant **backup**.
-2. Install the new version through HACS.
-3. Delete the folder `/config/custom_components/ifm_iolink` if it still exists. Do **not** delete the old entry under **Devices & services** yet; the data is taken from it.
-4. Restart Home Assistant.
-5. Choose **Add integration → IO-Link Master** and enter the same master with its address and credentials.
-6. Check assignments and entities, then delete the old entry.
-
-The panel address changes from `/ifm_iolink` to `/iolink_master`; update your own links to it.
 
 ## Parameter backup and sensor replacement
 

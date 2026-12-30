@@ -93,7 +93,7 @@ async def test_takes_over_everything(hass, hass_storage):
     kept = dr.async_get(hass).async_get(device.id)
     assert kept.name_by_user == "Mein Kessel"
     assert kept.identifiers == {(DOMAIN, f"{SERIAL}_port_1")}
-    assert kept.config_entries == {entry.entry_id}
+    assert kept.config_entry_id == entry.entry_id
     assert not hass.states.get(entity.entity_id).attributes.get("restored")
     assert [e.entity_id for e in er.async_get(hass).entities.values() if e.unique_id == entity.unique_id] == [
         entity.entity_id
@@ -142,3 +142,14 @@ async def test_plain_setup_without_former_integration(hass):
     await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.LOADED
     assert entry.title == "IO-Link Master"
+
+
+async def test_port_devices_belong_to_the_master(hass):
+    await prepare(hass)
+    entry = new_entry(hass)
+    assert await async_setup_component(hass, DOMAIN, {})
+    await hass.async_block_till_done()
+    devices = dr.async_get(hass)
+    master = devices.async_get_device_by_identifier((DOMAIN, SERIAL), entry.entry_id)
+    port = devices.async_get_device_by_identifier((DOMAIN, f"{SERIAL}_port_1"), entry.entry_id)
+    assert port.via_device_id == master.id

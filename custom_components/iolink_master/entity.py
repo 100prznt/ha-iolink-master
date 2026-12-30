@@ -19,7 +19,7 @@ def _device_info(coordinator, port, assignment, profile):
     serial = coordinator.identity["serial"]
     return DeviceInfo(
         identifiers={(DOMAIN, f"{serial}_port_{port}")},
-        via_device=(DOMAIN, serial),
+        via_device_id=coordinator.device_id,
         name=assignment.get("name") or f"{coordinator.entry.title} · Port {port}",
         manufacturer=profile.get("manufacturer") or "IO-Link",
         model=profile.get("model") or "Unbekannt",
