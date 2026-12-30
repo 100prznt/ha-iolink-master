@@ -68,7 +68,7 @@ for model, count, identifier in [
         }
     )
 
-HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
+HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={areas:Object.fromEntries(['Garage','Heizungsraum','Technikraum'].map(name=>[name.toLowerCase(),{area_id:name.toLowerCase(),name}])),callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -183,6 +183,9 @@ class Handler(BaseHTTPRequestHandler):
                 }
                 if msg.get("save"):
                     backups[(msg["entry_id"], msg["port"])] = result
+            elif command == "set_parameter_entities":
+                master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
+                master["ports"][str(msg["port"])]["assignment"]["entities"] = msg["indices"]
             elif command == "assign":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 port = master["ports"][str(msg["port"])]

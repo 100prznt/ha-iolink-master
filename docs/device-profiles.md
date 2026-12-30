@@ -1,6 +1,6 @@
 # Geräteprofile
 
-Ein Profil ist eine JSON-Datenbeschreibung. Es wird weder mit `eval` noch als Python oder JavaScript ausgeführt. Geräteinformationen und Übersetzung gelten für den Gerätetyp; Standort, Bezeichnung und Zweck lassen sich je angeschlossenem Port überschreiben.
+Ein Profil ist eine JSON-Datenbeschreibung. Es wird weder mit `eval` noch als Python oder JavaScript ausgeführt. Geräteinformationen und Übersetzung gelten für den Gerätetyp; Bereich, Bezeichnung und Zweck lassen sich je angeschlossenem Port überschreiben.
 
 ```json
 {
@@ -39,7 +39,7 @@ Ein Profil ist eine JSON-Datenbeschreibung. Es wird weder mit `eval` noch als Py
 
 ## Parameter als Home-Assistant-Entity
 
-Unter **Parameterliste anzeigen** lässt sich je Port pro Parameter eine Checkbox aktivieren, um ihn als eigene Entity anzulegen; **Auswahl als Entity speichern** persistiert die Auswahl und lädt den Master neu. Ein Parameter mit `access: "rw"` und einem Decoder aus genau einem vollen Byte-Feld vom Typ `uint`/`int` (kein `shift`/Teil-Byte) wird zu einer schreibbaren Entity; alle übrigen Parameter (Nur-Lese-Zugriff, `StringT`, `RecordT`, `ArrayT` oder Teil-Byte-Felder) werden zu einer nur lesenden `sensor`-Entity. Alle Varianten lesen den Wert per acyclic Read (`iolreadacyclic`) unabhängig vom schnellen Prozessdaten-Poll: beim Hinzufügen, nach jedem Schreibvorgang und danach stündlich. Ändert sich das zugewiesene Profil eines Ports, wird die Auswahl zurückgesetzt, da Parameterindizes profilspezifisch sind.
+Unter **Parameterliste anzeigen** lässt sich je Port pro Parameter ein Schalter aktivieren, um ihn als eigene Entity anzulegen. Die Änderung gilt sofort und lädt den Master neu. Ein Parameter mit `access: "rw"` und einem Decoder aus genau einem vollen Byte-Feld vom Typ `uint`/`int` (kein `shift`/Teil-Byte) wird zu einer schreibbaren Entity; alle übrigen Parameter (Nur-Lese-Zugriff, `StringT`, `RecordT`, `ArrayT` oder Teil-Byte-Felder) werden zu einer nur lesenden `sensor`-Entity. Alle Varianten lesen den Wert per acyclic Read (`iolreadacyclic`) unabhängig vom schnellen Prozessdaten-Poll: beim Hinzufügen, nach jedem Schreibvorgang und danach stündlich. Ändert sich das zugewiesene Profil eines Ports, wird die Auswahl zurückgesetzt, da Parameterindizes profilspezifisch sind.
 
 Innerhalb der schreibbaren Parameter unterscheiden zwei zusätzliche Feldschlüssel, welche Entity entsteht:
 

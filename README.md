@@ -15,7 +15,7 @@
 
 Die Integration **IO-Link Master** verbindet die ifm-Master **AL1350, AL1351, AL1352 und AL1353 mit IoT Core** direkt mit Home Assistant. Druck, Durchfluss, Temperatur und Gerätezustände werden zu nutzbaren Entitäten für Dashboards, Verläufe und eigene Automationen – ohne Cloud, MQTT-Broker oder Node-RED als Zwischenstation.
 
-Im grafischen IO-Link-Panel steht der Master in der Mitte. Seine Ports führen zu den angeschlossenen Geräten mit Bild, Bezeichnung, Standort, Verwendungszweck und Live-Messwerten. Eine gemeinsame Gerätebibliothek, IODD-Import und Parametersicherungen machen aus einzelnen Sensoren eine übersichtliche Anlage.
+Im grafischen IO-Link-Panel steht der Master in der Mitte. Seine Ports führen zu den angeschlossenen Geräten mit Bild, Bezeichnung, Bereich, Verwendungszweck und Live-Messwerten. Eine gemeinsame Gerätebibliothek, IODD-Import und Parametersicherungen machen aus einzelnen Sensoren eine übersichtliche Anlage.
 
 **Ursprünglich von [JS-DE-Tech](https://github.com/JS-DE-Tech) für eine reale Pool-, Heizungs- und Druckluftinstallation entwickelt.**
 
@@ -43,7 +43,7 @@ Gegenüber dem Original-Projekt von JS-DE-Tech ergänzt dieses Projekt bisher:
 | **Master finden und einrichten** | DHCP-Erkennung, Suche in einem angegebenen privaten IPv4-Netz oder manuelle IoT-Adresse. Modell und Seriennummer werden geprüft. |
 | **Grafische Portübersicht** | Masterabbildung, Verbindungslinien, Gerätekarten und aktuelle Werte in einem eigenen HA-Seitenleisteneintrag **IO-Link**. |
 | **Mehrere Master verwalten** | Zwischen Anlagen wechseln, Master umbenennen und bei Bedarf aus Home Assistant entfernen. |
-| **Gerätebibliothek für alle Ports** | Ein Geräteprofil einmal anlegen und an mehreren Ports verwenden. Bezeichnung, Standort und Zweck bleiben je Anschluss individuell. |
+| **Gerätebibliothek für alle Ports** | Ein Geräteprofil einmal anlegen und an mehreren Ports verwenden. Bezeichnung, Bereich und Zweck bleiben je Anschluss individuell. |
 | **Herstellerdateien importieren** | IODD-ZIP/XML auswerten, Varianten auswählen und unterstützte Prozessdaten, Parameter und Bilder übernehmen. |
 | **Eigene Geräte ergänzen** | Beschreibungen, Bilder und JSON-Übersetzungsprofile bearbeiten und die Übersetzung an einem Rohwert testen. |
 | **Unbekannte Geräte untersuchen** | Debug-Datei mit Rohwerten und Gerätekennung herunterladen – als Grundlage für die Profilerstellung, auch mit Unterstützung durch ChatGPT. |
@@ -61,7 +61,7 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 ## Ein Blick ins IO-Link-Panel
 
-**Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Standort und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
+**Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Bereich und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
 
 **Einmal anlegen, mehrfach verwenden:** In der Gerätebibliothek stehen mitgelieferte und eigene Profile gemeinsam bereit. Hersteller-IODDs lassen sich importieren; im Profileditor können Geräteinformationen, Bilder und die Übersetzung der Rohdaten ergänzt und getestet werden. Anschließend lässt sich dasselbe Profil an mehreren Ports auswählen.
 
@@ -119,7 +119,7 @@ Die Adresse des Panels ändert sich von `/ifm_iolink` zu `/iolink_master`; eigen
 2. Das private Netzwerk durchsuchen oder die IoT-Adresse des Masters eingeben.
 3. In der HA-Seitenleiste **IO-Link** öffnen.
 4. Einen Port auswählen und ein passendes Geräteprofil zuweisen. Übereinstimmende Hersteller-/Gerätekennungen werden im Dropdown markiert.
-5. Gerätebezeichnung, Standort und Verwendungszweck eintragen und speichern.
+5. Gerätebezeichnung und Verwendungszweck eintragen, den Home-Assistant-Bereich auswählen und speichern. Das Gerät wird diesem Bereich zugeordnet.
 6. Die erzeugten Entitäten für eigene Dashboards und Automationen verwenden.
 
 **Voraussetzungen:** Home Assistant ab 2025.7 als Mindestzielversion, erreichbarer IoT Core und passend konfigurierte IO-Link-Ports. Getestet wurde mit Home Assistant 2026.8.3. Verwaltung im IO-Link-Panel benötigt Administratorrechte. Netzsuche arbeitet innerhalb erreichbarer privater IPv4-Netze; bei VLANs kann die manuelle Adresse genutzt werden. Passwortzugriffe auf den Master erfordern HTTPS.

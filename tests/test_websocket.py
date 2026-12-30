@@ -49,6 +49,9 @@ def ws(monkeypatch):
     api.require_admin = require_admin
     api.async_response = async_response
     monkeypatch.setitem(sys.modules, api.__name__, api)
+    areas = ModuleType("custom_components.iolink_master.areas")
+    areas.sync_area = lambda *args: None  # covered against a real core in tests_ha
+    monkeypatch.setitem(sys.modules, areas.__name__, areas)
     name = "custom_components.iolink_master.websocket"
     sys.modules.pop(name, None)
     yield importlib.import_module(name)
@@ -214,7 +217,7 @@ def test_assign_preserves_entities_for_same_profile_and_resets_on_change(ws):
         options={"ports": {"1": {"profile": "profA", "name": "", "location": "", "purpose": "", "entities": [10, 20]}}}
     )
     coordinator = SimpleNamespace(
-        entry=entry, identity={"ports": 4}, library=SimpleNamespace(all={"profA": {}, "profB": {}})
+        entry=entry, identity={"ports": 4, "serial": "123"}, library=SimpleNamespace(all={"profA": {}, "profB": {}})
     )
     updates = []
     hass = SimpleNamespace(
@@ -246,7 +249,7 @@ def test_assign_preserves_port_mode_set_by_a_previous_mode_change(ws):
     entry = SimpleNamespace(
         options={"ports": {"1": {"profile": "unknown", "name": "", "location": "", "purpose": "", "mode": 2}}}
     )
-    coordinator = SimpleNamespace(entry=entry, identity={"ports": 4}, library=SimpleNamespace(all={}))
+    coordinator = SimpleNamespace(entry=entry, identity={"ports": 4, "serial": "123"}, library=SimpleNamespace(all={}))
     updates = []
     hass = SimpleNamespace(
         tasks=[],

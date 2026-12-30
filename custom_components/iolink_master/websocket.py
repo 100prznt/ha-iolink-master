@@ -96,6 +96,8 @@ async def assign(hass, connection, message):
             if len(message[name]) > 500:
                 raise ValueError("Metadaten dürfen höchstens 500 Zeichen enthalten")
         current = coordinator.entry.options.get("ports", {}).get(str(message["port"]), {})
+        from .areas import sync_area
+
         # Selected parameter entities are profile-specific; drop them if the profile changes.
         entities = current.get("entities", []) if current.get("profile") == message["profile"] else []
         ports = {
@@ -107,6 +109,13 @@ async def assign(hass, connection, message):
             },
         }
         hass.config_entries.async_update_entry(coordinator.entry, options={**coordinator.entry.options, "ports": ports})
+        sync_area(
+            hass,
+            coordinator.identity["serial"],
+            message["port"],
+            current.get("location", ""),
+            message["location"].strip(),
+        )
         connection.send_result(message["id"], {"saved": True})
     except ValueError as err:
         connection.send_error(message["id"], "invalid_input", str(err))

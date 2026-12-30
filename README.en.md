@@ -15,7 +15,7 @@
 
 The **IO-Link Master** integration connects the ifm masters **AL1350, AL1351, AL1352 and AL1353 with IoT Core** directly to Home Assistant. Pressure, flow, temperature and device status become useful entities for dashboards, history and your own automations – without a cloud service, MQTT broker or Node-RED in between.
 
-The graphical IO-Link panel places the master at the centre, with connections to its devices. Each device shows its image, name, location, purpose and live readings. A shared device library, IODD import and parameter backups help you manage the entire installation in one place.
+The graphical IO-Link panel places the master at the centre, with connections to its devices. Each device shows its image, name, area, purpose and live readings. A shared device library, IODD import and parameter backups help you manage the entire installation in one place.
 
 **Originally developed by [JS-DE-Tech](https://github.com/JS-DE-Tech) for a real pool, heating and compressed-air installation.**
 
@@ -42,7 +42,7 @@ Compared to the original project by JS-DE-Tech, this project so far adds:
 | **Master discovery and setup** | DHCP discovery, scanning a specified private IPv4 network or entering the IoT address manually. Model and serial number are checked. |
 | **Graphical port overview** | Master image, connecting lines, device cards and current readings in the dedicated **IO-Link** Home Assistant sidebar panel. |
 | **Multiple masters** | Switch between installations, rename masters and remove them from Home Assistant when needed. |
-| **Shared device library** | Create a profile once and reuse it on several ports. Device name, location and purpose remain individual to each connection. |
+| **Shared device library** | Create a profile once and reuse it on several ports. Device name, area and purpose remain individual to each connection. |
 | **Manufacturer file import** | Read IODD ZIP/XML files, select variants and import supported process data, parameters and images. |
 | **Custom devices** | Edit descriptions, images and JSON decoding profiles, then test the decoding against a raw value. |
 | **Unknown device diagnostics** | Download a debug file containing raw values and device identification to help create a profile, including with assistance from ChatGPT. |
@@ -60,7 +60,7 @@ Routine measurement polling reads the devices. Manufacturer parameters selected 
 
 ## A look inside the IO-Link panel
 
-**Your installation at a glance:** The port overview shows the master at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, location and purpose on the right, together with process values, manufacturer parameters and backup functions.
+**Your installation at a glance:** The port overview shows the master at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, area and purpose on the right, together with process values, manufacturer parameters and backup functions.
 
 **Create once, reuse across ports:** The device library contains both bundled and custom profiles. Import manufacturer IODDs or use the profile editor to add device information, images and raw-data decoding, and test the result. The same profile can then be selected on multiple ports.
 
@@ -118,7 +118,7 @@ The panel address changes from `/ifm_iolink` to `/iolink_master`; update your ow
 2. Scan the private network or enter the master's IoT address.
 3. Open **IO-Link** in the Home Assistant sidebar.
 4. Select a port and assign a suitable device profile. Matching vendor/device identifiers are highlighted in the dropdown.
-5. Enter and save the device name, location and purpose.
+5. Enter the device name and purpose, choose the Home Assistant area and save. The device is assigned to that area.
 6. Use the resulting entities in your dashboards and automations.
 
 **Requirements:** Home Assistant 2025.7 is the minimum target version, with a reachable IoT Core and correctly configured IO-Link ports. Testing used Home Assistant 2026.8.3. IO-Link panel management requires administrator permissions. Network scanning operates within reachable private IPv4 networks; a manual address can be used across VLANs. Password-based access to a master requires HTTPS.

@@ -5,6 +5,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Verwendung | Quelle |
 |---|---|
 | Abbildungen AL1350 bis AL1353 | eigene, vereinfachte Vektorgrafiken (`al1350.svg` bis `al1353.svg`) ohne Herstellerlogo |
+| Symbole im Panel (Meldungen, Pfeile) | Material Design Icons, [Pictogrammers](https://pictogrammers.com/), Apache-Lizenz 2.0 |
 | PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
