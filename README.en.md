@@ -17,8 +17,6 @@ The **IO-Link Master** integration connects the ifm masters **AL1350, AL1351, AL
 
 The graphical IO-Link panel places the master at the centre, with connections to its devices. Each device shows its image, name, area, purpose and live readings. A shared device library, IODD import and parameter backups help you manage the entire installation in one place.
 
-**Originally developed by [JS-DE-Tech](https://github.com/JS-DE-Tech) for a real pool, heating and compressed-air installation.**
-
 <p align="center"><a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#parameter-backup-and-sensor-replacement">Parameter backups</a> · <a href="#custom-devices-and-iodd-import">Custom devices</a></p>
 
 ## Features
