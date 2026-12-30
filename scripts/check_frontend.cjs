@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8765');
   await page.getByRole('heading',{name:'Heizungsraum · AL1350 (Demo)'}).waitFor();
+  assert.match(await page.locator('footer span').last().textContent(),/^v\d+\.\d+\.\d+$/);
   assert.equal(await page.locator('[data-port]').count(),4);
   assert.equal(await page.locator('[data-value="1:flow"]').first().textContent(),'4,424 m³/h');
   await page.screenshot({path:'tmp/overview-desktop.png',fullPage:true});

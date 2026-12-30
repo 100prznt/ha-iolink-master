@@ -16,6 +16,7 @@ package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package
 from custom_components.iolink_master.decoder import decode, validate_profile
 from custom_components.iolink_master.iodd import import_iodd
+from custom_components.iolink_master.version import installed_version
 
 ASSETS = ROOT / "custom_components/iolink_master/frontend"
 PROFILES = [json.loads(p.read_text(encoding="utf-8")) for p in (ASSETS.parent / "profiles").glob("*.json")]
@@ -99,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             command = msg["type"].split("/")[-1]
             result = {}
             if command == "snapshot":
-                result = {"masters": masters, "profiles": PROFILES}
+                result = {"masters": masters, "profiles": PROFILES, "version": installed_version()}
             elif command == "test_profile":
                 result = decode(validate_profile(msg["profile"]), msg["raw"])
             elif command == "import_iodd":
