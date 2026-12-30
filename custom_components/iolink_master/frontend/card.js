@@ -74,7 +74,7 @@ class IoLinkMasterCard extends HTMLElement {
   }
   paint() {
     const root=this.shadowRoot,master=this.master;
-    if(!root.firstChild)this.build();
+    if(!root.querySelector('ha-card'))this.build();
     const find=selector=>root.querySelector(selector);
     find('h2').textContent=this.config.name || master?.name || 'IO-Link Master';
     find('.message').textContent=this.message; find('.message').hidden=!this.message;
@@ -95,7 +95,8 @@ class IoLinkMasterCard extends HTMLElement {
     });
   }
   build() {
-    this.shadowRoot.innerHTML=`<style>${STYLES}${this.leds?.LED_STYLES || ''}</style><ha-card lang="de"><h2></h2><p class="subtitle"></p><div class="body"><div class="master"><img alt=""><svg class="leds" aria-hidden="true"></svg></div><div class="diagnostics">${DIAGNOSTICS.map(([key,label])=>`<button type="button" data-key="${key}"><span>${label}</span><b></b></button>`).join('')}</div></div><p class="message" role="status"></p></ha-card>`;
+    // Add to what is there instead of replacing it: extensions such as card-mod put their own element in first.
+    this.shadowRoot.prepend(document.createRange().createContextualFragment(`<style>${STYLES}${this.leds?.LED_STYLES || ''}</style><ha-card lang="de"><h2></h2><p class="subtitle"></p><div class="body"><div class="master"><img alt=""><svg class="leds" aria-hidden="true"></svg></div><div class="diagnostics">${DIAGNOSTICS.map(([key,label])=>`<button type="button" data-key="${key}"><span>${label}</span><b></b></button>`).join('')}</div></div><p class="message" role="status"></p></ha-card>`));
     DIAGNOSTICS.forEach(([key,,,entity])=>{
       this.shadowRoot.querySelector(`[data-key="${key}"]`).onclick=()=>this.dispatchEvent(new CustomEvent('hass-more-info',{bubbles:true,composed:true,detail:{entityId:this.master.entities[entity]}}));
     });
