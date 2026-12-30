@@ -37,10 +37,10 @@ const ledStates = master => {
   const supply=Number(master.diagnostics?.status) || 0,overload=supply&3,undervoltage=supply&8;
   const leds=[['rdy',97,84,0,0,'green']];
   if(master.cloud)leds.push(['iot',120,84,0,0,'green']);
-  (master.lan_ports || []).forEach(name=>{const left=name==='X21',x=left?98:142,side=left?1:-1;leds.push([`la-${name}`,x,158,side,-1,'green activity'],[`speed-${name}`,x,158,side,1,'yellow']);});
-  if(master.diagnostics?.voltage>0&&!undervoltage)leds.push(['us',98,268,1,-1,'green']);
+  (master.lan_ports || []).forEach(name=>{const left=name==='X21',x=left?54:186,side=left?1:-1;leds.push([`la-${name}`,x,158,side,-1,'green activity'],[`speed-${name}`,x,158,side,1,'yellow']);});
+  if(master.diagnostics?.voltage>0&&!undervoltage)leds.push(['us',54,268,1,-1,'green']);
   Object.values(master.ports).forEach(item=>{
-    const left=item.port%2===1,y=378+110*Math.floor((item.port-1)/2),x=left?98:142,side=left?1:-1;
+    const left=item.port%2===1,y=378+110*Math.floor((item.port-1)/2),x=left?54:186,side=left?1:-1;
     const io=ioLed(item,overload);
     if(io)leds.push([`io-${item.port}`,x,y,side,-1,io]);
     if(item.pin2)leds.push([`di-${item.port}`,x,y,side,1,'yellow']);
@@ -59,8 +59,10 @@ const ioLed = (item, overload) => {
   if(status===1)return 'green blink-fast';
   return item.mode===3&&!status?'green blink':'';
 };
+// Arcs around the centre of the socket, measured in the manufacturer's DXF drawing: upper and lower LED.
+const LED_ARCS = {'-1':'M38.3-29.4A48.3 48.3 0 0 1 47.2-10.4',1:'M38.3 25.3A48.3 48.3 0 0 0 47.2 6.3'};
 const ledShape = ([name,x,y,side,half,state]) => side
-  ? `<path data-led="${name}" class="led ${state}" transform="translate(${x} ${y}) scale(${side} ${-half})" d="M-5-29Q-1-17 6-9"/>`
+  ? `<path data-led="${name}" class="led ${state}" transform="translate(${x} ${y}) scale(${side} 1)" d="${LED_ARCS[half]}"/>`
   : `<circle data-led="${name}" class="led ${state}" cx="${x}" cy="${y}" r="5"/>`;
 
 class IoLinkMasterPanel extends HTMLElement {
