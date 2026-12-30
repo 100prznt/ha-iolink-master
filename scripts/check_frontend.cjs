@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   // Opening the panel with a slow stylesheet must neither show it unstyled nor ask to add a first master.
   await page.route('**/panel.css*',async route=>{await new Promise(done=>setTimeout(done,300));await route.continue();});
-  await page.addInitScript(()=>{window.frames_=[];const look=()=>{const app=document.querySelector('iolink-master-panel')?.shadowRoot.querySelector('.app');if(app)window.frames_.push(getComputedStyle(app).padding==='0px'?'unstyled':app.querySelector('.empty')?'empty':'ok');requestAnimationFrame(look);};look();});
+  await page.addInitScript(()=>{window.frames_=[];const look=()=>{const app=document.querySelector('iolink-master-panel')?.shadowRoot?.querySelector('.app');if(app)window.frames_.push(getComputedStyle(app).padding==='0px'?'unstyled':app.querySelector('.empty')?'empty':'ok');requestAnimationFrame(look);};look();});
   await page.goto('http://127.0.0.1:8765');
   await page.getByRole('heading',{name:'Heizungsraum · AL1350 (Demo)'}).waitFor();
   await page.waitForTimeout(100);
