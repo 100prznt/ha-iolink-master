@@ -24,6 +24,39 @@ const alertBox = (type, message, title='', dismissable=false) => `<div class="al
 const sentence = error => String(error?.message || error).trim().replace(/([^.!?…])$/,'$1.');
 const areaKey = name => String(name ?? '').toLowerCase().replace(/\s/g,'');
 
+// What the LEDs of the real master show, derived from what its IoT interface reports (see docs/technical-notes.md):
+// [name, x, y, side, half, state]. RDY blinking (gateway error, firmware update) is not reported.
+const ledStates = master => {
+  if(!master.online)return [];
+  const supply=Number(master.diagnostics?.status) || 0,overload=supply&3,undervoltage=supply&8;
+  const leds=[['rdy',97,84,0,0,'green']];
+  if(master.cloud)leds.push(['iot',120,84,0,0,'green']);
+  (master.lan_ports || []).forEach(name=>{const left=name==='X21',x=left?98:142,side=left?1:-1;leds.push([`la-${name}`,x,158,side,-1,'green activity'],[`speed-${name}`,x,158,side,1,'yellow']);});
+  if(master.diagnostics?.voltage>0&&!undervoltage)leds.push(['us',98,268,1,-1,'green']);
+  Object.values(master.ports).forEach(item=>{
+    const left=item.port%2===1,y=378+110*Math.floor((item.port-1)/2),x=left?98:142,side=left?1:-1;
+    const io=ioLed(item,overload);
+    if(io)leds.push([`io-${item.port}`,x,y,side,-1,io]);
+    if(item.pin2)leds.push([`di-${item.port}`,x,y,side,1,'yellow']);
+  });
+  return leds;
+};
+const ioLed = (item, overload) => {
+  if(item.mode===0)return '';
+  if(item.mode===1)return item.pin4?'yellow':'';
+  if(item.mode===2)return item.pdout&&item.pdout!=='00'?'yellow':'';
+  const status=item.identity?.status;
+  if(item.connected||status===2)return 'green';
+  if(status===3)return 'red';
+  // An overload is reported for the whole master; show it where an assigned device has dropped out.
+  if(item.config_error||(overload&&item.profile&&item.profile!=='unknown'))return 'red blink-fast';
+  if(status===1)return 'green blink-fast';
+  return item.mode===3&&!status?'green blink':'';
+};
+const ledShape = ([name,x,y,side,half,state]) => side
+  ? `<path data-led="${name}" class="led ${state}" transform="translate(${x} ${y}) scale(${side} ${-half})" d="M-5-29Q-1-17 6-9"/>`
+  : `<circle data-led="${name}" class="led ${state}" cx="${x}" cy="${y}" r="5"/>`;
+
 class IoLinkMasterPanel extends HTMLElement {
   constructor() {
     super(); this.attachShadow({mode:'open'}); this.data={masters:[],profiles:[]}; this.page='overview'; this.port=1; this.draft=initialProfile(); this.parameterReads=new Map(); this.parameterBackups=new Map(); this.parameterBusy=new Set(); this.restoreReports=new Map(); this.openPanels=new Set(); this.pendingEntities=new Map(); this.reloadUntil=0;
@@ -88,7 +121,7 @@ class IoLinkMasterPanel extends HTMLElement {
     return `<section class="section-heading"><div><span class="eyebrow">DEINE ANLAGE</span><h2>${esc(master.name)}</h2><p>${portCount} IO-Link-Ports · Aktualisierung alle ${master.interval} Sekunden</p></div><div class="master-tools"><span class="master-diagnostics" id="master-diagnostics" role="status"></span><span class="status" id="master-status"></span><button id="manage-master">Master verwalten</button></div></section>
     <div class="workspace"><section class="topology" aria-label="Master mit angeschlossenen Geräten"><div class="topology-grid" style="--rows:${rows}">
       <div class="master-device" style="grid-row:1 / ${rows+1}"><span class="master-model">${esc(master.identity.model)}</span><img src="${BASE}/images/${master.identity.model.toLowerCase()}.svg" alt="ifm ${esc(master.identity.model)}"><span class="master-caption">IO-LINK MASTER</span></div>
-      <svg class="wires" aria-hidden="true"></svg>${Array.from({length:portCount},(_,i)=>this.portCard(i+1)).join('')}</div><p class="topology-hint">Port auswählen, Gerät zuweisen, Messwerte ansehen.</p></section>
+      <svg class="leds" viewBox="0 0 240 ${portCount===4?600:820}" aria-hidden="true"></svg><svg class="wires" aria-hidden="true"></svg>${Array.from({length:portCount},(_,i)=>this.portCard(i+1)).join('')}</div><p class="topology-hint">Port auswählen, Gerät zuweisen, Messwerte ansehen.</p></section>
       <aside class="inspector">${this.inspector()}</aside></div>`;
   }
   portCard(number) {
@@ -282,12 +315,13 @@ class IoLinkMasterPanel extends HTMLElement {
   manageMaster(){
     const master=this.master;if(!master)return;
     const dialog=document.createElement('dialog');dialog.className='master-dialog';
-    dialog.innerHTML=`<h3>Master verwalten</h3><form id="rename-master"><label class="field"><span>Mastername</span><input name="name" value="${esc(master.name)}" required maxlength="120"></label><button class="primary" type="submit">Namen speichern</button></form><hr><h4>Master löschen</h4><p>Entfernt „${esc(master.name)}“ mit Portzuweisungen, zugehörigen Entitäten und Parametersicherungen aus Home Assistant. Eigene Geräteprofile bleiben in der Bibliothek. Am physischen Master wird nichts zurückgesetzt.</p><form id="delete-master"><label class="field"><span>Zum Löschen Masternamen eingeben</span><input name="confirm_name" autocomplete="off" required placeholder="${esc(master.name)}"></label><button class="danger" type="submit" disabled>Master endgültig löschen</button></form><div id="master-dialog-status" role="status"></div><button id="close-master-dialog">Schließen</button>`;
+    dialog.innerHTML=`<h3>Master verwalten</h3><form id="rename-master"><label class="field"><span>Mastername</span><input name="name" value="${esc(master.name)}" required maxlength="120"></label><button class="primary" type="submit">Namen speichern</button></form><hr><form id="lan-ports"><label class="field"><span>Netzwerkkabel angeschlossen an</span><select name="ports">${[['X21','X21'],['X22','X22'],['X21,X22','X21 und X22']].map(([v,l])=>`<option value="${v}" ${v===(master.lan_ports || []).join()?'selected':''}>${l}</option>`).join('')}</select>${icon('chevron')}</label><p class="field-help">Nur für die LEDs in der Abbildung. Der Master meldet nicht, welche Buchse belegt ist.</p><button type="submit">Buchse speichern</button></form><hr><h4>Master löschen</h4><p>Entfernt „${esc(master.name)}“ mit Portzuweisungen, zugehörigen Entitäten und Parametersicherungen aus Home Assistant. Eigene Geräteprofile bleiben in der Bibliothek. Am physischen Master wird nichts zurückgesetzt.</p><form id="delete-master"><label class="field"><span>Zum Löschen Masternamen eingeben</span><input name="confirm_name" autocomplete="off" required placeholder="${esc(master.name)}"></label><button class="danger" type="submit" disabled>Master endgültig löschen</button></form><div id="master-dialog-status" role="status"></div><button id="close-master-dialog">Schließen</button>`;
     this.shadowRoot.append(dialog);dialog.showModal();
     dialog.querySelector('#close-master-dialog').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();
     const deleteForm=dialog.querySelector('#delete-master');deleteForm.elements.confirm_name.oninput=()=>{deleteForm.querySelector('button').disabled=deleteForm.elements.confirm_name.value!==master.name;};
-    const submit=async(e,type,values)=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const result=await this.call(type,{entry_id:master.entry_id,...values});dialog.close();if(type==='delete_master')this.reloadUntil=0;else this.expectReload();await this.refresh(true);this.notify(type==='rename_master'?'Mastername gespeichert.':`Master entfernt.${result.require_restart?' Home Assistant muss neu gestartet werden.':''}`);}catch(error){this.setStatus(dialog.querySelector('#master-dialog-status'),'error',`${sentence(error)} Es wurde nichts geändert.`);button.disabled=false;}};
+    const submit=async(e,type,values)=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const result=await this.call(type,{entry_id:master.entry_id,...values});dialog.close();if(type==='delete_master')this.reloadUntil=0;else this.expectReload();await this.refresh(true);this.notify(type==='rename_master'?'Mastername gespeichert.':type==='set_lan_ports'?'Netzwerkbuchse gespeichert.':`Master entfernt.${result.require_restart?' Home Assistant muss neu gestartet werden.':''}`);}catch(error){this.setStatus(dialog.querySelector('#master-dialog-status'),'error',`${sentence(error)} Es wurde nichts geändert.`);button.disabled=false;}};
     dialog.querySelector('#rename-master').onsubmit=e=>submit(e,'rename_master',{name:e.target.elements.name.value});
+    dialog.querySelector('#lan-ports').onsubmit=e=>submit(e,'set_lan_ports',{ports:e.target.elements.ports.value.split(',')});
     deleteForm.onsubmit=e=>submit(e,'delete_master',{confirm_name:e.target.elements.confirm_name.value});
   }
   bindLibrary(){
@@ -343,11 +377,14 @@ class IoLinkMasterPanel extends HTMLElement {
     const raw=this.shadowRoot.querySelector('#raw');if(raw)raw.textContent=this.selected?.raw || 'Keine Prozessdaten';
     const error=this.shadowRoot.querySelector('#decode-error');const problem=this.selected?.error || '';if(error && error.dataset.problem!==problem){error.dataset.problem=problem;error.innerHTML=problem?alertBox('error',`${sentence(problem)} Prüfe Sensor, Kabel und Geräteprofil.`,'Messwerte nicht verfügbar'):'';}
     const updated=this.shadowRoot.querySelector('#updated');if(updated)updated.textContent=this.selected?.updated?'Letzte Antwort: '+new Date(this.selected.updated).toLocaleTimeString('de-DE'):'';
+    const leds=this.shadowRoot.querySelector('.leds');
+    if(leds){const shapes=ledStates(master).map(ledShape).join('');if(leds.dataset.shapes!==shapes){leds.dataset.shapes=shapes;leds.innerHTML=shapes;}}
     this.drawWires();
   }
   drawWires(){
     const grid=this.shadowRoot.querySelector('.topology-grid');const svg=this.shadowRoot.querySelector('.wires');const picture=this.shadowRoot.querySelector('.master-device img');if(!grid||!svg||!picture)return;
     const box=grid.getBoundingClientRect(), img=picture.getBoundingClientRect();if(!img.height)return;
+    Object.assign(this.shadowRoot.querySelector('.leds').style,{left:`${img.left-box.left}px`,top:`${img.top-box.top}px`,width:`${img.width}px`,height:`${img.height}px`});
     // Port centres as fractions of the drawing (viewBox 240x600 / 240x820).
     const rows=this.master.identity.ports===4?[378/600,488/600]:[378/820,488/820,598/820,708/820];
     const lanes=rows.length===4?[0,1,1,0]:rows.map(()=>0);

@@ -36,6 +36,7 @@ def register_commands(hass):
         read_parameters,
         get_parameter_backup,
         rename_master,
+        set_lan_ports,
         delete_master,
         preview_restore,
         restore_parameters,
@@ -330,6 +331,27 @@ async def rename_master(hass, connection, message):
         if device:
             registry.async_update_device(device.id, name=name, name_by_user=name)
         hass.config_entries.async_update_entry(entry, title=name)
+        connection.send_result(message["id"], {"saved": True})
+    except ValueError as err:
+        connection.send_error(message["id"], "invalid_input", str(err))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "iolink_master/set_lan_ports",
+        vol.Required("entry_id"): str,
+        vol.Required("ports"): vol.All([vol.In(("X21", "X22"))], vol.Length(min=1, max=2), vol.Unique()),
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def set_lan_ports(hass, connection, message):
+    """Remember which Ethernet sockets are wired; only used to draw their LEDs."""
+    try:
+        entry = entry_for(hass, message["entry_id"])
+        hass.config_entries.async_update_entry(
+            entry, options={**entry.options, "lan_ports": sorted(message["ports"])}
+        )
         connection.send_result(message["id"], {"saved": True})
     except ValueError as err:
         connection.send_error(message["id"], "invalid_input", str(err))

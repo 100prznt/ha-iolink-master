@@ -106,6 +106,7 @@ def test_existing_masters_load_in_panel(ws, include_profiles):
         "read_parameters",
         "get_parameter_backup",
         "rename_master",
+        "set_lan_ports",
         "delete_master",
         "preview_restore",
         "restore_parameters",
@@ -545,3 +546,32 @@ def test_send_command_rejects_unknown_command_index(ws):
     results, errors = _run_send_command(ws, coordinator, index=999)
     assert errors
     assert not writes
+
+
+def test_lan_ports_are_validated_and_keep_other_options(ws):
+    import voluptuous as vol
+
+    message = {"id": 1, "type": "iolink_master/set_lan_ports", "entry_id": "entry1"}
+    for ports in ([], ["X31"], ["X21", "X21"]):
+        with pytest.raises(vol.Invalid):
+            ws.set_lan_ports.schema({**message, "ports": ports})
+    entry = SimpleNamespace(domain="iolink_master", entry_id="entry1", options={"interval": 5})
+    updates, results = [], []
+    hass = SimpleNamespace(
+        tasks=[],
+        data={"iolink_master": {}},
+        config_entries=SimpleNamespace(
+            async_get_entry=lambda entry_id: entry, async_update_entry=lambda entry, options: updates.append(options)
+        ),
+    )
+    connection = SimpleNamespace(
+        user=SimpleNamespace(is_admin=True), send_result=lambda *a: results.append(a), send_error=lambda *a: results.append(a)
+    )
+
+    async def run():
+        ws.set_lan_ports(hass, connection, ws.set_lan_ports.schema({**message, "ports": ["X22", "X21"]}))
+        await asyncio.gather(*hass.tasks)
+
+    asyncio.run(run())
+    assert results == [(1, {"saved": True})]
+    assert updates == [{"interval": 5, "lan_ports": ["X21", "X22"]}]

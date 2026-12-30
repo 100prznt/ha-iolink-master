@@ -9,7 +9,15 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util import dt as dt_util
 
 from .api import IfmError, data_value
-from .const import DEFAULT_INTERVAL, DOMAIN, MASTER_DIAGNOSTIC_PATHS, PORT_PROPERTIES, port_path
+from .const import (
+    DEFAULT_INTERVAL,
+    DEFAULT_LAN_PORTS,
+    DOMAIN,
+    MASTER_DIAGNOSTIC_PATHS,
+    PORT_PROPERTIES,
+    VALIDATION_PROPERTIES,
+    port_path,
+)
 from .decoder import decode
 
 _LOGGER = logging.getLogger(__name__)
@@ -29,6 +37,7 @@ class IfmCoordinator(DataUpdateCoordinator):
         self.metadata_at = None
         self.condition_values = {}
         self.master_diagnostics = {}
+        self.indicators = {}
         self.samples = {str(port): deque(maxlen=30) for port in range(1, identity["ports"] + 1)}
 
     async def _async_update_data(self):
@@ -54,6 +63,8 @@ class IfmCoordinator(DataUpdateCoordinator):
         except IfmError as err:
             raise UpdateFailed(str(err)) from err
         self.master_diagnostics = self._diagnostics_from(response)
+        if refresh_metadata:
+            await self._refresh_indicators()
         now = dt_util.utcnow().isoformat()
         result = {}
         for port in range(1, self.identity["ports"] + 1):
@@ -113,6 +124,7 @@ class IfmCoordinator(DataUpdateCoordinator):
                     (raw not in (None, "00")) if 1 in (assignment.get("mode"), identity.get("mode")) else None
                 ),
                 "connected": connected,
+                "config_error": self._config_error(port, identity),
                 "profile": profile_id,
                 "assignment": assignment,
                 "values": values,
@@ -132,6 +144,34 @@ class IfmCoordinator(DataUpdateCoordinator):
         if refresh_metadata:
             self.metadata_at = time.monotonic()
         return result
+
+    async def _refresh_indicators(self):
+        """Settings only needed to draw the LEDs; read separately so a failure never affects the readings."""
+        paths = ["/iotsetup/smobip", "/iotsetup/smobinterval"]
+        for port in range(1, self.identity["ports"] + 1):
+            paths.extend(f"/iolinkmaster/port[{port}]/{name}" for name in VALIDATION_PROPERTIES)
+        try:
+            response = await self.client.multi(paths)
+        except IfmError as err:
+            _LOGGER.debug("LED settings not available: %s", err)
+            return
+        self.indicators = {path: data_value(response, path) for path in paths}
+
+    def _cloud_enabled(self):
+        """The IoT LED: transfer to LR AGENT or LR SMARTOBSERVER is set up (factory setting: none)."""
+        address, interval = (self.indicators.get(f"/iotsetup/{name}") for name in ("smobip", "smobinterval"))
+        return (
+            address not in (None, "", "0.0.0.0", "255.255.255.255") and isinstance(interval, (int, float)) and interval > 0
+        )
+
+    def _config_error(self, port, identity):
+        """The attached device is not the one the port was set to accept (validation modes 3 and 4)."""
+        mode, vendor, device = (
+            self.indicators.get(f"/iolinkmaster/port[{port}]/{name}") for name in VALIDATION_PROPERTIES
+        )
+        if mode not in (3, 4) or identity.get("mode") != 3 or identity.get("status") == 2 or not identity.get("vendorid"):
+            return False
+        return (identity["vendorid"], identity.get("deviceid")) != (vendor, device)
 
     @staticmethod
     def _diagnostics_from(response):
@@ -154,6 +194,8 @@ class IfmCoordinator(DataUpdateCoordinator):
             "interval": self.entry.options.get("interval", DEFAULT_INTERVAL),
             "ports": self.data or {},
             "diagnostics": self.master_diagnostics,
+            "cloud": self._cloud_enabled(),
+            "lan_ports": self.entry.options.get("lan_ports", DEFAULT_LAN_PORTS),
         }
 
     def diagnostic(self, port=None):

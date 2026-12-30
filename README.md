@@ -4,36 +4,20 @@
 
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/iolink_master/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.11.0-blue)](https://github.com/100prznt/ha-iolink-master/blob/main/custom_components/iolink_master/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/ha-iolink-master/actions/workflows/tests.yml)
 [![Local](https://img.shields.io/badge/Verbindung-Lokal-success)](#funktionen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://github.com/100prznt/ha-iolink-master/blob/main/LICENSE)
 
-> **Eigenständige Weiterentwicklung.** Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt – siehe [Änderungen gegenüber dem Original](#änderungen-gegenüber-dem-original).
+> **Eigenständige Weiterentwicklung.** Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt – siehe [Änderungen gegenüber dem Original](docs/changes.md).
 
 Die Integration **IO-Link Master** verbindet die ifm-Master **AL1350, AL1351, AL1352 und AL1353 mit IoT Core** direkt mit Home Assistant. Druck, Durchfluss, Temperatur und Gerätezustände werden zu nutzbaren Entitäten für Dashboards, Verläufe und eigene Automationen – ohne Cloud, MQTT-Broker oder Node-RED als Zwischenstation.
 
 Im grafischen IO-Link-Panel steht der Master in der Mitte. Seine Ports führen zu den angeschlossenen Geräten mit Bild, Bezeichnung, Bereich, Verwendungszweck und Live-Messwerten. Eine gemeinsame Gerätebibliothek, IODD-Import und Parametersicherungen machen aus einzelnen Sensoren eine übersichtliche Anlage.
 
-**Ursprünglich von [JS-DE-Tech](https://github.com/JS-DE-Tech) für eine reale Pool-, Heizungs- und Druckluftinstallation entwickelt.**
-
 <p align="center"><a href="#funktionen">Funktionen</a> · <a href="#installation">Installation</a> · <a href="#parametersicherung--sensortausch">Parametersicherung</a> · <a href="#eigene-ger%C3%A4te--iodd-import">Eigene Geräte</a></p>
-
-
-## Änderungen gegenüber dem Original
-
-Gegenüber dem Original-Projekt von JS-DE-Tech ergänzt dieses Projekt bisher:
-
-- **Parameter als Home-Assistant-Entity (ab 0.2.0):** Herstellerparameter lassen sich in der Parameterliste je Port gezielt auswählen und als eigene Entity anlegen – als `sensor` (nur lesend) oder, bei schreibbaren Ganzzahlparametern, als `number` (freier Wertebereich) oder `select` (feste Werteliste, z. B. Prozentstufen), jeweils auch aus Home Assistant heraus setzbar. Alle drei werden unabhängig vom schnellen Prozessdaten-Poll gelesen: beim Hinzufügen, nach jeder Änderung und stündlich. Details unter [Parameter als Home-Assistant-Entity](docs/device-profiles.md#parameter-als-home-assistant-entity).
-- **Master-Diagnose als Entity (ab 0.3.0):** Versorgungsspannung, Leistungsaufnahme (aus Spannung × Strom berechnet, da der Master selbst keinen Leistungswert liefert), Temperatur und Supervision-Status des Masters (AL1350 bis AL1353 selbst, nicht der angeschlossenen Sensoren) stehen als eigene `sensor`- bzw. `binary_sensor`-Entität zur Verfügung und werden zusätzlich als Kennzahl auf der Portübersicht angezeigt.
-- **Digitaleingang Pin 2 als Entity (ab 0.4.0):** Pin 2 jedes IO-Link-Ports ist hardwareseitig immer ein digitaler Eingang, unabhängig vom Portmodus oder einem zugewiesenen Geräteprofil. Steht ab sofort als eigene `binary_sensor`-Entität je Port zur Verfügung und wird zusätzlich im IO-Link-Panel angezeigt.
-- **Portmodus-Umschaltung für Pin 4 (ab 0.5.0):** Pin 4 (C/Q) jedes Ports lässt sich im IO-Link-Panel zwischen IO-Link-Kommunikation und Digitalausgang umschalten – mit geprüfter Vorschau und Bestätigung, analog zur Parameter-Wiederherstellung, da ein Wechsel einen ggf. angeschlossenen IO-Link-Sensor vom Port trennt. Ein Port im DO-Modus bekommt zusätzlich eine eigene `switch`-Entität für den reinen Ausgangszustand (an/aus) – automatisierbar wie jede andere Home-Assistant-Entity.
-- **Versionsanzeige (ab 0.6.0):** Der Footer der Portübersicht zeigt die installierte Version. Für Update-Benachrichtigungen selbst ist bewusst kein eigener Mechanismus eingebaut – das übernimmt HACS bereits über seine eigene `update`-Entity (sichtbar unter Einstellungen → Geräte & Dienste bzw. der Updates-Übersicht), sobald für dieses Repository Releases gepflegt werden.
-- **Pin-2/Pin-4-Status direkt auf der Portkarte (ab 0.6.1):** Neben dem Steckernamen (X01, X02, …) zeigt ein kleines Badge live den Zustand des Digitaleingangs (Pin 2); ist ein Port als Digitalausgang konfiguriert, kommt ein zweites Badge für dessen Schaltzustand dazu, und die Kartenmitte zeigt statt „Gerät auswählen“ direkt „Digitalausgang (Pin 4) · 24 V, max. 300 mA“.
-- **Pin 4 auch als Digitaleingang, volle Modusauswahl (ab 0.7.0):** Pin 4 (C/Q) lässt sich jetzt zwischen IO-Link, Digitalausgang, Digitaleingang und Deaktiviert umschalten (vorher nur IO-Link/Digitalausgang) – über eine echte Auswahl statt eines einzelnen Umschalt-Buttons, weiterhin mit Vorschau und Bestätigung. Im Digitaleingang-Modus bekommt Pin 4 eine eigene `binary_sensor`-Entity, und die Portkarte zeigt für alle drei Nicht-IO-Link-Modi eine passende Kurzbeschreibung samt Badges (`DI2`/`DI4`/`DO`).
-- **Herstellerspezifische Kommandos (ab 0.8.0):** Geräteprofile können jetzt eigene, nicht in der IODD beschriebene Schreibkommandos definieren – fester Index und Ganzzahlwert, z. B. um eine Kalibrierung zu starten oder einen Werksreset auszulösen. Im IO-Link-Panel erscheinen sie unter **Kommandos anzeigen** direkt neben der Parameterliste; ein Klick sendet den festen Wert sofort. Vor dem Senden wird die Gerätekennung frisch gegen das Profil geprüft, damit ein zwischenzeitlich getauschter Sensor nicht versehentlich denselben Befehl erhält. Details unter [Profilformat und Beispiele](docs/device-profiles.md).
 
 ## Funktionen
 
@@ -60,6 +44,10 @@ Gegenüber dem Original-Projekt von JS-DE-Tech ergänzt dieses Projekt bisher:
 Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herstellerparameter werden beim Start, nach jeder Änderung und stündlich gelesen. **Darüber hinaus erfolgen Schreibzugriffe nur bei einer ausdrücklich bestätigten Parameterwiederherstellung oder beim Setzen einer Parameter-`number`-Entity.** Master-Netzwerkeinstellungen werden durch diese Integration nicht eingerichtet; die IO-Link-Portbetriebsart (IO-Link/Digitalausgang/Digitaleingang/Deaktiviert) lässt sich seit 0.5.0 ausschließlich über die geprüfte Vorschau im IO-Link-Panel ändern, nie automatisch oder per Automation.
 
 ## Ein Blick ins IO-Link-Panel
+
+![Portübersicht des IO-Link-Panels im Dunkelmodus: Master AL1351 mit angeschlossenen Sensoren und den Messwerten des gewählten Ports](https://raw.githubusercontent.com/100prznt/ha-iolink-master/main/docs/images/panel-dark.png)
+
+*Portübersicht im Dunkelmodus mit Beispieldaten*
 
 **Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Bereich und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
 
@@ -191,7 +179,7 @@ node --check custom_components/iolink_master/frontend/panel.js
 
 Mit `python scripts/preview.py` startet eine lokale Oberflächen-Demo unter `http://127.0.0.1:8765/`. Sie arbeitet ausschließlich mit Beispielwerten. Das Installationspaket erstellt `python scripts/package.py`.
 
-**252 automatisierte Tests** decken unter anderem Dekodierung, IODD-Import, API-Fehler und Wiederherstellungsprüfungen ab. Eine Wiederherstellung ohne Wertänderungen wurde an einem realen PN7094 geprüft; tatsächliche Änderungen und Fehlerfälle wurden bislang simuliert. [Prüfumfang](docs/validation.md)
+**264 automatisierte Tests** decken unter anderem Dekodierung, IODD-Import, API-Fehler und Wiederherstellungsprüfungen ab. Eine Wiederherstellung ohne Wertänderungen wurde an einem realen PN7094 geprüft; tatsächliche Änderungen und Fehlerfälle wurden bislang simuliert. [Prüfumfang](docs/validation.md)
 
 Fehler, Erfahrungen mit AL1351, AL1352 und AL1353 und neue Sensorprofile sind als [GitHub-Issue](https://github.com/100prznt/ha-iolink-master/issues) willkommen. Bitte Modell, Firmware, Integrationsversion und den beobachteten Fehler nennen. Debug-Dateien und Sicherungen vor dem öffentlichen Hochladen auf private Bezeichnungen, Seriennummern und sonstige anlagenspezifische Angaben prüfen.
 

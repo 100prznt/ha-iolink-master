@@ -28,6 +28,25 @@ Am tatsächlichen Gerät gelesen: Index 64 = 0 (Float), 121 = 4 (m³/h), 123 = 2
 
 **Importumfang:** IODD 1.1, Ganzzahlen, Bool, IEEE-754-Floats, einfache Records, Datentypreferenzen, Bitpositionen, statische Skalierungen, ausgewählte Standardeinheiten, Bilder und explizite Herstellerparameter. Nicht unterstützte Datentypen/Einheiten und bedingte Darstellungen werden angezeigt. Dies ist kein vollständiger IODD-Interpreter für jeden Sensor am Markt. Geräteeinstellungen werden nicht automatisch geschrieben. XML allein enthält keine Bilddateien; dafür das vollständige ZIP verwenden.
 
+## LEDs in der Masterabbildung
+
+Bedeutung und Farben folgen der Betriebsanleitung AL1352 (80284138 / 04, Kapitel 7.2). Der Master meldet seine LEDs nicht selbst, sie werden aus den Werten der letzten Abfrage abgeleitet:
+
+| LED | Anzeige | Abgeleitet aus |
+|---|---|---|
+| RDY | grün | Master antwortet |
+| IoT | grün | Adresse und Intervall für LR AGENT / LR SMARTOBSERVER eingestellt (nicht: Gegenstelle erreichbar) |
+| L/A an X21/X22 | grün flackernd | Master ist über Ethernet erreichbar; Buchse unter **Master verwalten** wählbar, Vorgabe X21 |
+| 10/100 Mbit/s | gelb | Annahme 100 Mbit/s, die Geschwindigkeit wird nicht abgefragt |
+| US | grün | Spannung vorhanden, keine Unterspannung gemeldet |
+| IO-Link | grün; blinkt mit 2 Hz (PREOPERATE) oder 1 Hz (kein Gerät) | `iolinkdevice/status` 2, 1, 0 |
+| IO-Link | rot | `iolinkdevice/status` 3 (Übertragungsfehler) |
+| IO-Link | rot, blinkt mit 2 Hz | angeschlossenes Gerät passt nicht zur Gerätevalidierung des Ports; oder der Master meldet Kurzschluss/Überlast und ein zugewiesenes Gerät ist ausgefallen |
+| IO als Digitaleingang/-ausgang | gelb | Pin 4 eingeschaltet |
+| DI | gelb | Pin 2 eingeschaltet |
+
+Kurzschluss und Überlast meldet der Master nur insgesamt (`supervisionstatus` 1 und 2, Unterspannung 8), nicht je Port. Die Zuordnung zum Port ist deshalb eine Näherung. Diese drei Werte stehen nicht in der Anleitung, sondern stammen aus einer älteren Drittquelle. Gatewayfehler und Firmware-Update (RDY blinkt) sind nicht erkennbar. Ist der Master nicht erreichbar, bleiben alle LEDs aus. IoT und Validierung werden höchstens alle 60 Sekunden gelesen. Die Blinkmuster laufen nicht synchron zum Gerät. Fehleranzeigen sind noch nicht am Gerät geprüft.
+
 ## Betrieb
 
 - Standardintervall 2 Sekunden; pro Master in den Integrationsoptionen einstellbar. Requests sind serialisiert.

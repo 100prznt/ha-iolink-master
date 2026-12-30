@@ -42,7 +42,10 @@ for model, count, identifier in [
                 "vendorid": profile["match"][0]["vendorid"] if profile else 0,
                 "deviceid": profile["match"][0]["deviceid"] if profile else 0,
                 "serial": "DEMO",
+                "status": 2 if profile else 0,
             },
+            "mode": 3,
+            "pin2": 1 if port == 2 else 0,
             "profile": profile_id,
             "assignment": {
                 "profile": profile_id,
@@ -65,6 +68,9 @@ for model, count, identifier in [
             "online": True,
             "interval": 2,
             "ports": ports,
+            "cloud": False,
+            "lan_ports": ["X21"],
+            "diagnostics": {"temperature": 38, "voltage": 24.1, "current": 0.12, "power": 2.9, "status": 0},
         }
     )
 
@@ -117,6 +123,9 @@ class Handler(BaseHTTPRequestHandler):
             elif command == "rename_master":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 master["name"] = msg["name"]
+                result = {"saved": True}
+            elif command == "set_lan_ports":
+                next(m for m in masters if m["entry_id"] == msg["entry_id"])["lan_ports"] = msg["ports"]
                 result = {"saved": True}
             elif command == "delete_master":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
