@@ -2,13 +2,9 @@
 
 [Deutsch](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.md) | **English**
 
-<p align="center">
-  <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link project logo" width="100">
-</p>
-
 <p align="center"><strong>Industrial sensors for your smart home.<br>Pool, heating and compressed air – connected locally, monitored together.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.8.4-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.5-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml)
@@ -23,11 +19,7 @@ The graphical Command Center places the master at the centre, with connections t
 
 **Originally developed by [JS-DE-Tech](https://github.com/JS-DE-Tech) for a real pool, heating and compressed-air installation.**
 
-<p align="center">
-  <img src="docs/images/screenshots/portuebersicht_v0_7.png" alt="Command Center showing an AL1352 with connected sensors, live readings, port assignment and DIO status" width="1100">
-</p>
-
-<p align="center"><a href="#features">Features</a> · <a href="#my-real-world-project">My project</a> · <a href="#installation">Installation</a> · <a href="#parameter-backup-and-sensor-replacement">Parameter backups</a> · <a href="#custom-devices-and-iodd-import">Custom devices</a></p>
+<p align="center"><a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#parameter-backup-and-sensor-replacement">Parameter backups</a> · <a href="#custom-devices-and-iodd-import">Custom devices</a></p>
 
 ## Changes from the original
 
@@ -68,37 +60,9 @@ Routine measurement polling reads the devices. Manufacturer parameters selected 
 
 ## A look inside the Command Center
 
-**Your installation at a glance:** The port overview above shows the AL1350 at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, location and purpose on the right, together with process values, manufacturer parameters and backup functions. The screenshot comes from my running installation.
+**Your installation at a glance:** The port overview shows the master at the centre, its connected sensors and their current readings. Clicking a port opens device assignment, location and purpose on the right, together with process values, manufacturer parameters and backup functions.
 
 **Create once, reuse across ports:** The device library contains both bundled and custom profiles. Import manufacturer IODDs or use the profile editor to add device information, images and raw-data decoding, and test the result. The same profile can then be selected on multiple ports.
-
-## My real-world project
-
-I wanted to do more than read values on the devices themselves: I wanted to spot changes in my home systems early in Home Assistant. Working Node-RED decoders were the starting point. They became a standalone integration with a shared interface for the connected IO-Link sensors.
-
-### Pool filter: knowing when cleaning is needed
-
-An **ifm PN7096** measures pressure at the pool filter. Its history helps me assess when the filter is becoming dirty and cleaning or backwashing may be needed. The useful reference is a clean filter at comparable pump output and valve positions. A single pressure reading is not a direct measurement of the degree of fouling.
-
-### Flow and temperature: monitoring water circulation
-
-The **Speck BADU FlowSonic Plus** provides flow, water temperature, totalizers and status information. I use these readings to monitor **active pool winter operation**, keeping the water circulating during winter, and to identify unusual circulation conditions early: low flow while the pump is running, an unsuitable valve position or interrupted circulation.
-
-Looking at pressure and flow together is particularly helpful. A notification can draw attention to a problem; its specific cause still needs to be checked. The integration supplies the readings, while installation-specific thresholds and winter automations are configured in Home Assistant.
-
-### Heating circuit: spotting pressure loss early
-
-Another **PN7096** monitors heating-circuit pressure. History and custom notifications help identify when the circuit needs checking and, where appropriate, when heating water needs topping up. The integration does not refill the system itself.
-
-### Compressed air: keeping an eye on control pressure
-
-**PN7094 sensors** measure pressure at the compressor, distribution manifold and receiver. This lets me identify pressure drops and differences between measurement points, and monitor whether the required pneumatic control pressure is available. The existing installation remains responsible for pressure regulation.
-
-### Power supplied through a PoE splitter
-
-In my installation, a **PoE splitter/converter** powers the AL1350 and its connected sensors from a PoE feed. The splitter separates networking and power: Ethernet goes to the IoT port, and the appropriate DC output goes to the master's power input. This allows the sensors to be powered centrally through the network infrastructure.
-
-The splitter in use is labelled **POE-SP02BT-POE** and offers several output voltages according to its label. The AL1350 needs a suitable **24 V DC supply**; its specified operating range is 20–30 V DC. Output voltage, pin assignment and the available power budget must suit the master and all connected sensors together. Power reaches the AL1350 through its power connector; the external splitter performs the PoE conversion. [ifm datasheet](https://media.ifm.com/dam/aaf256ab-5a44-4254-9ac9-f84f55bfc80b/Original/AL1350-00_EN-GB.pdf)
 
 ## Supported devices
 
@@ -142,7 +106,7 @@ Copy the `custom_components/ifm_iolink` folder from this repository or the relea
 5. Enter and save the device name, location and purpose.
 6. Use the resulting entities in your dashboards and automations.
 
-**Requirements:** Home Assistant 2025.7 is the minimum target version, with a reachable IoT Core and correctly configured IO-Link ports. Testing used Home Assistant 2026.8.3. Local integration logos are supported from HA 2026.3. Command Center management requires administrator permissions. Network scanning operates within reachable private IPv4 networks; a manual address can be used across VLANs. Password-based access to a master requires HTTPS.
+**Requirements:** Home Assistant 2025.7 is the minimum target version, with a reachable IoT Core and correctly configured IO-Link ports. Testing used Home Assistant 2026.8.3. Command Center management requires administrator permissions. Network scanning operates within reachable private IPv4 networks; a manual address can be used across VLANs. Password-based access to a master requires HTTPS.
 
 ## Parameter backup and sensor replacement
 
@@ -217,6 +181,6 @@ Bug reports, AL1352 hardware experiences and new sensor profiles are welcome thr
 
 ## Licence and project
 
-The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts, logos and product names retain their respective rights. [Image credits and sources (German)](docs/assets.md)
+The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts and product names retain their respective rights. [Image credits and sources (German)](docs/assets.md)
 
 This is an independent community integration by **100prznt**, based on the work of **JS-DE-Tech**, not an official product of ifm, Speck or JUMO.

@@ -4,7 +4,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 
 | Verwendung | Quelle |
 |---|---|
-| AL1350/AL1352-Abbildung | vom Nutzer bereitgestellte PNG-Bilder |
+| AL1350/AL1352-Abbildung | eigene, vereinfachte Vektorgrafiken (`al1350.svg`, `al1352.svg`) ohne Herstellerlogo |
 | PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
@@ -17,6 +17,4 @@ Die JUMO-Datei enthält 25 Geräte-IDs mit je zwei Prozessdatenformaten. `0x1868
 
 `tests/fixtures` enthält relevante Auszüge der bereitgestellten ifm-IODDs sowie eine JUMO-Variante zum Prüfen des Imports. Die ursprünglichen privaten Flow-Dateien, IP-Adressen und Seriennummern werden nicht mit dem Installationspaket verteilt.
 
-- Integrationsicon und Panel-Logo: von JS-DE-Tech bereitgestellte PNG in `custom_components/ifm_iolink/brand/icon.png` und `frontend/images/integration-icon.png`.
-- Der Screenshot `docs/images/screenshots/portuebersicht_v0_7.png` wurde von 100prznt erstellt und zeigt die Portübersicht der Integration.
-- Die MIT-Lizenz gilt für den selbst erstellten Programmcode. Herstellerbilder, IODD-Auszüge und Logos werden dadurch nicht unter MIT neu lizenziert. Für eine Weiterverwendung gelten die Rechte der jeweiligen Urheber.
+- Die MIT-Lizenz gilt für den selbst erstellten Programmcode. Herstellerbilder und IODD-Auszüge werden dadurch nicht unter MIT neu lizenziert. Für eine Weiterverwendung gelten die Rechte der jeweiligen Urheber.

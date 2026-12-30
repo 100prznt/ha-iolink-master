@@ -2,13 +2,9 @@
 
 **Deutsch** | [English](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.en.md)
 
-<p align="center">
-  <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link Projektlogo" width="100">
-</p>
-
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-0.8.4-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.5-blue)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/blob/main/custom_components/ifm_iolink/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom%20Repository-41BDF5)](https://www.hacs.xyz/)
 [![Tests](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml/badge.svg)](https://github.com/100prznt/hacs-ifm-io-link-master-al13xx-iot/actions/workflows/tests.yml)
@@ -23,11 +19,7 @@ Im grafischen Command Center steht der Master in der Mitte. Seine Ports führen 
 
 **Ursprünglich von [JS-DE-Tech](https://github.com/JS-DE-Tech) für eine reale Pool-, Heizungs- und Druckluftinstallation entwickelt.**
 
-<p align="center">
-  <img src="docs/images/screenshots/portuebersicht_v0_7.png" alt="Command Center: AL1352 mit verbundenen Sensoren, Live-Messwerten, Portzuweisung und DIO-Anzeige" width="1100">
-</p>
-
-<p align="center"><a href="#funktionen">Funktionen</a> · <a href="#mein-praxisprojekt">Praxisprojekt</a> · <a href="#installation">Installation</a> · <a href="#parametersicherung--sensortausch">Parametersicherung</a> · <a href="#eigene-ger%C3%A4te--iodd-import">Eigene Geräte</a></p>
+<p align="center"><a href="#funktionen">Funktionen</a> · <a href="#installation">Installation</a> · <a href="#parametersicherung--sensortausch">Parametersicherung</a> · <a href="#eigene-ger%C3%A4te--iodd-import">Eigene Geräte</a></p>
 
 
 ## Änderungen gegenüber dem Original
@@ -69,37 +61,9 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 ## Ein Blick ins Command Center
 
-**Die Anlage auf einen Blick:** Die Portübersicht oben zeigt den AL1350 im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Standort und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen. Der Screenshot stammt aus meiner laufenden Installation.
+**Die Anlage auf einen Blick:** Die Portübersicht zeigt den Master im Mittelpunkt, die angeschlossenen Sensoren und ihre aktuellen Messwerte. Ein Klick auf einen Port öffnet rechts die Gerätezuweisung, Standort und Verwendungszweck sowie Prozesswerte, Herstellerparameter und Sicherungsfunktionen.
 
 **Einmal anlegen, mehrfach verwenden:** In der Gerätebibliothek stehen mitgelieferte und eigene Profile gemeinsam bereit. Hersteller-IODDs lassen sich importieren; im Profileditor können Geräteinformationen, Bilder und die Übersetzung der Rohdaten ergänzt und getestet werden. Anschließend lässt sich dasselbe Profil an mehreren Ports auswählen.
-
-## Mein Praxisprojekt
-
-Ich wollte meine Haustechnik nicht nur am Gerät ablesen, sondern Veränderungen rechtzeitig in Home Assistant erkennen. Ausgangspunkt waren bereits funktionierende Node-RED-Auswertungen. Daraus entstand eine eigenständige Integration mit einer gemeinsamen Oberfläche für die angeschlossenen IO-Link-Sensoren.
-
-### Poolfilter: Reinigung nach Bedarf erkennen
-
-Ein **ifm PN7096** erfasst den Druck am Poolfilter. Der Verlauf hilft mir einzuschätzen, wann der Filter stärker verschmutzt und eine Reinigung beziehungsweise Rückspülung sinnvoll wird. Entscheidend ist der Vergleich mit dem sauberen Filter bei vergleichbarer Pumpenleistung und Ventilstellung. Ein einzelner Druckwert ist noch kein direkt gemessener Verschmutzungsgrad.
-
-### Durchfluss und Temperatur: den Wasserkreislauf überwachen
-
-Der **Speck BADU FlowSonic Plus** liefert Durchfluss, Wassertemperatur, Summenzähler und Zustandsinformationen. Ich nutze diese Daten als Grundlage für die Überwachung der **aktiven Poolüberwinterung** und um Auffälligkeiten im Wasserkreislauf früh zu erkennen: etwa zu wenig Durchfluss bei laufender Pumpe, eine ungünstige Ventilstellung oder eine Unterbrechung der Zirkulation.
-
-Druck und Durchfluss gemeinsam zu betrachten ist dabei besonders hilfreich. Eine Meldung kann auf eine Störung aufmerksam machen; die konkrete Ursache muss anschließend geprüft werden. Die Integration liefert die Messwerte, die anlagenspezifischen Alarmgrenzen und Winterautomationen werden in Home Assistant eingerichtet.
-
-### Heizkreis: Druckverlust früh bemerken
-
-Ein weiterer **PN7096** überwacht den Heizungsdruck. Über Verlauf und eigene Benachrichtigungen lässt sich erkennen, wann eine Kontrolle des Heizkreises und gegebenenfalls das Nachfüllen von Heizungswasser erforderlich ist. Die Integration füllt selbst kein Wasser nach.
-
-### Druckluft: den Steuerdruck im Blick behalten
-
-**PN7094-Sensoren** erfassen den Druck an Kompressor, Verteiler und Speicher. So kann ich Druckabfälle und Abweichungen zwischen den Messstellen erkennen und überwachen, ob der benötigte Steuerdruck bereitsteht. Die eigentliche Druckregelung bleibt Aufgabe der vorhandenen Anlage.
-
-### Stromversorgung über einen PoE-Splitter
-
-In meiner Installation versorgt ein **PoE-Splitter/Wandler** den AL1350 und die daran angeschlossenen Sensoren über die PoE-Zuleitung. Der Splitter trennt Netzwerk und Versorgung: Ethernet geht zum IoT-Port, der passende DC-Ausgang zum Stromanschluss des Masters. Damit lässt sich die Sensorik zentral über die Netzwerkinfrastruktur versorgen.
-
-Der verwendete Splitter trägt die Modellbezeichnung **POE-SP02BT-POE** und bietet laut Typenschild mehrere Ausgangsspannungen. Für den AL1350 wird eine passende **24-V-DC-Versorgung** benötigt; sein spezifizierter Bereich liegt bei 20–30 V DC. Ausgangsspannung, Anschlussbelegung und das verfügbare Leistungsbudget müssen für Master und alle angeschlossenen Sensoren zusammen passen. Der AL1350 wird über seinen Stromanschluss versorgt; der externe Splitter übernimmt die PoE-Wandlung. [ifm-Datenblatt](https://media.ifm.com/dam/aaf256ab-5a44-4254-9ac9-f84f55bfc80b/Original/AL1350-00_EN-GB.pdf)
 
 ## Unterstützte Geräte
 
@@ -143,7 +107,7 @@ Den Ordner `custom_components/ifm_iolink` aus diesem Repository oder dem Release
 5. Gerätebezeichnung, Standort und Verwendungszweck eintragen und speichern.
 6. Die erzeugten Entitäten für eigene Dashboards und Automationen verwenden.
 
-**Voraussetzungen:** Home Assistant ab 2025.7 als Mindestzielversion, erreichbarer IoT Core und passend konfigurierte IO-Link-Ports. Getestet wurde mit Home Assistant 2026.8.3. Lokale Integrationslogos werden ab HA 2026.3 unterstützt. Verwaltung im Command Center benötigt Administratorrechte. Netzsuche arbeitet innerhalb erreichbarer privater IPv4-Netze; bei VLANs kann die manuelle Adresse genutzt werden. Passwortzugriffe auf den Master erfordern HTTPS.
+**Voraussetzungen:** Home Assistant ab 2025.7 als Mindestzielversion, erreichbarer IoT Core und passend konfigurierte IO-Link-Ports. Getestet wurde mit Home Assistant 2026.8.3. Verwaltung im Command Center benötigt Administratorrechte. Netzsuche arbeitet innerhalb erreichbarer privater IPv4-Netze; bei VLANs kann die manuelle Adresse genutzt werden. Passwortzugriffe auf den Master erfordern HTTPS.
 
 ## Parametersicherung & Sensortausch
 
@@ -218,6 +182,6 @@ Fehler, Erfahrungen mit dem AL1352 und neue Sensorprofile sind als [GitHub-Issue
 
 ## Lizenz und Projekt
 
-Der selbst erstellte Programmcode steht unter der [MIT-Lizenz](LICENSE). Herstellerbilder, IODD-Auszüge, Logos und Produktnamen behalten ihre jeweiligen Rechte. [Bild- und Quellenhinweise](docs/assets.md)
+Der selbst erstellte Programmcode steht unter der [MIT-Lizenz](LICENSE). Herstellerbilder, IODD-Auszüge und Produktnamen behalten ihre jeweiligen Rechte. [Bild- und Quellenhinweise](docs/assets.md)
 
 Dies ist eine unabhängige Community-Integration von **100prznt**, basierend auf der Arbeit von **JS-DE-Tech**, kein offizielles Produkt von ifm, Speck oder JUMO.
