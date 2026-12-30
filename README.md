@@ -15,7 +15,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 *Portübersicht im Dunkelmodus mit Beispieldaten*
 
-[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karte](#karte-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
+[Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karten](#karten-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
 > Dieses Projekt basiert auf [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) und wird von [100prznt](https://github.com/100prznt) unabhängig weiterentwickelt. [Änderungen gegenüber dem Original](docs/changes.md)
 
@@ -32,9 +32,10 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 - Bezeichnung, Home-Assistant-Bereich und Verwendungszweck je Port
 - Pin 4 zwischen IO-Link, Digitalausgang, Digitaleingang und Deaktiviert umschalten
 
-**Karte für Dashboards**
+**Karten für Dashboards**
 
 - Master mit leuchtenden LEDs, Status, Temperatur, Spannung, Strom und Leistung
+- Durchflusssensor SM9000 mit Live-Display und Messwerten
 
 **Entitäten in Home Assistant**
 
@@ -109,7 +110,9 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 4. Ein Geräteprofil zuweisen. Zum Gerät passende Profile sind in der Auswahl markiert.
 5. Gerätebezeichnung, Bereich und Verwendungszweck festlegen und speichern.
 
-## Karte für Dashboards
+## Karten für Dashboards
+
+### IO-Link Master
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="400">
 
@@ -124,6 +127,16 @@ Ein Klick auf einen Diagnosewert öffnet den Verlauf. Die Karte funktioniert auc
 type: custom:iolink-master-card
 name: Heizungsraum
 ```
+
+### SM9000 mit Live-Display
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="400">
+
+Die Karte **IO-Link SM9000** zeichnet den Durchflusssensor mit seinem Display und den Anzeige-LEDs, darunter alle Messwerte. Ein Tipp auf das Display schaltet zwischen Durchfluss (m³/h und l/min), Zählerstand und Temperatur um, nach 30 Sekunden erscheint wieder der eingestellte Wert.
+
+- **Sensor:** welcher SM9000 gezeigt wird, ohne Auswahl der erste
+- **Name:** eigene Überschrift, sonst der Name des Sensors
+- **Display zeigt:** Wert, der dauerhaft angezeigt wird. Die Anzeigeeinstellung am Gerät wird nicht übernommen.
 
 ## Parametersicherung & Sensortausch
 

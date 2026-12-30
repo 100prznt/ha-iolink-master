@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 
 import voluptuous as vol
 from homeassistant.components import websocket_api
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from .api import IfmError
@@ -27,6 +28,7 @@ def register_commands(hass):
     for command in (
         snapshot,
         masters,
+        sensors,
         assign,
         set_parameter_entities,
         save_profile,
@@ -96,6 +98,26 @@ async def masters(hass, connection, message):
             ]
         },
     )
+
+
+@websocket_api.websocket_command({vol.Required("type"): "iolink_master/sensors"})
+@websocket_api.async_response
+async def sensors(hass, connection, message):
+    """Readings of the assigned devices, for every user who can see a dashboard."""
+    entities, devices = er.async_get(hass), dr.async_get(hass)
+    result = []
+    for coordinator in hass.data[DOMAIN]["coordinators"].values():
+        for item in coordinator.sensors():
+            prefix = f"{coordinator.identity['serial']}_port_{item['port']}"
+            device = devices.async_get_device_by_identifier((DOMAIN, prefix), item["entry_id"])
+            item["device_id"] = device.id if device else None
+            item["connection"] = entities.async_get_entity_id("binary_sensor", DOMAIN, f"{prefix}_connection")
+            for field in item["fields"]:
+                platform = "binary_sensor" if field["type"] == "bool" else "sensor"
+                unique_id = f"{prefix}_{item['profile']}_{field['key']}"
+                field["entity_id"] = entities.async_get_entity_id(platform, DOMAIN, unique_id)
+            result.append(item)
+    connection.send_result(message["id"], {"sensors": result})
 
 
 @websocket_api.websocket_command(
@@ -344,8 +366,6 @@ def entry_for(hass, entry_id):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def rename_master(hass, connection, message):
-    from homeassistant.helpers import device_registry as dr
-
     try:
         entry = entry_for(hass, message["entry_id"])
         name = message["name"].strip()
