@@ -3,7 +3,7 @@
 **Deutsch** | [English](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.en.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link Projektlogo" width="100">
+  <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link Projektlogo" width="100">
 </p>
 
 <p align="center"><strong>Industriesensorik für dein Smart Home.<br>Pool, Heizung und Druckluft – lokal verbunden und gemeinsam im Blick.</strong></p>
@@ -74,17 +74,9 @@ Die laufende Messwerterfassung liest die Geräte. Als Entity ausgewählte Herste
 
 **Einmal anlegen, mehrfach verwenden:** In der Gerätebibliothek stehen mitgelieferte und eigene Profile gemeinsam bereit. Hersteller-IODDs lassen sich importieren; im Profileditor können Geräteinformationen, Bilder und die Übersetzung der Rohdaten ergänzt und getestet werden. Anschließend lässt sich dasselbe Profil an mehreren Ports auswählen.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/screenshots/geraetebibliothek.png" alt="Gerätebibliothek mit BADU- und ifm-Profilen, IODD-Import und Editor für eigene Geräte" width="1100">
-</p>
-
 ## Mein Praxisprojekt
 
 Ich wollte meine Haustechnik nicht nur am Gerät ablesen, sondern Veränderungen rechtzeitig in Home Assistant erkennen. Ausgangspunkt waren bereits funktionierende Node-RED-Auswertungen. Daraus entstand eine eigenständige Integration mit einer gemeinsamen Oberfläche für die angeschlossenen IO-Link-Sensoren.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/pool.jpeg" alt="Pooltechnik mit Filter, Durchflussmessung und ifm IO-Link-Master" width="900">
-</p>
 
 ### Poolfilter: Reinigung nach Bedarf erkennen
 
@@ -104,29 +96,11 @@ Ein weiterer **PN7096** überwacht den Heizungsdruck. Über Verlauf und eigene B
 
 **PN7094-Sensoren** erfassen den Druck an Kompressor, Verteiler und Speicher. So kann ich Druckabfälle und Abweichungen zwischen den Messstellen erkennen und überwachen, ob der benötigte Steuerdruck bereitsteht. Die eigentliche Druckregelung bleibt Aufgabe der vorhandenen Anlage.
 
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/poolfilter.jpeg" alt="PN7096 am Poolfilter"><br><strong>Poolfilterdruck</strong></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/flowsonic-plus.jpeg" alt="BADU FlowSonic Plus im Wasserkreislauf"><br><strong>Durchfluss und Wassertemperatur</strong></td>
-</tr>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/heizung.jpeg" alt="PN7096 zur Heizkreis-Drucküberwachung"><br><strong>Heizkreis überwachen</strong></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/druckluft.jpeg" alt="PN7094 und AL1350 in der Druckluftinstallation"><br><strong>Druckluft und Steuerdruck</strong></td>
-</tr>
-</table>
-
 ### Stromversorgung über einen PoE-Splitter
 
 In meiner Installation versorgt ein **PoE-Splitter/Wandler** den AL1350 und die daran angeschlossenen Sensoren über die PoE-Zuleitung. Der Splitter trennt Netzwerk und Versorgung: Ethernet geht zum IoT-Port, der passende DC-Ausgang zum Stromanschluss des Masters. Damit lässt sich die Sensorik zentral über die Netzwerkinfrastruktur versorgen.
 
-Der abgebildete Splitter trägt die Modellbezeichnung **POE-SP02BT-POE** und bietet laut Typenschild mehrere Ausgangsspannungen. Für den AL1350 wird eine passende **24-V-DC-Versorgung** benötigt; sein spezifizierter Bereich liegt bei 20–30 V DC. Ausgangsspannung, Anschlussbelegung und das verfügbare Leistungsbudget müssen für Master und alle angeschlossenen Sensoren zusammen passen. Der AL1350 wird über seinen Stromanschluss versorgt; der externe Splitter übernimmt die PoE-Wandlung. [ifm-Datenblatt](https://media.ifm.com/dam/aaf256ab-5a44-4254-9ac9-f84f55bfc80b/Original/AL1350-00_EN-GB.pdf)
-
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/pool2.jpeg" alt="AL1350 mit externem PoE-Splitter"><br><strong>Master und PoE-Splitter</strong></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/pool_poe.jpeg" alt="Detail des PoE-Splitters hinter dem IO-Link-Master"><br><strong>Versorgung und Sensoranschlüsse</strong></td>
-</tr>
-</table>
+Der verwendete Splitter trägt die Modellbezeichnung **POE-SP02BT-POE** und bietet laut Typenschild mehrere Ausgangsspannungen. Für den AL1350 wird eine passende **24-V-DC-Versorgung** benötigt; sein spezifizierter Bereich liegt bei 20–30 V DC. Ausgangsspannung, Anschlussbelegung und das verfügbare Leistungsbudget müssen für Master und alle angeschlossenen Sensoren zusammen passen. Der AL1350 wird über seinen Stromanschluss versorgt; der externe Splitter übernimmt die PoE-Wandlung. [ifm-Datenblatt](https://media.ifm.com/dam/aaf256ab-5a44-4254-9ac9-f84f55bfc80b/Original/AL1350-00_EN-GB.pdf)
 
 ## Unterstützte Geräte
 
@@ -251,6 +225,6 @@ Dir gefällt die Integration und du möchtest ihre Weiterentwicklung unterstütz
 
 ## Lizenz und Projekt
 
-Der selbst erstellte Programmcode steht unter der [MIT-Lizenz](LICENSE). Herstellerbilder, IODD-Auszüge, Logos und Produktnamen behalten ihre jeweiligen Rechte. Die Praxisfotos stammen von JS-DE-Tech. [Bild- und Quellenhinweise](docs/assets.md)
+Der selbst erstellte Programmcode steht unter der [MIT-Lizenz](LICENSE). Herstellerbilder, IODD-Auszüge, Logos und Produktnamen behalten ihre jeweiligen Rechte. [Bild- und Quellenhinweise](docs/assets.md)
 
 Dies ist eine unabhängige Community-Integration von **JS-DE-Tech**, kein offizielles Produkt von ifm, Speck oder JUMO.

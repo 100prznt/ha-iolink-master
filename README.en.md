@@ -3,7 +3,7 @@
 [Deutsch](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/blob/main/README.md) | **English**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link project logo" width="100">
+  <img src="custom_components/ifm_iolink/brand/icon.png" alt="ifm IO-Link project logo" width="100">
 </p>
 
 <p align="center"><strong>Industrial sensors for your smart home.<br>Pool, heating and compressed air – connected locally, monitored together.</strong></p>
@@ -73,17 +73,9 @@ Routine measurement polling reads the devices. Manufacturer parameters selected 
 
 **Create once, reuse across ports:** The device library contains both bundled and custom profiles. Import manufacturer IODDs or use the profile editor to add device information, images and raw-data decoding, and test the result. The same profile can then be selected on multiple ports.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/screenshots/geraetebibliothek.png" alt="Device library with BADU and ifm profiles, IODD import and a custom device editor" width="1100">
-</p>
-
 ## My real-world project
 
 I wanted to do more than read values on the devices themselves: I wanted to spot changes in my home systems early in Home Assistant. Working Node-RED decoders were the starting point. They became a standalone integration with a shared interface for the connected IO-Link sensors.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/pool.jpeg" alt="Pool equipment with filter, flow measurement and an ifm IO-Link master" width="900">
-</p>
 
 ### Pool filter: knowing when cleaning is needed
 
@@ -103,29 +95,11 @@ Another **PN7096** monitors heating-circuit pressure. History and custom notific
 
 **PN7094 sensors** measure pressure at the compressor, distribution manifold and receiver. This lets me identify pressure drops and differences between measurement points, and monitor whether the required pneumatic control pressure is available. The existing installation remains responsible for pressure regulation.
 
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/poolfilter.jpeg" alt="PN7096 mounted on the pool filter"><br><strong>Pool filter pressure</strong></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/flowsonic-plus.jpeg" alt="BADU FlowSonic Plus in the water circuit"><br><strong>Flow and water temperature</strong></td>
-</tr>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/heizung.jpeg" alt="PN7096 monitoring heating-circuit pressure"><br><strong>Heating-circuit monitoring</strong></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/druckluft.jpeg" alt="PN7094 and AL1350 in the compressed-air installation"><br><strong>Compressed air and control pressure</strong></td>
-</tr>
-</table>
-
 ### Power supplied through a PoE splitter
 
 In my installation, a **PoE splitter/converter** powers the AL1350 and its connected sensors from a PoE feed. The splitter separates networking and power: Ethernet goes to the IoT port, and the appropriate DC output goes to the master's power input. This allows the sensors to be powered centrally through the network infrastructure.
 
-The pictured splitter is labelled **POE-SP02BT-POE** and offers several output voltages according to its label. The AL1350 needs a suitable **24 V DC supply**; its specified operating range is 20–30 V DC. Output voltage, pin assignment and the available power budget must suit the master and all connected sensors together. Power reaches the AL1350 through its power connector; the external splitter performs the PoE conversion. [ifm datasheet](https://media.ifm.com/dam/aaf256ab-5a44-4254-9ac9-f84f55bfc80b/Original/AL1350-00_EN-GB.pdf)
-
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/pool2.jpeg" alt="AL1350 with an external PoE splitter"><br><strong>Master and PoE splitter</strong></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot/main/docs/images/project/pool_poe.jpeg" alt="Detail of the PoE splitter behind the IO-Link master"><br><strong>Power supply and sensor connections</strong></td>
-</tr>
-</table>
+The splitter in use is labelled **POE-SP02BT-POE** and offers several output voltages according to its label. The AL1350 needs a suitable **24 V DC supply**; its specified operating range is 20–30 V DC. Output voltage, pin assignment and the available power budget must suit the master and all connected sensors together. Power reaches the AL1350 through its power connector; the external splitter performs the PoE conversion. [ifm datasheet](https://media.ifm.com/dam/aaf256ab-5a44-4254-9ac9-f84f55bfc80b/Original/AL1350-00_EN-GB.pdf)
 
 ## Supported devices
 
@@ -250,6 +224,6 @@ Enjoying the integration and want to support its continued development? Voluntar
 
 ## Licence and project
 
-The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts, logos and product names retain their respective rights. The installation photos were supplied by JS-DE-Tech. [Image credits and sources (German)](docs/assets.md)
+The project's own source code is licensed under the [MIT licence](LICENSE). Manufacturer images, IODD excerpts, logos and product names retain their respective rights. [Image credits and sources (German)](docs/assets.md)
 
 This is an independent community integration by **JS-DE-Tech**, not an official product of ifm, Speck or JUMO.
