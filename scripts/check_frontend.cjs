@@ -140,6 +140,12 @@ const assert = require('node:assert/strict');
   await card.locator('[data-key="current"]').click();
   assert.equal(await page.evaluate(()=>window.opened),'sensor.power');
   await page.screenshot({path:'tmp/card.png'});
+  // card-mod adds its element to a card as soon as it exists, before the first data has arrived.
+  assert.deepEqual(await page.evaluate(async()=>{
+    const old=document.querySelector('iolink-master-card'),added=document.createElement('iolink-master-card');added.setConfig({});
+    added.shadowRoot.append(document.createElement('card-mod'));added.hass=old._hass;document.body.append(added);
+    await new Promise(done=>setTimeout(done,700));const found=[...added.shadowRoot.children].map(e=>e.localName);added.remove();return found;
+  }),['style','ha-card','card-mod']);
   answer=masters=>masters.map(m=>({...m,diagnostics:{...m.diagnostics,status:8}}));
   await card.getByText('Störung (Code 8)').waitFor();
   assert.equal((await lit(card)).includes('us'),false);
