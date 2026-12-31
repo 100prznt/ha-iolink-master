@@ -35,6 +35,7 @@ const assert = require('node:assert/strict');
   assert.deepEqual(await patched({master:{cloud:true,lan_ports:['X21','X22'],diagnostics:{voltage:12,status:8}},ports:{1:{connected:false,identity:{status:3}},2:{connected:false,identity:{status:0},config_error:true,pin2:0}}}),['rdy:green','iot:green',...lan('X21'),...lan('X22'),'io-1:red','io-2:red blink-fast','io-3:green blink','io-4:green']);
   const overload=await patched({master:{diagnostics:{voltage:24,status:2}},ports:{4:{connected:false,identity:{status:0}}}});
   assert(overload.includes('io-4:red blink-fast')&&overload.includes('io-3:green blink')&&overload.includes('io-1:green'));
+  assert.equal(await page.getByRole('link',{name:'IoT-Core Visualizer'}).getAttribute('href'),'http://192.168.1.5/web/subscribe');
   await page.getByRole('button',{name:'Master verwalten'}).click();
   await page.locator('#lan-ports select').selectOption('X22');
   await page.getByRole('button',{name:'Buchse speichern'}).click();

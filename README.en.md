@@ -33,6 +33,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 **“IO-Link” panel in the sidebar**
 
 - Port overview with master image, LEDs, connecting lines and live readings
+- Link to the IoT-Core Visualizer, the master's own web interface (only reachable on the same network)
 - Name, Home Assistant area and purpose for each port
 - Switch pin 4 between IO-Link, digital output, digital input and disabled
 

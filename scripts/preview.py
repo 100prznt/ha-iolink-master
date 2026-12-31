@@ -64,6 +64,7 @@ for model, count, identifier in [
         {
             "entry_id": identifier,
             "name": f"Heizungsraum · {model} (Demo)",
+            "url": "http://192.168.1.5/",
             "identity": {"model": model, "ports": count, "serial": "DEMO"},
             "online": True,
             "interval": 2,
