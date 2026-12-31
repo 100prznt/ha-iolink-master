@@ -192,6 +192,7 @@ class IfmCoordinator(DataUpdateCoordinator):
         return {
             "entry_id": self.entry.entry_id,
             "name": self.entry.title,
+            "url": self.client.url,
             "identity": self.identity,
             "online": self.last_update_success,
             "interval": self.entry.options.get("interval", DEFAULT_INTERVAL),

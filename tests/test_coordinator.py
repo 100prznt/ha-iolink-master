@@ -55,6 +55,7 @@ def instance(module, condition_value=0):
     )
 
     class Client:
+        url = "http://192.168.1.5/"
         fail = False
         device = 602
         master = {}
@@ -221,6 +222,9 @@ def test_snapshot_exposes_master_diagnostics(coordinator_module):
     asyncio.run(c._async_update_data())
     assert c.snapshot()["diagnostics"] == c.master_diagnostics
     assert c.snapshot()["diagnostics"]["status"] == 4
+    # The address is for the administrators' panel, not for the dashboard card.
+    assert c.snapshot()["url"] == client.url
+    assert "url" not in c.overview()
 
 
 def with_settings(client, settings):
