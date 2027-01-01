@@ -10,7 +10,7 @@ Diese Profile bringt die Integration mit. Welches zu einem Gerät passt, erkennt
 | <img src="../custom_components/iolink_master/frontend/images/pn7094.default.png" alt="ifm PN7094 · Default" width="110"> | [**ifm PN7094 · Default**](../custom_components/iolink_master/profiles/pn7094_default.json) | Derselbe Sensor im Kommunikationsprofil Default, mit eigener Device-ID. Liefert Druck, OUT1 und OUT2, aber keinen Gerätestatus. | 310 | 403 |
 | <img src="../custom_components/iolink_master/frontend/images/pn7096.png" alt="ifm PN7096 · Status B" width="110"> | [**ifm PN7096 · Status B**](../custom_components/iolink_master/profiles/pn7096.json) | Drucksensor für 0…2,5 bar. Liefert Druck, Gerätestatus und die Schaltzustände OUT1 und OUT2. | 310 | 602 |
 | <img src="../custom_components/iolink_master/frontend/images/pn7096.default.png" alt="ifm PN7096 · Default" width="110"> | [**ifm PN7096 · Default**](../custom_components/iolink_master/profiles/pn7096_default.json) | Derselbe Sensor im Kommunikationsprofil Default, mit eigener Device-ID. Liefert Druck, OUT1 und OUT2, aber keinen Gerätestatus. | 310 | 404 |
-| <img src="images/profiles/pg1406.png" alt="ifm PG1406" width="110"> | [**ifm PG1406**](../custom_components/iolink_master/profiles/ifm_pg1406.json) | Drucksensor für −0,124…2,5 bar. Liefert Druck, Gerätestatus und die Schaltsignale SSC1.1 und SSC1.2. | 310 | 1877 |
+| <img src="../custom_components/iolink_master/frontend/images/pg1406.svg" alt="ifm PG1406" height="110"> | [**ifm PG1406**](../custom_components/iolink_master/profiles/ifm_pg1406.json) | Elektronisches Manometer für −0,124…2,5 bar, G 1/2. Liefert Druck, Gerätestatus und die Schaltsignale SSC1.1 und SSC1.2. Mit eigener Dashboard-Karte. | 310 | 1877 |
 
 ## Durchfluss
 

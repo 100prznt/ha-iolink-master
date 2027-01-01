@@ -139,10 +139,31 @@ sensors.append(
         ],
     }
 )
+PG1406 = next(p for p in PROFILES if p["model"] == "PG1406")
+PG1406_VALUES = decode(PG1406, "000030340101")
+sensors.append(
+    {
+        **{key: sensors[0][key] for key in ("entry_id", "master", "online", "connected", "error")},
+        "port": 4,
+        "profile": PG1406["id"],
+        "name": "Filterdruck",
+        "model": "PG1406",
+        "device_id": "demo-pg1406",
+        "connection": "binary_sensor.connection",
+        "fields": [
+            {
+                **{key: f.get(key) for key in ("key", "name", "type", "unit", "device_class")},
+                "value": PG1406_VALUES[f["key"]],
+                "entity_id": f"sensor.pressure_{f['key']}",
+            }
+            for f in PG1406["fields"]
+        ],
+    }
+)
 
 HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={areas:Object.fromEntries(['Garage','Heizungsraum','Technikraum'].map(name=>[name.toLowerCase(),{area_id:name.toLowerCase(),name}])),callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
-CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card,iolink-sm9000-card,iolink-al5121-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={entities:{'switch.mp1':{name:'Pumpe'},'switch.mp0':{name:'DO MP0'}},callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const [type,config] of [['iolink-master-card',{}],['iolink-master-card',{entry_id:'demo8'}],['iolink-sm9000-card',{}],['iolink-al5121-card',{}]]){const card=document.createElement(type);card.setConfig({type:`custom:${type}`,...config});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
+CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card,iolink-sm9000-card,iolink-al5121-card,iolink-pg1406-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={entities:{'switch.mp1':{name:'Pumpe'},'switch.mp0':{name:'DO MP0'}},callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const [type,config] of [['iolink-master-card',{}],['iolink-master-card',{entry_id:'demo8'}],['iolink-sm9000-card',{}],['iolink-al5121-card',{}],['iolink-pg1406-card',{}]]){const card=document.createElement(type);card.setConfig({type:`custom:${type}`,...config});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):

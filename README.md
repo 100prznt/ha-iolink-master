@@ -17,7 +17,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="49%">
 
-*Zwei der drei Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
+*Zwei der vier Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
 
 [Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karten](#karten-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
@@ -41,6 +41,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 - Master mit leuchtenden LEDs, Status, Temperatur, Spannung, Strom und Leistung
 - Durchflusssensor SM9000 mit Live-Display und Messwerten
+- Manometer PG1406 mit LED-Zeiger und Digitalanzeige
 - E/A-Modul AL5121 mit leuchtenden Kanal-LEDs und allen 16 Zuständen
 
 **Entitäten in Home Assistant**
@@ -83,7 +84,7 @@ Die Netzwerkeinstellungen des Masters ändert die Integration nie.
 | **ifm PN7094** | Druck, Gerätestatus, OUT1/OUT2; Profile für Default und Status B | Status B an realen Sensoren geprüft |
 | **ifm PN7096** | Druck, Gerätestatus, OUT1/OUT2; Profile für Default und Status B | Status B an realen Sensoren geprüft |
 | **ifm LDH292** | Luftfeuchte, Temperatur, Gerätestatus | Hardwaretest ausstehend |
-| **ifm PG1406** | Druck (-0,124…2,5 bar), Gerätestatus | Hardwaretest ausstehend |
+| **ifm PG1406** | Druck (-0,124…2,5 bar), Gerätestatus, SSC1.1/SSC1.2 | Hardwaretest ausstehend |
 | **ifm SM9000** | Durchfluss (5…300 l/min), Totalisator, Temperatur, OUT1/OUT2 | Am realen Sensor geprüft |
 | **ifm SV4200** | Durchfluss (1,0…20,0 l/min), Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
 | **ifm KQ1000** | Füllstand (Distanz), Gerätestatus, OUT1/OUT2/OUT3; Tankabgleich-Kommandos (leer/voll), Werksreset, Blinken | Hardwaretest ausstehend |
@@ -150,6 +151,19 @@ Die Karte **IO-Link SM9000** zeichnet den Durchflusssensor mit seinem Display un
 - **Sensor:** welcher SM9000 gezeigt wird, ohne Auswahl der erste
 - **Name:** eigene Überschrift, sonst der Name des Sensors
 - **Display zeigt:** Wert, der dauerhaft angezeigt wird. Die Anzeigeeinstellung am Gerät wird nicht übernommen.
+
+### PG1406 mit LED-Zeiger
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/pg1406-dark.png" alt="Dashboard-Karte im Dunkelmodus: Manometer PG1406 mit LED-Zeiger, Farbbereichen und Digitalanzeige, darunter die Messwerte" width="49%">
+
+Die Karte **IO-Link PG1406** zeichnet das Manometer mit LED-Zeiger, Digitalanzeige, Schaltzustands- und Status-LED, darunter alle Messwerte.
+
+- **Sensor:** welches PG1406 gezeigt wird, ohne Auswahl das erste
+- **Name:** eigene Überschrift, sonst der Name des Sensors
+- **Digitalanzeige:** bar oder psi
+- **LED-Kranz:** nur der Zeiger oder zusätzlich die Farbbereiche der Werkseinstellung
+
+Einstellungen am Gerät wie Einheit, Layout und eigene Farbbereiche übernimmt die Karte nicht. Die LED „Output“ folgt dem Schaltsignal SSC1.1, das ab Werk auf OUT1 liegt.
 
 ### AL5121 mit Kanal-LEDs
 

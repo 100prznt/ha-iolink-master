@@ -1,4 +1,4 @@
-// Dashboard cards: the master with its LEDs and diagnostics, the SM9000 with its display and the AL5121 with its channels.
+// Dashboard cards: the master with its LEDs and diagnostics, the SM9000 and the PG1406 with their displays and the AL5121 with its channels.
 const BASE = '/iolink_master_static';
 // Loaded with the version of this file, a plain import could come outdated from the browser cache.
 const load = file => import(`./${file}${new URL(import.meta.url).search}`);
@@ -44,6 +44,7 @@ h2{margin:0;font-size:var(--ha-font-size-xl,20px);font-weight:500;line-height:1.
 .channels .diagnostics button{min-height:44px;padding:4px;column-gap:6px;overflow-wrap:anywhere;border-bottom:1px solid var(--divider-color,#0000001f)}
 .channels .diagnostics button:first-child{grid-column:1/-1}
 .channels .diagnostics .on{color:var(--warning-color,#b26a00)}
+.sensor.manometer{max-width:300px}
 .wide .diagnostics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));column-gap:12px;max-width:none}
 .wide .diagnostics button:last-child{border-bottom:1px solid var(--divider-color,#0000001f)}
 `;
@@ -257,6 +258,58 @@ class Al5121Card extends IoLinkCard {
   }
 }
 
+const PG1406_ROWS = [['status','Status'],['pd_1','Druck'],['pd_4','Gerätestatus'],['pd_6','SSC1.1'],['pd_5','SSC1.2']];
+const DEVICE_STATES = ['OK','Wartung erforderlich','Außerhalb der Spezifikation','Funktionsprüfung','Fehler'];
+const PSI = 14.5038;
+
+class Pg1406Card extends IoLinkCard {
+  static command = 'sensors';
+  static drawing = Promise.all([load('gauge.js'),load('display.js')]).then(([gauge,{displayText}])=>({...gauge,displayText}));
+  static getStubConfig() { return {}; }
+  static getConfigForm() {
+    const labels={device_id:'Sensor',name:'Name',unit:'Digitalanzeige',ring:'LED-Kranz'};
+    const helpers={device_id:'Ohne Auswahl zeigt die Karte das erste PG1406.',name:'Leer lassen für den Namen des Sensors.',unit:'Die Einstellung am Gerät wird nicht übernommen.',ring:'Eigene Farbbereiche am Gerät werden nicht übernommen.'};
+    const select=options=>({select:{mode:'dropdown',options:options.map(([value,label])=>({value,label}))}});
+    return {
+      schema:[
+        {name:'device_id',selector:{device:{filter:{integration:'iolink_master',model:'PG1406'}}}},
+        {name:'name',selector:{text:{}}},
+        {name:'unit',selector:select([['bar','bar'],['psi','psi']])},
+        {name:'ring',selector:select([['pointer','Nur Zeiger'],['zones','Farbbereiche der Werkseinstellung']])},
+      ],
+      computeLabel:field=>labels[field.name],
+      computeHelper:field=>helpers[field.name],
+    };
+  }
+  getCardSize() { return 10; }
+  select({sensors}, config) { return sensors.find(item=>item.model==='PG1406'&&(!config.device_id||item.device_id===config.device_id)); }
+  explain(sensor) {
+    if(!sensor)return 'Kein PG1406 gefunden. Weise es in der IO-Link Übersicht einem Port zu.';
+    return !sensor.online?'Der Master ist nicht erreichbar.':!sensor.connected?'Der Sensor antwortet nicht.':sensor.error || '';
+  }
+  field(key) { return this.item?.fields.find(field=>field.key===key); }
+  entity(key) { return key==='status'?this.item?.connection:this.field(key)?.entity_id; }
+  draw(find) {
+    const sensor=this.item,on=!!(sensor?.online&&sensor.connected&&!sensor.error);
+    const value=key=>on?this.field(key)?.value ?? null:null;
+    const bar=value('pd_1'),state=value('pd_4'),unit=this.config.unit==='psi'?'psi':'bar';
+    find('h2').textContent=this.config.name || sensor?.name || 'PG1406';
+    find('.subtitle').textContent=['PG1406',sensor && `Port X0${sensor.port}`,sensor?.master].filter(Boolean).join(' · ');
+    const text=on?this.drawing.displayText(bar==null?null:unit==='psi'?bar*PSI:bar,unit==='psi'?2:3):'';
+    find('.gauge').innerHTML=on?this.drawing.gaugeShapes({bar,text,unit,output:value('pd_6'),ok:!state,zones:this.config.ring==='zones'}):'';
+    find('.sensor').setAttribute('aria-label',on?`ifm PG1406 zeigt ${text.replace('.',',')} ${unit}`:'ifm PG1406, Anzeige aus');
+    const output=active=>active==null?'—':active?'Aktiv':'Inaktiv',invalid=on&&bar==null;
+    if(!sensor?.online)this.row('status','—');
+    else this.row('status',!sensor.connected?'Keine Verbindung':sensor.error?'Störung':invalid?'Messwert ungültig':'OK',on&&!invalid?'ok':'problem');
+    this.row('pd_1',number(bar,3,'bar'));
+    this.row('pd_4',state==null?'—':DEVICE_STATES[state] || `Code ${state}`,state==null?'':state?'problem':'ok');
+    this.row('pd_6',output(value('pd_6'))); this.row('pd_5',output(value('pd_5')));
+  }
+  build() {
+    this.frame(this.drawing?.GAUGE_STYLES,rows=>`<div class="body wide"><div class="sensor manometer" role="img"><img src="${BASE}/images/pg1406.svg" width="640" height="1000" alt=""><svg class="gauge" viewBox="0 0 640 1000" aria-hidden="true"></svg></div>${rows}</div>`,PG1406_ROWS);
+  }
+}
+
 const register = (type, card, name, description) => {
   if(customElements.get(type))return;
   customElements.define(type,card);
@@ -265,3 +318,4 @@ const register = (type, card, name, description) => {
 register('iolink-master-card',IoLinkMasterCard,'IO-Link Master','Der Master mit seinen LEDs und Diagnosewerten');
 register('iolink-sm9000-card',Sm9000Card,'IO-Link SM9000','Der Durchflusssensor SM9000 mit Live-Display und Diagnosewerten');
 register('iolink-al5121-card',Al5121Card,'IO-Link AL5121','Das E/A-Modul AL5121 mit leuchtenden Kanal-LEDs und den Zuständen aller Kanäle');
+register('iolink-pg1406-card',Pg1406Card,'IO-Link PG1406','Das Manometer PG1406 mit LED-Zeiger, Digitalanzeige und Messwerten');
