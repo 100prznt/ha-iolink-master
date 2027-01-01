@@ -201,7 +201,7 @@ The master's own Data Storage function is separate and is not enabled. [Technica
 
 **Without an IODD:** assign the port as **Unbekannt** (“Unknown”) and download the debug file. Its raw values and device identification help you create a JSON profile, which you can test directly in the panel. Profiles contain only data, no executable code.
 
-More: [All included profiles with pictures (German)](docs/profiles.md) · [Profile format and examples (German)](docs/device-profiles.md) · [Custom commands](docs/commands.en.md)
+More: [All included profiles (German)](docs/profiles.md) · [Profile format and examples (German)](docs/device-profiles.md) · [Custom commands](docs/commands.en.md)
 
 **Daily consumption:** a Utility Meter helper in Home Assistant turns a totalizer into a daily value, e.g. the volume of water filtered today.
 
