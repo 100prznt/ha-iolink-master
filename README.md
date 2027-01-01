@@ -128,6 +128,8 @@ Das Modul hat keine Einstellung für Ein- oder Ausgang. Alle 16 Kanäle erschein
 
 ### IO-Link Master
 
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="49%">
+
 Dashboard bearbeiten, **Karte hinzufügen** wählen und nach **IO-Link Master** suchen. Eine Ressource muss nicht eingetragen werden. Fehlt die Karte nach der Installation, die Seite neu laden.
 
 - **Master:** welcher Master gezeigt wird, ohne Auswahl der erste
@@ -141,6 +143,8 @@ name: Heizungsraum
 ```
 
 ### SM9000 mit Live-Display
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="49%">
 
 Die Karte **IO-Link SM9000** zeichnet den Durchflusssensor mit seinem Display und den Anzeige-LEDs, darunter alle Messwerte. Ein Tipp auf das Display schaltet zwischen Durchfluss (m³/h und l/min), Zählerstand und Temperatur um, nach 30 Sekunden erscheint wieder der eingestellte Wert.
 

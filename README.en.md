@@ -128,6 +128,8 @@ The module has no setting for input or output. All 16 channels therefore appear 
 
 ### IO-Link Master
 
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="49%">
+
 Edit a dashboard, choose **Add card** and search for **IO-Link Master**. No resource has to be added. If the card is missing after the installation, reload the page.
 
 - **Master:** the master to show, the first one if none is selected
@@ -141,6 +143,8 @@ name: Boiler room
 ```
 
 ### SM9000 with live display
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="49%">
 
 The **IO-Link SM9000** card draws the flow sensor with its display and indicator LEDs, followed by all readings. Tapping the display switches between flow (m³/h and l/min), totalizer and temperature; after 30 seconds the configured value returns.
 
