@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 package = types.ModuleType("custom_components.iolink_master")
 package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package
-from custom_components.iolink_master.decoder import decode, validate_profile
+from custom_components.iolink_master.decoder import decode, decode_outputs, validate_profile
 from custom_components.iolink_master.iodd import import_iodd
 from custom_components.iolink_master.version import installed_version
 
@@ -24,6 +24,7 @@ masters = []
 backups = {}
 restore_plans = {}
 restore_reports = {}
+AL5121 = next(p for p in PROFILES if p["id"] == "ifm_al5121")
 for model, count, identifier in [
     ("AL1350", 4, "demo4"),
     ("AL1352", 8, "demo8"),
@@ -60,6 +61,24 @@ for model, count, identifier in [
             "error": None,
             "updated": datetime.now(timezone.utc).isoformat(),
         }
+    if identifier == "demo8":
+        ports["3"].update(
+            profile=AL5121["id"],
+            assignment={
+                "profile": AL5121["id"],
+                "name": "Schaltschrank · E/A",
+                "location": "",
+                "purpose": "",
+                "outputs": ["mp0", "mp1"],
+            },
+            identity={"productname": "AL5121", **AL5121["match"][0], "serial": "DEMO", "status": 2},
+            raw="0101",
+            connected=True,
+            values=decode(AL5121, "0101"),
+            pdout="0001",
+            outputs=decode_outputs(AL5121, "0001"),
+            suggested=[AL5121["id"]],
+        )
     masters.append(
         {
             "entry_id": identifier,
@@ -100,10 +119,30 @@ sensors = [
         ],
     }
 ]
+sensors.append(
+    {
+        **{key: sensors[0][key] for key in ("entry_id", "master", "online", "connected", "error")},
+        "port": 3,
+        "profile": AL5121["id"],
+        "name": "Schaltschrank",
+        "model": "AL5121",
+        "device_id": "demo-al5121",
+        "connection": "binary_sensor.connection",
+        "fields": [
+            {"key": f["key"], "name": f["name"], "type": "bool", "value": f["key"] in ("mp0", "mp8", "mp11")}
+            | {"entity_id": f"binary_sensor.{f['key']}"}
+            for f in AL5121["fields"]
+        ],
+        "outputs": [
+            {"key": key, "name": f"DO {key.upper()}", "value": key == "mp0", "entity_id": f"switch.{key}"}
+            for key in ("mp0", "mp1")
+        ],
+    }
+)
 
 HTML = b"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IO-Link Master - Demo</title><style>body{margin:0}#demo{background:#253546;color:white;text-align:center;padding:7px;font:12px Arial}</style><div id="demo">DEMO - Beispielwerte - keine Verbindung zu Home Assistant oder Hardware</div><iolink-master-panel></iolink-master-panel><script type="module">import '/iolink_master_static/panel.js';document.querySelector('iolink-master-panel').hass={areas:Object.fromEntries(['Garage','Heizungsraum','Technikraum'].map(name=>[name.toLowerCase(),{area_id:name.toLowerCase(),name}])),callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};</script></html>"""
 
-CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card,iolink-sm9000-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const [type,config] of [['iolink-master-card',{}],['iolink-master-card',{entry_id:'demo8'}],['iolink-sm9000-card',{}]]){const card=document.createElement(type);card.setConfig({type:`custom:${type}`,...config});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
+CARD_HTML = HTML.split(b"<iolink-master-panel>")[0] + b"""<style>#cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}iolink-master-card,iolink-sm9000-card,iolink-al5121-card{width:400px;max-width:100%;height:auto}ha-card{background:var(--card-background-color,#fff);border:1px solid #0002;border-radius:12px}</style><div id="cards"></div><script type="module">import '/iolink_master_static/card.js';const hass={entities:{'switch.mp1':{name:'Pumpe'},'switch.mp0':{name:'DO MP0'}},callWS:async message=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}};for(const [type,config] of [['iolink-master-card',{}],['iolink-master-card',{entry_id:'demo8'}],['iolink-sm9000-card',{}],['iolink-al5121-card',{}]]){const card=document.createElement(type);card.setConfig({type:`custom:${type}`,...config});card.hass=hass;document.querySelector('#cards').append(card);}</script></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -232,6 +271,11 @@ class Handler(BaseHTTPRequestHandler):
             elif command == "set_parameter_entities":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 master["ports"][str(msg["port"])]["assignment"]["entities"] = msg["indices"]
+            elif command == "set_outputs":
+                master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
+                port = master["ports"][str(msg["port"])]
+                port["assignment"]["outputs"] = msg["outputs"]
+                port["outputs"] = {key: on and key in msg["outputs"] for key, on in port["outputs"].items()}
             elif command == "assign":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 port = master["ports"][str(msg["port"])]

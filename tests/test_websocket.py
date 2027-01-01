@@ -123,6 +123,7 @@ def test_card_data_is_available_to_every_user(ws):
         "snapshot",
         "assign",
         "set_parameter_entities",
+        "set_outputs",
         "save_profile",
         "delete_profile",
         "debug",

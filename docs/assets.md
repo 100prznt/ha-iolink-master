@@ -6,11 +6,13 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 |---|---|
 | Abbildungen AL1350 bis AL1353 | eigene, vereinfachte Vektorgrafiken (`al1350.svg` bis `al1353.svg`) ohne Herstellerlogo |
 | Abbildung SM9000 (`sm9000.svg`) | eigene, vereinfachte Vektorgrafik nach der Maßzeichnung im Datenblatt `SM9000-01`, ohne Herstellerlogo |
+| Abbildung AL5121 (`al5121.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `Z_2027` und der Betriebsanleitung `11682464 / 01`, ohne Herstellerlogo |
 | Logo der Integration (`brand/icon.png`, `frontend/images/logo.svg`) | eigene Zeichnung einer M12-Buchse, ohne Hersteller- oder IO-Link-Logo |
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
-| Screenshots `images/card-dark.png`, `images/sm9000-dark.png` | eigene Aufnahmen der Dashboard-Karten mit Beispieldaten |
+| Screenshots `images/card-dark.png`, `images/sm9000-dark.png`, `images/al5121-dark.png` | eigene Aufnahmen der Dashboard-Karten mit Beispieldaten |
 | Symbole im Panel (Meldungen, Pfeile) | Material Design Icons, [Pictogrammers](https://pictogrammers.com/), Apache-Lizenz 2.0 |
 | PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
+| AL5121, Prozessdaten und Parameter | ifm IODD `000728`, Stand 2026-01-08 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
 | BADU FlowSonic Plus im mitgelieferten Profil | vom Nutzer bereitgestelltes Originalbild des BADU FlowSonic Plus |

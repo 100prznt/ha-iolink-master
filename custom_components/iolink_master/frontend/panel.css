@@ -71,3 +71,4 @@ details p{font-size:var(--fs-m);white-space:pre-wrap}details small{overflow-wrap
 .menu-button{display:none;flex:none;width:48px;height:48px;padding:12px;margin:0 -4px 0 -12px;border:0;border-radius:50%;background:none;color:var(--text);cursor:pointer}
 .menu-button:hover{background:var(--soft)}
 :host([menu]) .menu-button{display:block}
+.output-list .parameter{align-items:center;cursor:pointer}.output-list .parameter>div{flex:1}.output-list form>.primary{margin-top:16px;width:100%}

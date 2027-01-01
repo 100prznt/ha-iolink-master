@@ -172,6 +172,38 @@ def import_iodd(raw: bytes, filename: str = "device.zip") -> list[dict]:
                     field["values"] = sorted({int(round(float(n.get("value")))) for n in singles})
             return field
 
+        def outputs_from(layout, warnings, label=label, datatypes=datatypes):
+            """Switchable outputs. All of them share one telegram, so only layouts known completely are safe."""
+            pdout = layout.find("i:ProcessDataOut", NS)
+            if pdout is None:
+                return {}
+            total_bits = int(pdout.get("bitLength"))
+            dtype = datatype(pdout, datatypes)
+            items = dtype.findall("i:RecordItem", NS) if dtype is not None else []
+            types = [datatype(item, datatypes) for item in items]
+            if (
+                not items
+                or total_bits % 8
+                or not 8 <= total_bits <= 256
+                or len(items) > 64
+                or any(t is None or t.get(XSI, "").split(":")[-1] != "BooleanT" for t in types)
+            ):
+                warnings.append("Ausgangsprozessdaten werden nur als einzelne Schaltausgänge unterstützt; nicht übernommen")
+                return {}
+            outputs = []
+            for item in sorted(items, key=lambda item: int(item.get("bitOffset", "0"))):
+                position = int(item.get("bitOffset", "0"))
+                key = f"out_{item.get('subindex')}"
+                outputs.append(
+                    {
+                        "key": key,
+                        "name": label(item) or key,
+                        "offset": total_bits // 8 - 1 - position // 8,
+                        "bit": position % 8,
+                    }
+                )
+            return {"output_length": total_bits // 8, "outputs": outputs}
+
         parameters = []
         for variable in root.findall(".//i:VariableCollection/i:Variable", NS):
             if variable.get("accessRights") == "wo":
@@ -260,6 +292,7 @@ def import_iodd(raw: bytes, filename: str = "device.zip") -> list[dict]:
                     fields.append(field)
             if not fields:
                 raise ValueError("Keine unterstützten Prozessdatenfelder; Debug-Export und eigenes Profil verwenden")
+            outputs = outputs_from(layout, warnings)
             variants = identity.findall("i:DeviceVariantCollection/i:DeviceVariant", NS)
             for variant in variants or [identity]:
                 product = variant.get("productId") or label(identity, "DeviceName") or f"Device {device}"
@@ -288,6 +321,7 @@ def import_iodd(raw: bytes, filename: str = "device.zip") -> list[dict]:
                     "fields": fields,
                     "parameters": parameters,
                     "conditions": conditions,
+                    **outputs,
                 }
                 validate_profile(profile, custom=True)
                 candidates.append(

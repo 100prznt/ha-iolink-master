@@ -8,6 +8,7 @@
 | PN7096 Status B | Vendor 310 / Device 602 | 4 Byte; Druck × 0,0001 bar, Gerätestatus, OUT1/OUT2 | bereitgestellte ifm-IODD |
 | PN7094 Default | Vendor 310 / Device 403 | 2 Byte; signed 14 Bit × 0,01 bar, OUT1/OUT2 | bereitgestellte ifm-IODD |
 | PN7096 Default | Vendor 310 / Device 404 | 2 Byte; signed 14 Bit × 0,01 bar, OUT1/OUT2 | bereitgestellte ifm-IODD |
+| AL5121 | Vendor 310 / Device 1832 | 2 Byte Eingang, 2 Byte Ausgang; Bit 0 = MP0 … Bit 15 = MP15 | bereitgestellte ifm-IODD `000728` |
 | BADU FlowSonic Plus | Vendor 839 / Device 1599537 (`0x186831`) | 22 Byte; Durchfluss, Temperatur, zwei Zähler, Status | vom Nutzer bestätigter Node-RED-Flow; Format/Einheiten am Gerät ausgelesen |
 
 Die ifm-Originalbilder stammen aus den bereitgestellten IODDs. Das BADU-Profil verwendet das vom Nutzer bereitgestellte Bild des tatsächlichen FlowSonic Plus. Die Masterbilder wurden vom Nutzer bereitgestellt.
@@ -47,13 +48,21 @@ Bedeutung und Farben folgen der Betriebsanleitung AL1352 (80284138 / 04, Kapitel
 
 Kurzschluss und Überlast meldet der Master nur insgesamt (`supervisionstatus` 1 und 2, Unterspannung 8), nicht je Port. Die Zuordnung zum Port ist deshalb eine Näherung. Diese drei Werte stehen nicht in der Anleitung, sondern stammen aus einer älteren Drittquelle. Gatewayfehler und Firmware-Update (RDY blinkt) sind nicht erkennbar. Ist der Master nicht erreichbar, bleiben alle LEDs aus. IoT und Validierung werden höchstens alle 60 Sekunden gelesen. Die Blinkmuster laufen nicht synchron zum Gerät. Fehleranzeigen sind noch nicht am Gerät geprüft.
 
+## Ausgänge von IO-Link-Geräten
+
+- **Schreibweg:** `iolinkdevice/pdout/setdata` mit dem vollständigen Telegramm. Vor jedem Schreiben werden Portmodus, Verbindung, Gerätekennung und der aktuelle Ausgangszustand frisch gelesen, danach wird zurückgelesen. Ein Lock je Port verhindert, dass sich gleichzeitige Schaltbefehle überschreiben.
+- **Zustand nicht lesbar:** Es wird nichts geschrieben, sonst würden alle anderen Ausgänge abschalten. Ausnahme ist Fehlercode 530: Er wurde im DO-Modus am AL1352 vor dem ersten Schreiben beobachtet und gilt hier als „noch keine Ausgangsdaten“. Die Entität ist dann „unbekannt“, und der erste Schaltbefehl geht von „alle aus“ aus.
+- **Freigabe:** steht als `outputs` in der Portzuweisung und verfällt beim Profilwechsel. Entziehen geht nur bei bestehender Verbindung, damit kein Ausgang unbemerkt an bleibt.
+- **LEDs der Karte:** Ein Kanal leuchtet, wenn sein Eingangsbit oder sein freigegebenes Ausgangsbit gesetzt ist. Die Reihenfolge MP0 bis MP15 von oben ist angenommen und steht in `frontend/leds.js` unter `CHANNEL_LEDS`.
+- **Am Gerät noch zu prüfen:** Zuordnung der Kanal-LEDs, Format und Rücklesen von `pdout` im IO-Link-Modus, Verhalten nach Neustart von Master oder Modul, Zustand bei Ausfall von Home Assistant. Die Debug-Datei enthält dafür `pdout` und den Antwortcode.
+
 ## Betrieb
 
 - Standardintervall 2 Sekunden; pro Master in den Integrationsoptionen einstellbar. Requests sind serialisiert.
 - Portstatus und PDIN werden zyklisch gelesen; Identifikation und Profilbedingungen spätestens alle 60 Sekunden. Eine Änderung von Gerätemodus oder Einheit am Sensor kann daher bis zu diesem nächsten Abgleich brauchen.
 - Lokale Netzsuche bis 1024 IPv4-Adressen, maximal 24 gleichzeitige Prüfungen. VLANs werden nicht automatisch überbrückt. Bei aktiviertem Security Mode manuell per HTTPS einrichten.
 - Zugangsdaten nur bei Bedarf; Passwortzugriffe erfordern HTTPS. TLS-Prüfung ist standardmäßig an und kann für eigene Gerätezertifikate explizit deaktiviert werden.
-- Profilverwaltung, Portzuweisung und Debug-Export benötigen einen Home-Assistant-Administrator. Die Dashboard-Karte nutzt den Befehl `iolink_master/masters`, den jeder angemeldete Benutzer aufrufen darf. Er liefert nur Name, Modell, Firmware, Diagnosewerte und die Portzustände für die LEDs, keine Seriennummern, Messwerte oder Adressen. Die SM9000-Karte nutzt `iolink_master/sensors`, ebenfalls für jeden angemeldeten Benutzer: Name, Port, Verbindungszustand und Messwerte der zugewiesenen Geräte, die auch als Entitäten vorhanden sind.
+- Profilverwaltung, Portzuweisung und Debug-Export benötigen einen Home-Assistant-Administrator. Die Dashboard-Karte nutzt den Befehl `iolink_master/masters`, den jeder angemeldete Benutzer aufrufen darf. Er liefert nur Name, Modell, Firmware, Diagnosewerte und die Portzustände für die LEDs, keine Seriennummern, Messwerte oder Adressen. Die Karten für SM9000 und AL5121 nutzen `iolink_master/sensors`, ebenfalls für jeden angemeldeten Benutzer: Name, Port, Verbindungszustand, Messwerte und freigegebene Ausgänge der zugewiesenen Geräte, die auch als Entitäten vorhanden sind.
 - Eigene Profile liegen in Home Assistants `.storage/iolink_master.profiles`, Portzuweisungen in den Config-Entry-Optionen. Zusätzlich liegen Parametersicherungen in `.storage/iolink_master.parameter_backups`. Alle gehören in das normale HA-Backup.
 - Bei Profilwechsel entfernt die Integration die alten, nicht mehr passenden Entitätsregistrierungen dieses Ports. Automationen, die auf solche Entitäten zeigen, müssen entsprechend angepasst werden.
 

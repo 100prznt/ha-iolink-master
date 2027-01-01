@@ -1,0 +1,500 @@
+{
+  "id": "ifm_al5121",
+  "name": "ifm AL5121",
+  "manufacturer": "ifm electronic gmbh",
+  "model": "AL5121",
+  "description": "IO-Link-Modul mit 16 digitalen Kanälen für den Schaltschrank. Jeder Kanal ist als Ein- oder Ausgang nutzbar.",
+  "purpose": "",
+  "image": "/iolink_master_static/images/al5121.svg",
+  "source": "ifm-000728-20260108-IODD1.1.xml",
+  "notes": "Das Modul hat keine Einstellung für Ein- oder Ausgang. Ausgänge sind erst nach Freigabe im Panel schaltbar. Zusammen höchstens 1 A. Index 15000 legt fest, wie sich die Ausgänge bei einem Abbruch der IO-Link-Verbindung verhalten (ab Werk aus); ein Ausfall von Home Assistant löst das nicht aus.",
+  "match": [
+    {
+      "vendorid": 310,
+      "deviceid": 1832
+    }
+  ],
+  "length": 2,
+  "fields": [
+    {
+      "key": "mp0",
+      "name": "DI MP0",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 0,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp1",
+      "name": "DI MP1",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 1,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp2",
+      "name": "DI MP2",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 2,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp3",
+      "name": "DI MP3",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 3,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp4",
+      "name": "DI MP4",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 4,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp5",
+      "name": "DI MP5",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 5,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp6",
+      "name": "DI MP6",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 6,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp7",
+      "name": "DI MP7",
+      "type": "bool",
+      "offset": 1,
+      "length": 1,
+      "shift": 7,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp8",
+      "name": "DI MP8",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 0,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp9",
+      "name": "DI MP9",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 1,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp10",
+      "name": "DI MP10",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 2,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp11",
+      "name": "DI MP11",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 3,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp12",
+      "name": "DI MP12",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 4,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp13",
+      "name": "DI MP13",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 5,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp14",
+      "name": "DI MP14",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 6,
+      "bits": 1,
+      "precision": 0
+    },
+    {
+      "key": "mp15",
+      "name": "DI MP15",
+      "type": "bool",
+      "offset": 0,
+      "length": 1,
+      "shift": 7,
+      "bits": 1,
+      "precision": 0
+    }
+  ],
+  "parameters": [
+    {
+      "index": 25,
+      "name": "Funktionskennzeichen",
+      "description": "Möglichkeit ein Gerät mit funktionsspezifischen Informationen zu kennzeichnen.",
+      "access": "rw",
+      "datatype": "StringT",
+      "default": "***"
+    },
+    {
+      "index": 26,
+      "name": "Ortskennzeichen",
+      "description": "Möglichkeit ein Gerät mit ortsspezifischen Informationen zu kennzeichnen.",
+      "access": "rw",
+      "datatype": "StringT",
+      "default": "***"
+    },
+    {
+      "index": 27,
+      "name": "Produkt-URI",
+      "description": "Stellt eine eindeutige Instanzidentifikation gemäß DIN-SPEC 91406 dar.",
+      "access": "ro",
+      "datatype": "StringT",
+      "default": ""
+    },
+    {
+      "index": 542,
+      "name": "Betriebsstunden",
+      "description": "Betriebsstundenzähler seit Auslieferung.",
+      "access": "ro",
+      "datatype": "IntegerT",
+      "default": "",
+      "decoder": {
+        "id": "parameter_value",
+        "name": "Betriebsstunden",
+        "length": 4,
+        "fields": [
+          {
+            "key": "value",
+            "name": "Betriebsstunden",
+            "type": "int",
+            "offset": 0,
+            "length": 4,
+            "shift": 0,
+            "bits": 32,
+            "precision": 0,
+            "scale": 1.0,
+            "add": 0.0,
+            "invalid_values": [
+              2147483644.0
+            ],
+            "min": 0,
+            "max": 2147482880
+          }
+        ]
+      }
+    },
+    {
+      "index": 543,
+      "name": "Interne Temperatur",
+      "description": "Aktuelle interne Temperatur.",
+      "access": "ro",
+      "datatype": "IntegerT",
+      "default": "",
+      "decoder": {
+        "id": "parameter_value",
+        "name": "Interne Temperatur",
+        "length": 2,
+        "fields": [
+          {
+            "key": "value",
+            "name": "Interne Temperatur",
+            "type": "int",
+            "offset": 0,
+            "length": 2,
+            "shift": 0,
+            "bits": 16,
+            "precision": 0,
+            "scale": 1.0,
+            "add": 0.0,
+            "unit": "°C",
+            "device_class": "temperature",
+            "state_class": "measurement",
+            "invalid_values": [
+              -32760.0,
+              32760.0,
+              32764.0
+            ],
+            "min": -45,
+            "max": 80
+          }
+        ]
+      }
+    },
+    {
+      "index": 545,
+      "name": "Aktive Events",
+      "description": "Bitmaske für aktuell anstehende Events.",
+      "access": "ro",
+      "datatype": "RecordT",
+      "default": ""
+    },
+    {
+      "index": 546,
+      "name": "Parameter Einstellungsfehler",
+      "description": "Zeigt den zum Downloadzeitpunkt fehlerhaft eingestellten Parameter an.",
+      "access": "ro",
+      "datatype": "ArrayT",
+      "default": "0"
+    },
+    {
+      "index": 688,
+      "name": "Equipment specific ID",
+      "description": "Numerisches Betriebsmittelkennzeichen.",
+      "access": "rw",
+      "datatype": "UIntegerT",
+      "default": "0",
+      "decoder": {
+        "id": "parameter_value",
+        "name": "Equipment specific ID",
+        "length": 1,
+        "fields": [
+          {
+            "key": "value",
+            "name": "Equipment specific ID",
+            "type": "uint",
+            "offset": 0,
+            "length": 1,
+            "shift": 0,
+            "bits": 8,
+            "precision": 0,
+            "scale": 1.0,
+            "add": 0.0,
+            "invalid_values": [],
+            "min": 0,
+            "max": 127
+          }
+        ]
+      }
+    },
+    {
+      "index": 15000,
+      "name": "Ausgangszustand COM verloren / PD ungültig",
+      "description": "Legt den Zustand der Hardwareausgänge fest bei Kommunikationsabbruch oder ungültigen Prozessdaten.",
+      "access": "rw",
+      "datatype": "RecordT",
+      "default": ""
+    },
+    {
+      "index": 15100,
+      "name": "Entprellung des digitalen Eingangs",
+      "description": "Ausfiltern von unerwünschtem Prellen (erzeugt durch mechanische Kontaktierung, Relais, Schalter usw...).",
+      "access": "rw",
+      "datatype": "RecordT",
+      "default": ""
+    },
+    {
+      "index": 15101,
+      "name": "Haltezeit des digitalen Eingangs",
+      "description": "Aufweiten der Eingangsimpulse in Schritten von 10 ms.",
+      "access": "rw",
+      "datatype": "RecordT",
+      "default": ""
+    },
+    {
+      "index": 15102,
+      "name": "Haltezustand des digitalen Eingangs",
+      "description": "Der zu haltende Zustand des Eingangsimpulses.",
+      "access": "rw",
+      "datatype": "RecordT",
+      "default": ""
+    },
+    {
+      "index": 15103,
+      "name": "Invertierung des digitalen Eingangs",
+      "description": "Option, das Signal für den IO-Link-Prozessdatenkanal zu invertieren.",
+      "access": "rw",
+      "datatype": "RecordT",
+      "default": ""
+    },
+    {
+      "index": 15116,
+      "name": "Kurzschluss",
+      "description": "Kurzschluss (SC) am Gerät. 0 = kein Kurzschluss, 1 = Kurzschluss.",
+      "access": "ro",
+      "datatype": "RecordT",
+      "default": "",
+      "decoder": {
+        "id": "parameter_value",
+        "name": "Kurzschluss",
+        "length": 2,
+        "fields": [
+          {
+            "key": "value",
+            "name": "Kurzschluss",
+            "type": "uint",
+            "offset": 1,
+            "length": 1,
+            "shift": 0,
+            "bits": 1,
+            "precision": 0
+          }
+        ]
+      }
+    }
+  ],
+  "conditions": [],
+  "output_length": 2,
+  "outputs": [
+    {
+      "key": "mp0",
+      "name": "DO MP0",
+      "offset": 1,
+      "bit": 0
+    },
+    {
+      "key": "mp1",
+      "name": "DO MP1",
+      "offset": 1,
+      "bit": 1
+    },
+    {
+      "key": "mp2",
+      "name": "DO MP2",
+      "offset": 1,
+      "bit": 2
+    },
+    {
+      "key": "mp3",
+      "name": "DO MP3",
+      "offset": 1,
+      "bit": 3
+    },
+    {
+      "key": "mp4",
+      "name": "DO MP4",
+      "offset": 1,
+      "bit": 4
+    },
+    {
+      "key": "mp5",
+      "name": "DO MP5",
+      "offset": 1,
+      "bit": 5
+    },
+    {
+      "key": "mp6",
+      "name": "DO MP6",
+      "offset": 1,
+      "bit": 6
+    },
+    {
+      "key": "mp7",
+      "name": "DO MP7",
+      "offset": 1,
+      "bit": 7
+    },
+    {
+      "key": "mp8",
+      "name": "DO MP8",
+      "offset": 0,
+      "bit": 0
+    },
+    {
+      "key": "mp9",
+      "name": "DO MP9",
+      "offset": 0,
+      "bit": 1
+    },
+    {
+      "key": "mp10",
+      "name": "DO MP10",
+      "offset": 0,
+      "bit": 2
+    },
+    {
+      "key": "mp11",
+      "name": "DO MP11",
+      "offset": 0,
+      "bit": 3
+    },
+    {
+      "key": "mp12",
+      "name": "DO MP12",
+      "offset": 0,
+      "bit": 4
+    },
+    {
+      "key": "mp13",
+      "name": "DO MP13",
+      "offset": 0,
+      "bit": 5
+    },
+    {
+      "key": "mp14",
+      "name": "DO MP14",
+      "offset": 0,
+      "bit": 6
+    },
+    {
+      "key": "mp15",
+      "name": "DO MP15",
+      "offset": 0,
+      "bit": 7
+    }
+  ],
+  "commands": [
+    {
+      "index": 2,
+      "value": 126,
+      "name": "Gerät suchen: an",
+      "description": "Die LEDs zeigen ein Muster zum Auffinden des Moduls"
+    },
+    {
+      "index": 2,
+      "value": 127,
+      "name": "Gerät suchen: aus",
+      "description": "Die LEDs zeigen wieder den Betriebszustand"
+    }
+  ]
+}

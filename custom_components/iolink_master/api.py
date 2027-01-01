@@ -87,6 +87,18 @@ class IfmClient:
             empty_response=True,
         )
 
+    async def write_process_output(self, port, raw):
+        """Replace the complete output process data of an IO-Link device."""
+        if type(port) is not int or not 1 <= port <= 8:
+            raise ValueError("Ungültiger Port")
+        if not isinstance(raw, str) or not 2 <= len(raw) <= 64 or len(raw) % 2:
+            raise ValueError("Ungültiger Hexwert")
+        if any(c not in "0123456789abcdefABCDEF" for c in raw):
+            raise ValueError("Ungültiger Hexwert")
+        return await self._request(
+            f"/iolinkmaster/port[{port}]/iolinkdevice/pdout/setdata", {"newvalue": raw.upper()}, empty_response=True
+        )
+
     async def _request(self, adr, data=None, empty_response=False):
         body = {"code": "request", "cid": 1, "adr": adr}
         if data is not None:

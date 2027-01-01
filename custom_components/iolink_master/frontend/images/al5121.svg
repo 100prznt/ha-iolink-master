@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 650" width="240" height="650" role="img" aria-label="AL5121 IO-Link input/output module">
+  <title>AL5121 IO-Link input/output module</title>
+  <!-- Own simplified drawing, 5 units per mm, front view with the terminals and LEDs at their real positions -->
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#54595e"/><stop offset=".2" stop-color="#3a3e42"/><stop offset="1" stop-color="#26292c"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33373a"/><stop offset=".3" stop-color="#5d6368"/><stop offset=".55" stop-color="#3a3e42"/><stop offset="1" stop-color="#202325"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6368"/><stop offset=".5" stop-color="#3a3e42"/><stop offset="1" stop-color="#2a2d30"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d868d"/><stop offset=".4" stop-color="#eef0f1"/><stop offset="1" stop-color="#7d868d"/></linearGradient>
+    <!-- One pole of a terminal header; the notch on the right takes the latch of the plug -->
+    <g id="pole"><path d="M-11.5-7.5H11V-4.5H13.5L17-6V6L13.5 4.5H11V7.5H-11.5L-10 3V-3Z" fill="#0d0e0f" stroke="#4a4f54" stroke-width=".8"/><circle r="4.6" fill="#1d2022" stroke="#5d6368" stroke-width=".7"/><rect x="-2.2" y="-2.2" width="4.4" height="4.4" rx=".6" fill="#d9dde0"/></g>
+    <circle id="led" r="4" fill="#8d959b" stroke="#c3c9cd" stroke-width="1"/>
+  </defs>
+  <g id="housing" stroke="#6b7278" stroke-width="1.2">
+    <rect x="13.5" y="37.5" width="16.0" height="575" fill="url(#wall)"/>
+    <rect x="209.5" y="37.5" width="16.0" height="575" fill="url(#wall)"/>
+    <rect x="29.5" y="54.0" width="180.0" height="542.0" fill="#1c1f21"/>
+    <rect x="29.5" y="20.5" width="180.0" height="33.5" fill="url(#bar)"/>
+    <rect x="29.5" y="596.0" width="180.0" height="33.5" fill="url(#bar)"/>
+    <rect x="13.5" y="12.5" width="26.5" height="57.5" rx="2.5" fill="url(#cap)"/>
+    <rect x="13.5" y="580.0" width="26.5" height="57.5" rx="2.5" fill="url(#cap)"/>
+    <rect x="199.0" y="12.5" width="26.5" height="57.5" rx="2.5" fill="url(#cap)"/>
+    <rect x="199.0" y="580.0" width="26.5" height="57.5" rx="2.5" fill="url(#cap)"/>
+  </g>
+  <g id="screws" fill="url(#steel)" stroke="#5d656b" stroke-width=".8">
+    <path d="M13.5 29.200000000000003H19V55.2H13.5Q8 42.2 13.5 29.200000000000003Z"/><path d="M226.5 29.200000000000003H221V55.2H226.5Q232 42.2 226.5 29.200000000000003Z"/>
+    <path d="M13.5 594.8H19V620.8H13.5Q8 607.8 13.5 594.8Z"/><path d="M226.5 594.8H221V620.8H226.5Q232 607.8 226.5 594.8Z"/>
+  </g>
+  <path id="face" d="M76.5 65.0H198.5V140.0H162.5V585.0H76.5Z" fill="#2c3033"/>
+  <g id="headers" fill="#26292c" stroke="#5d6368" stroke-width="1">
+    <rect x="40.5" y="65.0" width="36.0" height="75.0" />
+    <rect x="40.5" y="141.5" width="36.0" height="110.0" /><rect x="162.5" y="141.5" width="36.0" height="110.0" />
+    <rect x="40.5" y="252.5" width="36.0" height="110.0" /><rect x="162.5" y="252.5" width="36.0" height="110.0" />
+    <rect x="40.5" y="364.0" width="36.0" height="110.0" /><rect x="162.5" y="364.0" width="36.0" height="110.0" />
+    <rect x="40.5" y="475.0" width="36.0" height="110.0" /><rect x="162.5" y="475.0" width="36.0" height="110.0" />
+  </g>
+  <g id="poles">
+    <use href="#pole" x="55.8" y="76.5"/>
+    <use href="#pole" x="55.8" y="94.0"/>
+    <use href="#pole" x="55.8" y="111.5"/>
+    <use href="#pole" x="55.8" y="129.0"/>
+    <use href="#pole" x="55.8" y="152.5"/><use href="#pole" transform="translate(183.5 152.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="170.0"/><use href="#pole" transform="translate(183.5 170.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="187.5"/><use href="#pole" transform="translate(183.5 187.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="205.0"/><use href="#pole" transform="translate(183.5 205.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="222.5"/><use href="#pole" transform="translate(183.5 222.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="240.0"/><use href="#pole" transform="translate(183.5 240.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="264.0"/><use href="#pole" transform="translate(183.5 264.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="281.5"/><use href="#pole" transform="translate(183.5 281.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="299.0"/><use href="#pole" transform="translate(183.5 299.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="316.5"/><use href="#pole" transform="translate(183.5 316.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="334.0"/><use href="#pole" transform="translate(183.5 334.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="351.5"/><use href="#pole" transform="translate(183.5 351.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="375.0"/><use href="#pole" transform="translate(183.5 375.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="392.5"/><use href="#pole" transform="translate(183.5 392.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="410.0"/><use href="#pole" transform="translate(183.5 410.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="427.5"/><use href="#pole" transform="translate(183.5 427.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="445.0"/><use href="#pole" transform="translate(183.5 445.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="462.5"/><use href="#pole" transform="translate(183.5 462.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="486.5"/><use href="#pole" transform="translate(183.5 486.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="504.0"/><use href="#pole" transform="translate(183.5 504.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="521.5"/><use href="#pole" transform="translate(183.5 521.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="539.0"/><use href="#pole" transform="translate(183.5 539.0) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="556.5"/><use href="#pole" transform="translate(183.5 556.5) scale(-1 1)"/>
+    <use href="#pole" x="55.8" y="574.0"/><use href="#pole" transform="translate(183.5 574.0) scale(-1 1)"/>
+  </g>
+  <path id="dividers" d="M79.5 140.8H105.5M134.5 140.8H159.5M79.5 251.8H105.5M134.5 251.8H159.5M79.5 363.2H105.5M134.5 363.2H159.5M79.5 474.2H105.5M134.5 474.2H159.5M79.5 196.2H92.5M147.5 196.2H159.5M79.5 307.2H92.5M147.5 307.2H159.5M79.5 418.8H92.5M147.5 418.8H159.5M79.5 529.8H92.5M147.5 529.8H159.5" fill="none" stroke="#c3c9cd" stroke-width="1"/>
+  <g id="print" font-family="Arial,Helvetica,sans-serif" fill="#e6e9ea" font-size="9" text-anchor="middle">
+    <text x="85.0" y="79.7">1</text>
+    <text x="85.0" y="97.2">2</text>
+    <text x="85.0" y="114.7">3</text>
+    <text x="85.0" y="132.2">4</text>
+    <text x="85.0" y="155.7">1</text>
+    <text x="154.0" y="155.7">1</text>
+    <text x="85.0" y="173.2">2</text>
+    <text x="154.0" y="173.2">2</text>
+    <text x="85.0" y="190.7">3</text>
+    <text x="154.0" y="190.7">3</text>
+    <text x="85.0" y="208.2">1</text>
+    <text x="154.0" y="208.2">1</text>
+    <text x="85.0" y="225.7">2</text>
+    <text x="154.0" y="225.7">2</text>
+    <text x="85.0" y="243.2">3</text>
+    <text x="154.0" y="243.2">3</text>
+    <text x="85.0" y="267.2">1</text>
+    <text x="154.0" y="267.2">1</text>
+    <text x="85.0" y="284.7">2</text>
+    <text x="154.0" y="284.7">2</text>
+    <text x="85.0" y="302.2">3</text>
+    <text x="154.0" y="302.2">3</text>
+    <text x="85.0" y="319.7">1</text>
+    <text x="154.0" y="319.7">1</text>
+    <text x="85.0" y="337.2">2</text>
+    <text x="154.0" y="337.2">2</text>
+    <text x="85.0" y="354.7">3</text>
+    <text x="154.0" y="354.7">3</text>
+    <text x="85.0" y="378.2">1</text>
+    <text x="154.0" y="378.2">1</text>
+    <text x="85.0" y="395.7">2</text>
+    <text x="154.0" y="395.7">2</text>
+    <text x="85.0" y="413.2">3</text>
+    <text x="154.0" y="413.2">3</text>
+    <text x="85.0" y="430.7">1</text>
+    <text x="154.0" y="430.7">1</text>
+    <text x="85.0" y="448.2">2</text>
+    <text x="154.0" y="448.2">2</text>
+    <text x="85.0" y="465.7">3</text>
+    <text x="154.0" y="465.7">3</text>
+    <text x="85.0" y="489.7">1</text>
+    <text x="154.0" y="489.7">1</text>
+    <text x="85.0" y="507.2">2</text>
+    <text x="154.0" y="507.2">2</text>
+    <text x="85.0" y="524.7">3</text>
+    <text x="154.0" y="524.7">3</text>
+    <text x="85.0" y="542.2">1</text>
+    <text x="154.0" y="542.2">1</text>
+    <text x="85.0" y="559.7">2</text>
+    <text x="154.0" y="559.7">2</text>
+    <text x="85.0" y="577.2">3</text>
+    <text x="154.0" y="577.2">3</text>
+    <text x="100.5" y="172.7" font-size="11" font-weight="700">X1</text>
+    <text x="139.0" y="172.7" font-size="11" font-weight="700">X5</text>
+    <text x="100.5" y="283.7" font-size="11" font-weight="700">X2</text>
+    <text x="139.0" y="283.7" font-size="11" font-weight="700">X6</text>
+    <text x="100.5" y="395.2" font-size="11" font-weight="700">X3</text>
+    <text x="139.0" y="395.2" font-size="11" font-weight="700">X7</text>
+    <text x="100.5" y="506.2" font-size="11" font-weight="700">X4</text>
+    <text x="139.0" y="506.2" font-size="11" font-weight="700">X8</text>
+    <text x="101.5" y="96.7" font-size="9" font-weight="700">XC1</text>
+    <text x="164.0" y="93.2" font-size="14" font-weight="700">AL5121</text>
+    <text x="164.0" y="111.7" font-size="10">IO-Link</text>
+  </g>
+  <!-- US, not connected, IO-Link, ERROR, then the 16 channels -->
+  <g id="leds">
+    <use href="#led" x="120.0" y="81.8"/>
+    <use href="#led" x="120.0" y="105.0"/>
+    <use href="#led" x="120.0" y="128.5"/>
+    <use href="#led" x="120.0" y="152.0"/>
+    <use href="#led" x="120.0" y="196.0"/>
+    <use href="#led" x="120.0" y="219.4"/>
+    <use href="#led" x="120.0" y="242.8"/>
+    <use href="#led" x="120.0" y="266.2"/>
+    <use href="#led" x="120.0" y="289.6"/>
+    <use href="#led" x="120.0" y="313.0"/>
+    <use href="#led" x="120.0" y="336.4"/>
+    <use href="#led" x="120.0" y="359.8"/>
+    <use href="#led" x="120.0" y="403.5"/>
+    <use href="#led" x="120.0" y="427.0"/>
+    <use href="#led" x="120.0" y="450.6"/>
+    <use href="#led" x="120.0" y="474.1"/>
+    <use href="#led" x="120.0" y="497.7"/>
+    <use href="#led" x="120.0" y="521.2"/>
+    <use href="#led" x="120.0" y="544.8"/>
+    <use href="#led" x="120.0" y="568.4"/>
+  </g>
+</svg>

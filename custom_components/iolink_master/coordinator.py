@@ -1,5 +1,6 @@
 """Polling, isolated port failures and diagnostics."""
 
+import asyncio
 import logging
 import time
 from collections import deque
@@ -18,7 +19,8 @@ from .const import (
     VALIDATION_PROPERTIES,
     port_path,
 )
-from .decoder import decode
+from .decoder import decode, decode_outputs
+from .outputs import enabled_outputs
 
 _LOGGER = logging.getLogger(__name__)
 # Everything the LEDs are derived from, see frontend/leds.js.
@@ -41,7 +43,12 @@ class IfmCoordinator(DataUpdateCoordinator):
         self.condition_values = {}
         self.master_diagnostics = {}
         self.indicators = {}
+        self.output_locks = {}
         self.samples = {str(port): deque(maxlen=30) for port in range(1, identity["ports"] + 1)}
+
+    def output_lock(self, port):
+        """Serializes changes to the outputs of one port, which all share a single telegram."""
+        return self.output_locks.setdefault(int(port), asyncio.Lock())
 
     async def _async_update_data(self):
         # time.monotonic()'s absolute value is arbitrary (e.g. time since boot on Linux), so it can
@@ -54,9 +61,11 @@ class IfmCoordinator(DataUpdateCoordinator):
             # Gated on the device's own last-known mode too, not just the saved assignment: right
             # after a mode switch (or if a port was put into DO some other way) the assignment can
             # briefly lag the device, and skipping the read then would leave pdout stuck at None.
-            assignment_mode = self.entry.options.get("ports", {}).get(str(port), {}).get("mode")
+            saved = self.entry.options.get("ports", {}).get(str(port), {})
+            assignment_mode = saved.get("mode")
+            has_outputs = bool(self.library.all.get(saved.get("profile"), {}).get("outputs"))
             known_mode = self.metadata.get(str(port), {}).get("mode")
-            if 2 in (assignment_mode, known_mode) or refresh_metadata:
+            if 2 in (assignment_mode, known_mode) or has_outputs or refresh_metadata:
                 paths.append(port_path(port, "pdout"))
             if refresh_metadata:
                 paths.extend(port_path(port, name) for name in PORT_PROPERTIES if name != "status")
@@ -112,17 +121,16 @@ class IfmCoordinator(DataUpdateCoordinator):
                         self.condition_values.pop((port, profile_id, condition["index"]), None)
             elif profile_id != "unknown" and not profile:
                 error = "Zugewiesenes Profil fehlt"
+            pdout = data_value(response, port_path(port, "pdout"))
+            has_outputs = bool(profile and profile.get("outputs")) and identity.get("mode") == 3
             item = {
                 "port": port,
                 "identity": dict(identity),
                 "raw": raw,
                 "pin2": data_value(response, f"/iolinkmaster/port[{port}]/pin2in"),
                 "mode": identity.get("mode"),
-                "pdout": (
-                    data_value(response, port_path(port, "pdout"))
-                    if 2 in (assignment.get("mode"), identity.get("mode"))
-                    else None
-                ),
+                "pdout": pdout if has_outputs or 2 in (assignment.get("mode"), identity.get("mode")) else None,
+                "outputs": decode_outputs(profile, pdout) if has_outputs else {},
                 "pin4": (
                     (raw not in (None, "00")) if 1 in (assignment.get("mode"), identity.get("mode")) else None
                 ),
@@ -142,6 +150,11 @@ class IfmCoordinator(DataUpdateCoordinator):
                     "pdin": raw,
                     "status": status,
                     "pdin_code": response.get(port_path(port, "pdin"), {}).get("code"),
+                    **(
+                        {"pdout": pdout, "pdout_code": response.get(port_path(port, "pdout"), {}).get("code")}
+                        if has_outputs
+                        else {}
+                    ),
                 }
             )
         if refresh_metadata:
@@ -224,6 +237,7 @@ class IfmCoordinator(DataUpdateCoordinator):
             profile = self.library.all.get(item["profile"])
             if not profile:
                 continue
+            released = enabled_outputs(item["assignment"], profile)
             result.append(
                 {
                     "entry_id": self.entry.entry_id,
@@ -238,6 +252,11 @@ class IfmCoordinator(DataUpdateCoordinator):
                             "value": item["values"].get(field["key"]),
                         }
                         for field in profile["fields"]
+                    ],
+                    "outputs": [
+                        {"key": output["key"], "name": output["name"], "value": item["outputs"].get(output["key"])}
+                        for output in profile.get("outputs", [])
+                        if output["key"] in released
                     ],
                 }
             )

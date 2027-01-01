@@ -17,7 +17,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="49%">
 
-*The two dashboard cards: IO-Link Master and SM9000 with live display*
+*Two of the three dashboard cards: IO-Link Master and SM9000 with live display*
 
 [Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Cards](#dashboard-cards) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
@@ -41,6 +41,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 - Master with lit LEDs, status, temperature, voltage, current and power
 - SM9000 flow sensor with live display and readings
+- AL5121 I/O module with lit channel LEDs and all 16 states
 
 **Home Assistant entities**
 
@@ -50,6 +51,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 | Selected device parameters | `sensor`, or `number` / `select` for writable integers |
 | Pin 2 (always a digital input) | `binary_sensor` |
 | Pin 4 as digital input / digital output | `binary_sensor` / `switch` |
+| Released outputs of IO-Link modules | `switch` |
 | Voltage, power, temperature and status of the master | `sensor`, `binary_sensor` |
 
 **Devices and parameters**
@@ -65,6 +67,7 @@ Routine polling only reads. Values are written only when
 
 - you confirm a parameter restore or a port-mode change after its preview,
 - you send a manufacturer command from the panel,
+- you withdraw the release of an output that is on, or give its port another profile, which switches the output off,
 - a `number`, `select` or `switch` entity is set, by hand or by an automation.
 
 The integration never changes the master's network settings.
@@ -84,6 +87,7 @@ The integration never changes the master's network settings.
 | **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Hardware test pending |
 | **ifm SV4200** | Flow (1.0…20.0 l/min), temperature, OUT1/OUT2 | Hardware test pending |
 | **ifm KQ1000** | Fill level (distance), device status, OUT1/OUT2/OUT3; tank calibration commands (empty/full), factory reset, blink | Hardware test pending |
+| **ifm AL5121** | I/O module with 16 channels, each an input or output | Hardware test pending |
 | **Speck BADU FlowSonic Plus** | Flow, temperature, two totalizers and status flags | Real readings and Node-RED mapping checked |
 | **Other IO-Link devices** | IODD import or a custom JSON profile | Depends on the device format and supported data types |
 
@@ -115,6 +119,14 @@ Copy the `custom_components/iolink_master` folder to `/config/custom_components/
 4. Assign a device profile. Profiles matching the device are marked in the list.
 5. Set the device name, area and purpose, then save.
 
+### Outputs of the AL5121
+
+The module has no setting for input or output. All 16 channels therefore appear as `binary_sensor`, and none can be switched at first. Under **Ausgänge freigeben** (release outputs) you choose the channels with an actuator, each gets a `switch` entity.
+
+- **Release actuators only:** a channel that is switched on also applies voltage to a connected sensor.
+- **If Home Assistant fails:** the outputs are expected to keep their state. Parameter 15000 of the module only takes effect when the IO-Link connection to the master is lost. Loads that must not run permanently need their own protection.
+- **Not for safety functions** and not for short pulses, inputs are only polled at the configured interval.
+
 ## Dashboard cards
 
 ### IO-Link Master
@@ -138,6 +150,17 @@ The **IO-Link SM9000** card draws the flow sensor with its display and indicator
 - **Sensor:** the SM9000 to show, the first one if left empty
 - **Name:** custom heading, otherwise the name of the sensor
 - **Display zeigt (display shows):** the value shown permanently. The display setting of the device itself is not read.
+
+### AL5121 with channel LEDs
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/al5121-dark.png" alt="Dashboard card in dark mode: AL5121 I/O module with lit LEDs next to the states of its 16 channels" width="49%">
+
+The **IO-Link AL5121** card draws the module with its lit LEDs and lists all 16 channels. Released outputs show Ein or Aus (on/off), all other channels Aktiv or Inaktiv (active/inactive). A click opens the entity, where outputs can be switched. If you renamed the entity, the card shows its name.
+
+- **Modul (module):** the AL5121 to show, the first one if left empty
+- **Name:** your own heading, otherwise the name of the module
+
+The order of the LEDs (MP0 to MP15 from the top) is an assumption and not yet checked on the device. The ERROR LED always stays dark in the card.
 
 ## Parameter backup and sensor replacement
 

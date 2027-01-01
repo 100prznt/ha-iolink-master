@@ -24,6 +24,8 @@ PROFILE_KEYS = {
     "parameters",
     "conditions",
     "commands",
+    "outputs",
+    "output_length",
 }
 FIELD_KEYS = {
     "key",
@@ -247,7 +249,57 @@ def validate_profile(profile: dict, *, custom: bool = False) -> dict:
         for label in ("name", "description"):
             if not isinstance(command.get(label, ""), str) or len(command.get(label, "")) > 4000:
                 raise ValueError("Ungültiger Kommandotext")
+    _validate_outputs(profile)
     return profile
+
+
+def _validate_outputs(profile):
+    """Output process data: single bits only, each belonging to exactly one output."""
+    outputs = profile.get("outputs", [])
+    if not isinstance(outputs, list) or len(outputs) > 64:
+        raise ValueError("Maximal 64 Ausgänge erlaubt")
+    if not outputs:
+        if "output_length" in profile:
+            raise ValueError("output_length benötigt outputs")
+        return
+    _integer(profile.get("output_length"), 1, 32, "Länge der Ausgangsprozessdaten")
+    keys, bits = set(), set()
+    for output in outputs:
+        if not isinstance(output, dict) or set(output) != {"key", "name", "offset", "bit"}:
+            raise ValueError("Ausgang benötigt key, name, offset und bit")
+        key, name = output["key"], output["name"]
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", key) or key in keys:
+            raise ValueError("Ausgangs-IDs müssen gültig und eindeutig sein")
+        if not isinstance(name, str) or not name.strip() or len(name) > 128:
+            raise ValueError(f"{key}: ungültiger Ausgangsname")
+        _integer(output["offset"], 0, profile["output_length"] - 1, f"{key}.offset")
+        _integer(output["bit"], 0, 7, f"{key}.bit")
+        if (output["offset"], output["bit"]) in bits:
+            raise ValueError(f"{key}: Bit ist bereits einem Ausgang zugeordnet")
+        keys.add(key)
+        bits.add((output["offset"], output["bit"]))
+
+
+def decode_outputs(profile: dict, hex_data) -> dict:
+    """State of every output, or nothing if the output data is missing or has another length."""
+    if (
+        not profile.get("outputs")
+        or not isinstance(hex_data, str)
+        or not re.fullmatch(r"[0-9a-fA-F]+", hex_data)
+        or len(hex_data) != profile["output_length"] * 2
+    ):
+        return {}
+    payload = bytes.fromhex(hex_data)
+    return {output["key"]: bool(payload[output["offset"]] >> output["bit"] & 1) for output in profile["outputs"]}
+
+
+def encode_outputs(profile: dict, states: dict) -> str:
+    """Raw output data; outputs without a state are off."""
+    payload = bytearray(profile["output_length"])
+    for output in profile["outputs"]:
+        if states.get(output["key"]):
+            payload[output["offset"]] |= 1 << output["bit"]
+    return payload.hex().upper()
 
 
 def decode(profile: dict, hex_data: str) -> dict:

@@ -17,7 +17,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="49%">
 
-*Die beiden Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
+*Zwei der drei Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
 
 [Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karten](#karten-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
@@ -41,6 +41,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 - Master mit leuchtenden LEDs, Status, Temperatur, Spannung, Strom und Leistung
 - Durchflusssensor SM9000 mit Live-Display und Messwerten
+- E/A-Modul AL5121 mit leuchtenden Kanal-LEDs und allen 16 Zuständen
 
 **Entitäten in Home Assistant**
 
@@ -50,6 +51,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 | Ausgewählte Geräteparameter | `sensor`, bei schreibbaren Ganzzahlen `number` oder `select` |
 | Pin 2 (immer Digitaleingang) | `binary_sensor` |
 | Pin 4 als Digitaleingang / Digitalausgang | `binary_sensor` / `switch` |
+| Freigegebene Ausgänge von IO-Link-Modulen | `switch` |
 | Spannung, Leistung, Temperatur und Status des Masters | `sensor`, `binary_sensor` |
 
 **Geräte und Parameter**
@@ -65,6 +67,7 @@ Die laufende Messwerterfassung liest nur. Geschrieben wird ausschließlich, wenn
 
 - du eine Parameterwiederherstellung oder einen Portmodus-Wechsel nach der Vorschau bestätigst,
 - du im Panel ein Herstellerkommando sendest,
+- du im Panel die Freigabe eines eingeschalteten Ausgangs entziehst oder dem Port ein anderes Profil gibst, dann schaltet der Ausgang aus,
 - eine `number`-, `select`- oder `switch`-Entität gesetzt wird, von Hand oder durch eine Automation.
 
 Die Netzwerkeinstellungen des Masters ändert die Integration nie.
@@ -84,6 +87,7 @@ Die Netzwerkeinstellungen des Masters ändert die Integration nie.
 | **ifm SM9000** | Durchfluss (5…300 l/min), Totalisator, Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
 | **ifm SV4200** | Durchfluss (1,0…20,0 l/min), Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
 | **ifm KQ1000** | Füllstand (Distanz), Gerätestatus, OUT1/OUT2/OUT3; Tankabgleich-Kommandos (leer/voll), Werksreset, Blinken | Hardwaretest ausstehend |
+| **ifm AL5121** | E/A-Modul mit 16 Kanälen, je Kanal Ein- oder Ausgang | Hardwaretest ausstehend |
 | **Speck BADU FlowSonic Plus** | Durchfluss, Temperatur, zwei Summenzähler und Zustandsflags | Reale Messwerte und Node-RED-Zuordnung geprüft |
 | **Weitere IO-Link-Geräte** | IODD-Import oder eigenes JSON-Profil | Abhängig von Geräteformat und unterstützten Datentypen |
 
@@ -115,6 +119,14 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 4. Ein Geräteprofil zuweisen. Zum Gerät passende Profile sind in der Auswahl markiert.
 5. Gerätebezeichnung, Bereich und Verwendungszweck festlegen und speichern.
 
+### Ausgänge am AL5121
+
+Das Modul hat keine Einstellung für Ein- oder Ausgang. Alle 16 Kanäle erscheinen deshalb als `binary_sensor`, schalten lässt sich zunächst keiner. Unter **Ausgänge freigeben** wählst du die Kanäle mit Aktor, sie bekommen je eine `switch`-Entität.
+
+- **Nur Aktoren freigeben:** Ein eingeschalteter Kanal legt auch an einen angeschlossenen Sensor Spannung an.
+- **Ausfall von Home Assistant:** Die Ausgänge behalten voraussichtlich ihren Zustand. Der Parameter 15000 des Moduls greift nur, wenn die IO-Link-Verbindung zum Master abbricht. Verbraucher, die nicht dauerhaft laufen dürfen, brauchen eine eigene Absicherung.
+- **Nicht für Sicherheitsfunktionen** und nicht für kurze Impulse, die Eingänge werden nur im eingestellten Intervall abgefragt.
+
 ## Karten für Dashboards
 
 ### IO-Link Master
@@ -138,6 +150,17 @@ Die Karte **IO-Link SM9000** zeichnet den Durchflusssensor mit seinem Display un
 - **Sensor:** welcher SM9000 gezeigt wird, ohne Auswahl der erste
 - **Name:** eigene Überschrift, sonst der Name des Sensors
 - **Display zeigt:** Wert, der dauerhaft angezeigt wird. Die Anzeigeeinstellung am Gerät wird nicht übernommen.
+
+### AL5121 mit Kanal-LEDs
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/al5121-dark.png" alt="Dashboard-Karte im Dunkelmodus: E/A-Modul AL5121 mit leuchtenden LEDs, daneben die Zustände der 16 Kanäle" width="49%">
+
+Die Karte **IO-Link AL5121** zeichnet das Modul mit leuchtenden LEDs und listet alle 16 Kanäle auf. Freigegebene Ausgänge zeigen Ein oder Aus, alle anderen Kanäle Aktiv oder Inaktiv. Ein Klick öffnet die Entität, bei Ausgängen lässt sich dort schalten. Hast du die Entität umbenannt, steht ihr Name in der Karte.
+
+- **Modul:** welches AL5121 gezeigt wird, ohne Auswahl das erste
+- **Name:** eigene Überschrift, sonst der Name des Moduls
+
+Die Zuordnung der LEDs zu den Kanälen (von oben MP0 bis MP15) ist eine Annahme und noch nicht am Gerät geprüft. Die LED ERROR bleibt in der Karte immer dunkel.
 
 ## Parametersicherung & Sensortausch
 

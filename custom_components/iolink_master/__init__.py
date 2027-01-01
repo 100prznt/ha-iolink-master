@@ -13,6 +13,7 @@ from .api import IfmClient, IfmError
 from .const import DOMAIN, PLATFORMS, STATIC_URL
 from .coordinator import IfmCoordinator
 from .legacy import adopt_entry, import_storage
+from .outputs import enabled_outputs
 from .parameters import ParameterBackups
 from .profiles import ProfileLibrary
 from .version import installed_version
@@ -87,6 +88,7 @@ async def async_setup_entry(hass, entry):
         profile_id = assignment.get("profile", "unknown")
         profile = coordinator.library.all.get(profile_id, {})
         expected.update(prefix + profile_id + "_" + field["key"] for field in profile.get("fields", []))
+        expected.update(f"{prefix}{profile_id}_out_{key}" for key in enabled_outputs(assignment, profile))
         parameter_indices = {p["index"] for p in profile.get("parameters", [])}
         expected.update(
             f"{prefix}{profile_id}_param_{index}" for index in assignment.get("entities", []) if index in parameter_indices
