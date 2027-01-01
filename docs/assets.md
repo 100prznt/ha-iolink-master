@@ -16,12 +16,11 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
 | Screenshots `images/card-dark.png`, `images/sm9000-dark.png`, `images/al5121-dark.png`, `images/pg1406-dark.png` | eigene Aufnahmen der Dashboard-Karten mit Beispieldaten |
 | Symbole im Panel (Meldungen, Pfeile) | Material Design Icons, [Pictogrammers](https://pictogrammers.com/), Apache-Lizenz 2.0 |
-| PN7094/PN7096 Status B, Originalbilder und Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
+| PN7094/PN7096 Status B, Parameter | ifm IODD `000259` / `00025A`, Stand 2019-03-07 |
 | AL5121, Prozessdaten und Parameter | ifm IODD `000728`, Stand 2026-01-08 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
 | Abbildung BADU FlowSonic Plus (`badu-flowsonic-plus.svg`) | eigene, vereinfachte Vektorgrafik nach den Maßzeichnungen in der BADU-Betriebsanleitung 07/2025 und im JUMO-Typenblatt 406051 (DN 50), ohne Herstellerlogo |
-| Bisheriges Bild `badu-flowsonic-plus.png` | vom Nutzer bereitgestelltes Originalbild, im mitgelieferten Profil nicht mehr verwendet |
 | JUMO-Produktfamilienbild für importierte JUMO-Varianten | `JUMO-flowTRANS_US-20220908-IODD1.1.zip` |
 | BADU-Betriebsinformationen | `BTA_BADU FlowSonic, FlowSonic-_DE-EN_03-2025.pdf`, Inhalt DE 01/2025 |
 | BADU-Messwerte und Statuszuordnung | bereitgestellter und vom Nutzer bestätigter Node-RED-Flow |
