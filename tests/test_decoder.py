@@ -29,6 +29,14 @@ def test_shipped_profiles_validate(path):
     validate_profile(json.loads(path.read_text(encoding="utf-8")))
 
 
+def test_pg1406_pressure_status_and_switches():
+    expected = {"pd_1": 1.234, "pd_2": 1, "pd_3": False, "pd_4": 0, "pd_5": False, "pd_6": True}
+    assert decode(profile("ifm_pg1406"), "000030340101") == expected
+    below = decode(profile("ifm_pg1406"), "FFFFFB280142")
+    assert (below["pd_1"], below["pd_4"], below["pd_5"], below["pd_6"]) == (-0.124, 4, True, False)
+    assert decode(profile("ifm_pg1406"), "7FFFFFF80100")["pd_1"] is None  # OL
+
+
 def test_live_pn7096_samples_and_switches():
     assert decode(profile("pn7096"), "08980101") == {"pd_1": 0.22, "pd_2": 0, "pd_3": False, "pd_4": True}
     assert decode(profile("pn7096"), "4E5C0100")["pd_1"] == 2.006

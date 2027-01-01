@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 700" width="312" height="700" role="img" aria-label="SV4200 flow sensor">
+  <title>SV4200 flow sensor</title>
+  <!-- Own simplified view onto the display, 6 units per mm, from the manufacturer's CAD drawing -->
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#737c83"/><stop offset=".16" stop-color="#d9dde0"/><stop offset=".36" stop-color="#fff"/><stop offset=".56" stop-color="#b0b8bd"/><stop offset=".84" stop-color="#dfe3e5"/><stop offset="1" stop-color="#6b747b"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d2022"/><stop offset=".1" stop-color="#4b4f53"/><stop offset=".17" stop-color="#34383b"/><stop offset=".83" stop-color="#303437"/><stop offset=".91" stop-color="#4b4f53"/><stop offset="1" stop-color="#1d2022"/></linearGradient>
+    <linearGradient id="slope" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17191b"/><stop offset="1" stop-color="#4a4e52"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e33"/><stop offset=".45" stop-color="#15171a"/><stop offset="1" stop-color="#0f1113"/></linearGradient>
+  </defs>
+  <g id="process-connections"><path d="M93 100H219V130H93ZM93 570H219V600H93Z" fill="url(#steel)" stroke="#6b747b" stroke-width="1.5"/><g transform="translate(0 20)"><path d="M83 0H229L237 6V82L229 88H83L75 82V6Z" fill="url(#steel)" stroke="#6b747b" stroke-width="1.5"/><path d="M101 2V86M143 2V86M169 2V86M211 2V86" stroke="#6b747b" stroke-opacity=".55" stroke-width="1.5"/></g><g transform="translate(0 592)"><path d="M83 0H229L237 6V82L229 88H83L75 82V6Z" fill="url(#steel)" stroke="#6b747b" stroke-width="1.5"/><path d="M101 2V86M143 2V86M169 2V86M211 2V86" stroke="#6b747b" stroke-opacity=".55" stroke-width="1.5"/></g></g>
+  <path id="base" d="M20 145Q21 112 53 104Q104 86 156 86Q208 86 259 104Q291 112 291 145V555Q291 590 259 597Q208 614 156 614Q104 614 53 597Q20 590 20 555Z" fill="#25282b" stroke="#6b7278" stroke-width="1.5"/>
+  <path id="orange-seal" d="M20 145Q21 112 53 104Q104 86 156 86Q208 86 259 104Q291 112 291 145V555Q291 590 259 597Q208 614 156 614Q104 614 53 597Q20 590 20 555Z" transform="translate(155.5 350) scale(.985 .992) translate(-155.5 -350)" fill="none" stroke="#f58423" stroke-width="3.5"/>
+  <g id="connector"><path d="M124 530H188V596L183 606H129L124 596Z" fill="#1b1d1f" stroke="#6b7278" stroke-width="1.5"/><path d="M124 566H188M124 574H188M124 582H188M124 590H188" stroke="#55595d" stroke-width="2"/></g>
+  <path id="head" d="M28 158Q28 121 64 115Q110 109 156 109Q202 109 248 115Q284 121 284 158V490Q284 526 248 533Q202 541 156 541Q110 541 64 533Q28 526 28 490Z" fill="url(#shell)" stroke="#6b7278" stroke-width="1.5"/>
+  <path id="slope-top" d="M42 150Q50 128 78 122Q156 110 234 122Q262 128 270 150Q156 128 42 150Z" fill="url(#slope)"/>
+  <path d="M42 150Q156 128 270 150" fill="none" stroke="#7d8388" stroke-width="1.5"/>
+  <path id="corner-facets" d="M35 482Q36 518 66 528Q86 532 84 522Q66 500 46 480Q36 472 35 482ZM277 482Q276 518 246 528Q226 532 228 522Q246 500 266 480Q276 472 277 482Z" fill="#1f2224" stroke="#55595d"/>
+  <path id="face" d="M63 146V478L96 520H216L249 478V146Q156 128 63 146Z" fill="#282b2e" stroke="#4a4e52"/>
+  <g id="switching-leds"><path d="M84 126H108V172H84ZM204 126H228V172H204Z" fill="#8e969c" fill-opacity=".35"/><path d="M96 183V199M211 183V199M221 183V199" stroke="#f58423" stroke-width="4.5"/></g>
+  <text x="153" y="212" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#dfe3e5" text-anchor="middle">SV4200</text>
+  <rect id="display" x="76" y="236" width="159" height="167" rx="3" fill="url(#glass)" stroke="#565b60" stroke-width="1.5"/>
+  <g id="buttons"><path d="M156 480L192 447" stroke="#f58423" stroke-width="44" stroke-linecap="round"/><path d="M156 480L192 447" stroke="#282b2e" stroke-width="39" stroke-linecap="round"/>
+    <g fill="#f58423"><circle cx="120" cy="447" r="13.5"/><circle cx="156" cy="480" r="13.5"/><circle cx="192" cy="447" r="13.5"/></g>
+    <circle cx="120" cy="447" r="4.5" fill="#1b1d1f"/><path d="M186 451h12l-6-9zM150 476h12l-6 9z" fill="#1b1d1f"/></g>
+</svg>

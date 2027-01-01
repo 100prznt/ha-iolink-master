@@ -17,7 +17,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="49%">
 
-*Two of the three dashboard cards: IO-Link Master and SM9000 with live display*
+*Two of the four dashboard cards: IO-Link Master and SM9000 with live display*
 
 [Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Cards](#dashboard-cards) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
@@ -41,6 +41,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 - Master with lit LEDs, status, temperature, voltage, current and power
 - SM9000 flow sensor with live display and readings
+- PG1406 pressure gauge with LED pointer and digital display
 - AL5121 I/O module with lit channel LEDs and all 16 states
 
 **Home Assistant entities**
@@ -83,8 +84,8 @@ The integration never changes the master's network settings.
 | **ifm PN7094** | Pressure, device status, OUT1/OUT2; Default and Status B profiles | Status B checked on physical sensors |
 | **ifm PN7096** | Pressure, device status, OUT1/OUT2; Default and Status B profiles | Status B checked on physical sensors |
 | **ifm LDH292** | Humidity, temperature, device status | Hardware test pending |
-| **ifm PG1406** | Pressure (-0.124…2.5 bar), device status | Hardware test pending |
-| **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Hardware test pending |
+| **ifm PG1406** | Pressure (-0.124…2.5 bar), device status, SSC1.1/SSC1.2 | Hardware test pending |
+| **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Checked on a physical sensor |
 | **ifm SV4200** | Flow (1.0…20.0 l/min), temperature, OUT1/OUT2 | Hardware test pending |
 | **ifm KQ1000** | Fill level (distance), device status, OUT1/OUT2/OUT3; tank calibration commands (empty/full), factory reset, blink | Hardware test pending |
 | **ifm AL5121** | I/O module with 16 channels, each an input or output | Hardware test pending |
@@ -151,6 +152,19 @@ The **IO-Link SM9000** card draws the flow sensor with its display and indicator
 - **Name:** custom heading, otherwise the name of the sensor
 - **Display zeigt (display shows):** the value shown permanently. The display setting of the device itself is not read.
 
+### PG1406 with LED pointer
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/pg1406-dark.png" alt="Dashboard card in dark mode: PG1406 pressure gauge with LED pointer, colour ranges and digital display above the readings" width="49%">
+
+The **IO-Link PG1406** card draws the gauge with its LED pointer, digital display, output and status LEDs, followed by all readings.
+
+- **Sensor:** the PG1406 to show, the first one if left empty
+- **Name:** your own heading, otherwise the name of the sensor
+- **Digitalanzeige (digital display):** bar or psi
+- **LED-Kranz (LED ring):** the pointer only, or also the factory colour ranges
+
+Settings made on the device, such as unit, layout and your own colour ranges, are not applied to the card. The "Output" LED follows the switching signal SSC1.1, which is assigned to OUT1 by default.
+
 ### AL5121 with channel LEDs
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/al5121-dark.png" alt="Dashboard card in dark mode: AL5121 I/O module with lit LEDs next to the states of its 16 channels" width="49%">
@@ -187,7 +201,7 @@ The master's own Data Storage function is separate and is not enabled. [Technica
 
 **Without an IODD:** assign the port as **Unbekannt** (“Unknown”) and download the debug file. Its raw values and device identification help you create a JSON profile, which you can test directly in the panel. Profiles contain only data, no executable code.
 
-More: [Profile format and examples (German)](docs/device-profiles.md) · [Custom commands](docs/commands.en.md)
+More: [All included profiles with pictures (German)](docs/profiles.md) · [Profile format and examples (German)](docs/device-profiles.md) · [Custom commands](docs/commands.en.md)
 
 **Daily consumption:** a Utility Meter helper in Home Assistant turns a totalizer into a daily value, e.g. the volume of water filtered today.
 

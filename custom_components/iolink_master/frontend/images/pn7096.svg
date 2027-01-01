@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 766" width="312" height="766" role="img" aria-label="PN7096 pressure sensor">
+  <title>PN7096 pressure sensor</title>
+  <!-- Own simplified front view, 8 units per mm: outline from the manufacturer's CAD drawing, display from the manual -->
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#737c83"/><stop offset=".16" stop-color="#d9dde0"/><stop offset=".33" stop-color="#fff"/><stop offset=".52" stop-color="#b0b8bd"/><stop offset=".82" stop-color="#dfe3e5"/><stop offset="1" stop-color="#6b747b"/></linearGradient>
+    <linearGradient id="plastic" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#25282a"/><stop offset=".2" stop-color="#46494c"/><stop offset=".5" stop-color="#34373a"/><stop offset=".85" stop-color="#44474a"/><stop offset="1" stop-color="#202325"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c95c0c"/><stop offset=".3" stop-color="#ff9a3d"/><stop offset=".6" stop-color="#f58423"/><stop offset="1" stop-color="#c95c0c"/></linearGradient>
+    <g id="button"><ellipse rx="17.9" ry="11.6" fill="#f58423"/></g>
+    <path id="digit" d="M2 1H16M2 33H16M2 17H8M10 17H16M1 3V15M1 19V31M17 3V15M17 19V31M9 4V15M9 19V30" fill="none" stroke="#5a2a20" stroke-width="2.4" stroke-linecap="round"/>
+  </defs>
+  <g id="process-connection" stroke="#6b747b" stroke-width="1.5">
+    <path d="M52 700H260V712H264V741L260 745.6H52L48 741V712H52Z" fill="url(#steel)"/><path d="M48 712H264" />
+    <path id="hexagon" d="M24.3 629H287.7V690L272 705H40L24.3 690Z" fill="url(#steel)"/><path d="M79 629V690Q51 712 24.3 690M233 629V690Q156 714 79 690M287.7 690Q261 712 233 690" fill="none" stroke-opacity=".7"/>
+  </g>
+  <path id="body" d="M20 217H292V626L289 629.5H23L20 626Z" fill="url(#steel)" stroke="#6b747b" stroke-width="1.5"/><path d="M20 622H292" stroke="#6b747b" stroke-opacity=".6" stroke-width="1.5"/>
+  <rect id="orange-ring" x="20.5" y="209" width="271" height="8.5" fill="url(#ring)"/>
+  <g id="head" stroke="#6b7278" stroke-width="1.5">
+    <path d="M62 20H250Q276 29 287 45Q292 58 292 74V209H20V74Q20 58 25 45Q36 29 62 20Z" fill="url(#plastic)"/>
+    <path id="face" d="M62 20H250Q276 29 287 45Q292 58 292 74A136 113.7 0 0 1 20 74Q20 58 25 45Q36 29 62 20Z" fill="#1b1d1f"/>
+  </g>
+  <g id="switching-leds"><path d="M26 44Q38 29 62 21Q84 26 84 35Q84 47 66 47H27Z" fill="#33373a" stroke="#6b7278"/><path d="M286 44Q274 29 250 21Q228 26 228 35Q228 47 246 47H285Z" fill="#33373a" stroke="#6b7278"/>
+    <path d="M58 30V41M247 30V41M256 30V41" stroke="#8d6a35" stroke-width="4.5"/></g>
+  <path id="unit-leds" d="M104.0 32V41M124.8 32V41M145.6 32V41M166.4 32V41M187.2 32V41M208.0 32V41" stroke="#56705c" stroke-width="5"/>
+  <rect id="display" x="55" y="52.6" width="202" height="54.2" rx="5" fill="#2a1c1a" stroke="#4a4e51"/>
+  <g id="digits" transform="translate(85 58.5) skewX(-6) scale(1.25)"><use href="#digit" x="0"/><use href="#digit" x="32.8"/><use href="#digit" x="65.6"/><use href="#digit" x="98.4"/></g>
+  <g id="buttons">
+    <path d="M156 156.6L204 128.2" stroke="#f58423" stroke-width="35" stroke-linecap="round"/><path d="M156 156.6L204 128.2" stroke="#1b1d1f" stroke-width="31" stroke-linecap="round"/>
+    <use href="#button" x="108" y="128.2"/><use href="#button" x="204" y="128.2"/><use href="#button" x="156" y="156.6"/>
+    <ellipse cx="108" cy="128.2" rx="7" ry="5" fill="#1b1d1f"/><path d="M197 132.5h14l-7-10zM149 152.5h14l-7 10z" fill="#1b1d1f"/>
+  </g>
+  <g id="connector"><ellipse cx="156" cy="337.4" rx="66.6" ry="50.6" fill="url(#steel)" stroke="#6b747b" stroke-width="1.5"/>
+    <circle cx="156" cy="337.4" r="48" fill="#c3c9cd" stroke="#6b747b" stroke-width="1.5"/><circle cx="156" cy="337.4" r="44" fill="none" stroke="#7d868d" stroke-width="2"/><circle cx="156" cy="337.4" r="39" fill="#2f7fc4"/><circle cx="156" cy="337.4" r="34" fill="#17191a"/>
+    <path d="M172 311l9 9-6 4-7-7z" fill="#2f7fc4"/>
+    <g fill="#e0c27a"><circle cx="156" cy="319.4" r="4"/><circle cx="174" cy="337.4" r="4"/><circle cx="156" cy="355.4" r="4"/><circle cx="138" cy="337.4" r="4"/></g></g>
+  <text x="156" y="450" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#3c4347" text-anchor="middle">PN7096</text>
+</svg>

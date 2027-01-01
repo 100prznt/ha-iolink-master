@@ -5,7 +5,7 @@
   "model": "PN7096",
   "description": "Elektronischer Drucksensor, 0...2.5 bar, G1/4 I",
   "purpose": "Wasserdruck: Poolfilter und Heizkreis",
-  "image": "/iolink_master_static/images/pn7096.default.png",
+  "image": "/iolink_master_static/images/pn7096.svg",
   "source": "ifm-000194_V104326821-20140909-IODD1.1.xml",
   "notes": "Aus Hersteller-IODD importiert. Zuordnung über Vendor-ID und aktive Device-ID; Prozesswerte vor Nutzung mit Display vergleichen.",
   "match": [
