@@ -15,10 +15,6 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 *Port overview in dark mode with sample data. The panel is in German.*
 
-<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="49%">
-
-*Two of the four dashboard cards: IO-Link Master and SM9000 with live display*
-
 [Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Cards](#dashboard-cards) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
 > This project is based on [JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot](https://github.com/JS-DE-Tech/hacs-ifm-io-link-master-al13xx-iot) and is developed independently by [100prznt](https://github.com/100prznt). [Changes from the original](docs/changes.en.md)
