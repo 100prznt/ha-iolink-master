@@ -20,7 +20,8 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | AL5121, Prozessdaten und Parameter | ifm IODD `000728`, Stand 2026-01-08 |
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
-| BADU FlowSonic Plus im mitgelieferten Profil | vom Nutzer bereitgestelltes Originalbild des BADU FlowSonic Plus |
+| Abbildung BADU FlowSonic Plus (`badu-flowsonic-plus.svg`) | eigene, vereinfachte Vektorgrafik nach den Maßzeichnungen in der BADU-Betriebsanleitung 07/2025 und im JUMO-Typenblatt 406051 (DN 50), ohne Herstellerlogo |
+| Bisheriges Bild `badu-flowsonic-plus.png` | vom Nutzer bereitgestelltes Originalbild, im mitgelieferten Profil nicht mehr verwendet |
 | JUMO-Produktfamilienbild für importierte JUMO-Varianten | `JUMO-flowTRANS_US-20220908-IODD1.1.zip` |
 | BADU-Betriebsinformationen | `BTA_BADU FlowSonic, FlowSonic-_DE-EN_03-2025.pdf`, Inhalt DE 01/2025 |
 | BADU-Messwerte und Statuszuordnung | bereitgestellter und vom Nutzer bestätigter Node-RED-Flow |

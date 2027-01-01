@@ -18,7 +18,7 @@ Diese Profile bringt die Integration mit. Welches zu einem Gerät passt, erkennt
 |:---:|---|---|---:|---:|
 | <img src="../custom_components/iolink_master/frontend/images/sm9000.svg" alt="ifm SM9000" width="110"> | [**ifm SM9000**](../custom_components/iolink_master/profiles/ifm_sm9000.json) | Magnetisch-induktiver Durchflusssensor für 5…300 l/min, G 2. Liefert Durchfluss, Totalisator, Temperatur, OUT1 und OUT2. Mit eigener Dashboard-Karte. | 310 | 391 |
 | <img src="../custom_components/iolink_master/frontend/images/sv4200.svg" alt="ifm SV4200" height="110"> | [**ifm SV4200**](../custom_components/iolink_master/profiles/ifm_sv4200_0.json) | Strömungssensor für 1…20 l/min, G 1/2. Liefert Durchfluss, Temperatur, OUT1 und OUT2. | 310 | 484 |
-| <img src="../custom_components/iolink_master/frontend/images/badu-flowsonic-plus.png" alt="Speck BADU FlowSonic Plus" width="110"> | [**Speck BADU FlowSonic Plus**](../custom_components/iolink_master/profiles/badu_flowsonic_plus.json) | Ultraschall-Durchflussmesser für den Poolkreislauf. Liefert Durchfluss, Wassertemperatur, zwei Summenzähler und Zustandsmeldungen. | 839 | 1599537 |
+| <img src="../custom_components/iolink_master/frontend/images/badu-flowsonic-plus.svg" alt="Speck BADU FlowSonic Plus" width="110"> | [**Speck BADU FlowSonic Plus**](../custom_components/iolink_master/profiles/badu_flowsonic_plus.json) | Ultraschall-Durchflussmesser für den Poolkreislauf. Liefert Durchfluss, Wassertemperatur, zwei Summenzähler und Zustandsmeldungen. | 839 | 1599537 |
 
 ## Füllstand, Feuchte und Temperatur
 
