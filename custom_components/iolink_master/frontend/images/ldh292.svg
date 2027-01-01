@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 740" width="240" height="740" role="img" aria-label="LDH292 humidity sensor">
+  <title>LDH292 humidity sensor</title>
+  <!-- Own simplified front view, 5 units per mm: sizes from the manufacturer's CAD front view -->
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3c8c6"/><stop offset=".07" stop-color="#e9ecea"/><stop offset=".9" stop-color="#e2e6e4"/><stop offset="1" stop-color="#b4bab7"/></linearGradient>
+    <linearGradient id="curve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".1" stop-color="#fff" stop-opacity=".15"/><stop offset=".4" stop-color="#7f8784" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#77716a"/><stop offset=".25" stop-color="#f1eeea"/><stop offset=".5" stop-color="#b9b3ab"/><stop offset=".8" stop-color="#dcd8d2"/><stop offset="1" stop-color="#6f6963"/></linearGradient>
+  </defs>
+  <g id="mounting-tabs" stroke="#8b9390" stroke-width="1.5">
+    <path fill-rule="evenodd" d="M76 20H164Q171 20 171 27L173 150H67L69 27Q69 20 76 20ZM120 44A13.5 13.5 0 1 0 120 71A13.5 13.5 0 1 0 120 44Z" fill="#d5dad7"/>
+    <path fill-rule="evenodd" d="M67 630H173V713Q173 720 166 720H74Q67 720 67 713ZM120 669A13.5 13.5 0 1 0 120 696A13.5 13.5 0 1 0 120 669Z" fill="#d5dad7"/>
+  </g>
+  <g id="connector" stroke="#5f5a54" stroke-width="1.2">
+    <path d="M94 99H146L150 103V141H90V103Z" fill="url(#metal)"/>
+    <path d="M90 107H150M90 112H150M90 117H150M90 122H150M90 127H150M90 132H150M90 137H150" stroke-opacity=".5"/>
+    <path d="M82.5 141H157.5V152H82.5Z" fill="url(#metal)"/><path d="M101 141V152M139 141V152" stroke-opacity=".6"/>
+  </g>
+  <path id="upper-housing" d="M34 147.5H206Q210 147.5 210 152V380H30V152Q30 147.5 34 147.5Z" fill="url(#shell)" stroke="#8b9390" stroke-width="1.5"/>
+  <path d="M31 155Q120 159 209 155" fill="none" stroke="#8b9390" stroke-opacity=".5" stroke-width="1.5"/>
+  <path id="upper-slits" d="M50 185V266M67.5 185V266M85 185V266M102.5 185V266M120 185V266M137.5 185V266M155 185V266M172.5 185V266M190 185V266" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M50 185V266M67.5 185V266M85 185V266M102.5 185V266M120 185V266M137.5 185V266M155 185V266M172.5 185V266M190 185V266" stroke="#1d2221" stroke-width="9" stroke-linecap="round"/>
+  <g id="lower-housing">
+    <path id="lower" d="M20 372Q20 360 32 357Q120 336.5 208 357Q220 360 220 372V632.5H20Z" fill="url(#shell)"/>
+    <path d="M20 372Q20 360 32 357Q120 336.5 208 357Q220 360 220 372V632.5H20Z" fill="url(#curve)" stroke="#8b9390" stroke-width="1.5"/>
+    <path d="M21 383Q22 372 33 369Q120 343 207 369Q218 372 219 383" fill="none" stroke="#8b9390" stroke-opacity=".6" stroke-width="1.5"/>
+  </g>
+  <path id="lower-slits" d="M50 385.5V456M67.5 382V456M85 379.5V456M102.5 378V456M120 377.5V456M137.5 378V456M155 379.5V456M172.5 382V456M190 385.5V456" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M50 385.5V456M67.5 382V456M85 379.5V456M102.5 378V456M120 377.5V456M137.5 378V456M155 379.5V456M172.5 382V456M190 385.5V456" stroke="#1d2221" stroke-width="9" stroke-linecap="round"/>
+  <text x="120" y="518" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#3c4341" text-anchor="middle">LDH292</text>
+  <path id="screw-recess" d="M91 632V582.5A29 29 0 0 1 149 582.5V632" fill="#dfe3e1" stroke="#9aa29f" stroke-width="1.5"/>
+  <path d="M100 632V582.5A20 20 0 0 1 140 582.5V632" fill="#cdd3d0" stroke="#9aa29f" stroke-width="1.2"/>
+  <circle cx="120" cy="582.5" r="10" fill="#1d2221" stroke="#9aa29f" stroke-width="1.5"/>
+</svg>

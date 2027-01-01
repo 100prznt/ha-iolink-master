@@ -187,7 +187,7 @@ Die Data-Storage-Funktion des Masters ist davon unabhängig und wird nicht aktiv
 
 **Ohne IODD:** Den Port als **Unbekannt** zuweisen und die Debug-Datei herunterladen. Aus Rohwerten und Gerätekennung lässt sich ein JSON-Profil erstellen und direkt im Panel testen. Profile enthalten nur Daten, keinen ausführbaren Code.
 
-Mehr dazu: [Profilformat und Beispiele](docs/device-profiles.md) · [Eigene Kommandos](docs/commands.md)
+Mehr dazu: [Alle mitgelieferten Profile mit Bild](docs/profiles.md) · [Profilformat und Beispiele](docs/device-profiles.md) · [Eigene Kommandos](docs/commands.md)
 
 **Tagesverbrauch:** Aus einem Summenzähler lässt sich mit einem Verbrauchszähler-Helfer in Home Assistant ein Tageswert bilden, z. B. das heute gefilterte Wasservolumen.
 
