@@ -17,7 +17,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard card in dark mode: AL1350 master with lit LEDs next to status, temperature, voltage, current and power" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard card in dark mode: SM9000 flow sensor with its display lit, below it status, flow, totalizer, temperature and switching outputs" width="49%">
 
-*The two dashboard cards: IO-Link Master and SM9000 with live display*
+*Two of the three dashboard cards: IO-Link Master and SM9000 with live display*
 
 [Features](#features) · [Devices](#supported-devices) · [Installation](#installation) · [Cards](#dashboard-cards) · [Parameter backup](#parameter-backup-and-sensor-replacement) · [Custom devices](#custom-devices-and-iodd-import)
 
@@ -41,6 +41,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 
 - Master with lit LEDs, status, temperature, voltage, current and power
 - SM9000 flow sensor with live display and readings
+- AL5121 I/O module with lit channel LEDs and all 16 states
 
 **Home Assistant entities**
 
@@ -149,6 +150,17 @@ The **IO-Link SM9000** card draws the flow sensor with its display and indicator
 - **Sensor:** the SM9000 to show, the first one if left empty
 - **Name:** custom heading, otherwise the name of the sensor
 - **Display zeigt (display shows):** the value shown permanently. The display setting of the device itself is not read.
+
+### AL5121 with channel LEDs
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/al5121-dark.png" alt="Dashboard card in dark mode: AL5121 I/O module with lit LEDs next to the states of its 16 channels" width="49%">
+
+The **IO-Link AL5121** card draws the module with its lit LEDs and lists all 16 channels. Released outputs show Ein or Aus (on/off), all other channels Aktiv or Inaktiv (active/inactive). A click opens the entity, where outputs can be switched. If you renamed the entity, the card shows its name.
+
+- **Modul (module):** the AL5121 to show, the first one if left empty
+- **Name:** your own heading, otherwise the name of the module
+
+The order of the LEDs (MP0 to MP15 from the top) is an assumption and not yet checked on the device. The ERROR LED always stays dark in the card.
 
 ## Parameter backup and sensor replacement
 

@@ -1,4 +1,4 @@
-// Dashboard cards: the master with its LEDs and diagnostics, and the SM9000 flow sensor with its display.
+// Dashboard cards: the master with its LEDs and diagnostics, the SM9000 with its display and the AL5121 with its channels.
 const BASE = '/iolink_master_static';
 // Loaded with the version of this file, a plain import could come outdated from the browser cache.
 const load = file => import(`./${file}${new URL(import.meta.url).search}`);
@@ -39,11 +39,16 @@ h2{margin:0;font-size:var(--ha-font-size-xl,20px);font-weight:500;line-height:1.
 .sensor .next{position:absolute;left:38%;top:36%;width:30%;height:28%;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
 .sensor .next:focus-visible{outline:2px solid var(--primary-color,#009ac7)}
 .view{margin:0 0 8px;text-align:center;color:var(--secondary-text-color,#5e5e5e);font-size:var(--ha-font-size-s,12px)}
+.channels .master{width:132px}
+.channels .diagnostics{display:grid;grid-auto-flow:column;grid-template:auto repeat(8,auto)/repeat(2,minmax(0,1fr));column-gap:8px;flex-basis:180px}
+.channels .diagnostics button{min-height:44px;padding:4px;column-gap:6px;overflow-wrap:anywhere;border-bottom:1px solid var(--divider-color,#0000001f)}
+.channels .diagnostics button:first-child{grid-column:1/-1}
+.channels .diagnostics .on{color:var(--warning-color,#b26a00)}
 .wide .diagnostics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));column-gap:12px;max-width:none}
 .wide .diagnostics button:last-child{border-bottom:1px solid var(--divider-color,#0000001f)}
 `;
 
-// What both cards have in common: they ask the integration every two seconds and draw the answer.
+// What all cards have in common: they ask the integration every two seconds and draw the answer.
 class IoLinkCard extends HTMLElement {
   constructor() { super(); this.attachShadow({mode:'open'}); this.config={}; }
   setConfig(config) { this.config=config || {}; this.item=null; this.message=''; if(this.timer)this.refresh(); }
@@ -200,6 +205,58 @@ class Sm9000Card extends IoLinkCard {
   }
 }
 
+const CHANNELS = Array.from({length:16},(_,index)=>`mp${index}`);
+
+class Al5121Card extends IoLinkCard {
+  static command = 'sensors';
+  static drawing = load('leds.js');
+  static getStubConfig() { return {}; }
+  static getConfigForm() {
+    const labels={device_id:'Modul',name:'Name'},helpers={device_id:'Ohne Auswahl zeigt die Karte das erste AL5121.',name:'Leer lassen für den Namen des Moduls.'};
+    return {
+      schema:[{name:'device_id',selector:{device:{filter:{integration:'iolink_master',model:'AL5121'}}}},{name:'name',selector:{text:{}}}],
+      computeLabel:field=>labels[field.name],
+      computeHelper:field=>helpers[field.name],
+    };
+  }
+  getCardSize() { return 10; }
+  select({sensors}, config) { return sensors.find(item=>item.model==='AL5121'&&(!config.device_id||item.device_id===config.device_id)); }
+  explain(module) {
+    if(!module)return 'Kein AL5121 gefunden. Weise es in der IO-Link Übersicht einem Port zu.';
+    return !module.online?'Der Master ist nicht erreichbar.':!module.connected?'Das Modul antwortet nicht.':module.error || '';
+  }
+  // A released channel is shown as the output it is used for, all others as inputs.
+  output(key) { return this.item?.outputs?.find(output=>output.key===key); }
+  channel(key) { return this.output(key) || this.item?.fields.find(field=>field.key===key); }
+  entity(key) { return key==='status'?this.item?.connection:this.channel(key)?.entity_id; }
+  label(key) {
+    // A name given in Home Assistant says more than the terminal.
+    const channel=this.channel(key),name=this._hass?.entities?.[channel?.entity_id]?.name;
+    return name&&name!==channel.name?name:key.toUpperCase();
+  }
+  draw(find) {
+    const module=this.item,on=!!(module?.online&&module.connected&&!module.error);
+    find('h2').textContent=this.config.name || module?.name || 'AL5121';
+    find('.subtitle').textContent=['AL5121',module && `Port X0${module.port}`,module?.master].filter(Boolean).join(' · ');
+    // Like on the device, a channel LED shows a signal at the terminal, no matter which side it comes from.
+    const signal=key=>!!(this.output(key)?.value || module.fields.find(field=>field.key===key)?.value);
+    const shapes=on?this.drawing.moduleLeds(CHANNELS.map(signal)).map(this.drawing.ledShape).join(''):'';
+    if(this.shapes!==shapes){this.shapes=shapes;find('.leds').innerHTML=shapes;}
+    if(!module?.online)this.row('status','—');
+    else this.row('status',!module.connected?'Keine Verbindung':module.error?'Störung':'Verbunden',on?'ok':'problem');
+    CHANNELS.forEach(key=>{
+      const output=this.output(key),value=on?this.channel(key)?.value:null,row=find(`[data-key="${key}"]`);
+      row.querySelector('span').textContent=this.label(key);
+      row.title=`${key.toUpperCase()} · ${output?'Ausgang':'Eingang'}`;
+      this.row(key,value==null?'—':output?(value?'Ein':'Aus'):value?'Aktiv':'Inaktiv');
+      row.querySelector('b').classList.toggle('on',!!value);
+    });
+  }
+  build() {
+    this.frame(this.drawing?.LED_STYLES,rows=>`<div class="body channels"><div class="master"><img src="${BASE}/images/al5121.svg" width="240" height="650" alt="ifm AL5121"><svg class="leds" viewBox="0 0 240 650" aria-hidden="true"></svg></div>${rows}</div>`,[['status','Status'],...CHANNELS.map(key=>[key,key.toUpperCase()])]);
+  }
+}
+
 const register = (type, card, name, description) => {
   if(customElements.get(type))return;
   customElements.define(type,card);
@@ -207,3 +264,4 @@ const register = (type, card, name, description) => {
 };
 register('iolink-master-card',IoLinkMasterCard,'IO-Link Master','Der Master mit seinen LEDs und Diagnosewerten');
 register('iolink-sm9000-card',Sm9000Card,'IO-Link SM9000','Der Durchflusssensor SM9000 mit Live-Display und Diagnosewerten');
+register('iolink-al5121-card',Al5121Card,'IO-Link AL5121','Das E/A-Modul AL5121 mit leuchtenden Kanal-LEDs und den Zuständen aller Kanäle');

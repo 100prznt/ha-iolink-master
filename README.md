@@ -17,7 +17,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/card-dark.png" alt="Dashboard-Karte im Dunkelmodus: Master AL1350 mit leuchtenden LEDs, daneben Status, Temperatur, Spannung, Strom und Leistung" width="49%"> <img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/sm9000-dark.png" alt="Dashboard-Karte im Dunkelmodus: Durchflusssensor SM9000 mit leuchtendem Display, darunter Status, Durchfluss, Zähler, Temperatur und Schaltausgänge" width="49%">
 
-*Die beiden Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
+*Zwei der drei Karten für Dashboards: IO-Link Master und SM9000 mit Live-Display*
 
 [Funktionen](#funktionen) · [Geräte](#unterstützte-geräte) · [Installation](#installation) · [Karten](#karten-für-dashboards) · [Parametersicherung](#parametersicherung--sensortausch) · [Eigene Geräte](#eigene-geräte--iodd-import)
 
@@ -41,6 +41,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 
 - Master mit leuchtenden LEDs, Status, Temperatur, Spannung, Strom und Leistung
 - Durchflusssensor SM9000 mit Live-Display und Messwerten
+- E/A-Modul AL5121 mit leuchtenden Kanal-LEDs und allen 16 Zuständen
 
 **Entitäten in Home Assistant**
 
@@ -149,6 +150,17 @@ Die Karte **IO-Link SM9000** zeichnet den Durchflusssensor mit seinem Display un
 - **Sensor:** welcher SM9000 gezeigt wird, ohne Auswahl der erste
 - **Name:** eigene Überschrift, sonst der Name des Sensors
 - **Display zeigt:** Wert, der dauerhaft angezeigt wird. Die Anzeigeeinstellung am Gerät wird nicht übernommen.
+
+### AL5121 mit Kanal-LEDs
+
+<img src="https://github.com/100prznt/ha-iolink-master/raw/main/docs/images/al5121-dark.png" alt="Dashboard-Karte im Dunkelmodus: E/A-Modul AL5121 mit leuchtenden LEDs, daneben die Zustände der 16 Kanäle" width="49%">
+
+Die Karte **IO-Link AL5121** zeichnet das Modul mit leuchtenden LEDs und listet alle 16 Kanäle auf. Freigegebene Ausgänge zeigen Ein oder Aus, alle anderen Kanäle Aktiv oder Inaktiv. Ein Klick öffnet die Entität, bei Ausgängen lässt sich dort schalten. Hast du die Entität umbenannt, steht ihr Name in der Karte.
+
+- **Modul:** welches AL5121 gezeigt wird, ohne Auswahl das erste
+- **Name:** eigene Überschrift, sonst der Name des Moduls
+
+Die Zuordnung der LEDs zu den Kanälen (von oben MP0 bis MP15) ist eine Annahme und noch nicht am Gerät geprüft. Die LED ERROR bleibt in der Karte immer dunkel.
 
 ## Parametersicherung & Sensortausch
 

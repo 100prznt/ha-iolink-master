@@ -118,6 +118,9 @@ async def sensors(hass, connection, message):
                 platform = "binary_sensor" if field["type"] == "bool" else "sensor"
                 unique_id = f"{prefix}_{item['profile']}_{field['key']}"
                 field["entity_id"] = entities.async_get_entity_id(platform, DOMAIN, unique_id)
+            for output in item["outputs"]:
+                unique_id = f"{prefix}_{item['profile']}_out_{output['key']}"
+                output["entity_id"] = entities.async_get_entity_id("switch", DOMAIN, unique_id)
             result.append(item)
     connection.send_result(message["id"], {"sensors": result})
 

@@ -20,6 +20,7 @@ from .const import (
     port_path,
 )
 from .decoder import decode, decode_outputs
+from .outputs import enabled_outputs
 
 _LOGGER = logging.getLogger(__name__)
 # Everything the LEDs are derived from, see frontend/leds.js.
@@ -236,6 +237,7 @@ class IfmCoordinator(DataUpdateCoordinator):
             profile = self.library.all.get(item["profile"])
             if not profile:
                 continue
+            released = enabled_outputs(item["assignment"], profile)
             result.append(
                 {
                     "entry_id": self.entry.entry_id,
@@ -250,6 +252,11 @@ class IfmCoordinator(DataUpdateCoordinator):
                             "value": item["values"].get(field["key"]),
                         }
                         for field in profile["fields"]
+                    ],
+                    "outputs": [
+                        {"key": output["key"], "name": output["name"], "value": item["outputs"].get(output["key"])}
+                        for output in profile.get("outputs", [])
+                        if output["key"] in released
                     ],
                 }
             )

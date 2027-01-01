@@ -72,6 +72,11 @@ async def test_release_switch_and_withdraw(hass, hass_ws_client):
         await turn("turn_on", "mp8")
         assert writes == ["0008", "0108"]
         assert hass.states.get(switches()["mp3"]).state == "on"
+        await client.send_json_auto_id({"type": f"{DOMAIN}/sensors"})
+        (module,) = (await client.receive_json())["result"]["sensors"]
+        assert [(o["key"], o["value"], o["entity_id"]) for o in module["outputs"]] == [
+            (key, True, switches()[key]) for key in ("mp3", "mp8")
+        ]
 
         assert (await command("set_outputs", outputs=["mp8"]))["success"]
         assert writes[-1] == "0100" and set(switches()) == {"mp8"}
