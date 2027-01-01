@@ -50,6 +50,7 @@ Diese Integration verbindet die ifm IO-Link-Master **AL1350, AL1351, AL1352 und 
 | Ausgewählte Geräteparameter | `sensor`, bei schreibbaren Ganzzahlen `number` oder `select` |
 | Pin 2 (immer Digitaleingang) | `binary_sensor` |
 | Pin 4 als Digitaleingang / Digitalausgang | `binary_sensor` / `switch` |
+| Freigegebene Ausgänge von IO-Link-Modulen | `switch` |
 | Spannung, Leistung, Temperatur und Status des Masters | `sensor`, `binary_sensor` |
 
 **Geräte und Parameter**
@@ -65,6 +66,7 @@ Die laufende Messwerterfassung liest nur. Geschrieben wird ausschließlich, wenn
 
 - du eine Parameterwiederherstellung oder einen Portmodus-Wechsel nach der Vorschau bestätigst,
 - du im Panel ein Herstellerkommando sendest,
+- du im Panel die Freigabe eines eingeschalteten Ausgangs entziehst oder dem Port ein anderes Profil gibst, dann schaltet der Ausgang aus,
 - eine `number`-, `select`- oder `switch`-Entität gesetzt wird, von Hand oder durch eine Automation.
 
 Die Netzwerkeinstellungen des Masters ändert die Integration nie.
@@ -84,6 +86,7 @@ Die Netzwerkeinstellungen des Masters ändert die Integration nie.
 | **ifm SM9000** | Durchfluss (5…300 l/min), Totalisator, Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
 | **ifm SV4200** | Durchfluss (1,0…20,0 l/min), Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
 | **ifm KQ1000** | Füllstand (Distanz), Gerätestatus, OUT1/OUT2/OUT3; Tankabgleich-Kommandos (leer/voll), Werksreset, Blinken | Hardwaretest ausstehend |
+| **ifm AL5121** | E/A-Modul mit 16 Kanälen, je Kanal Ein- oder Ausgang | Hardwaretest ausstehend |
 | **Speck BADU FlowSonic Plus** | Durchfluss, Temperatur, zwei Summenzähler und Zustandsflags | Reale Messwerte und Node-RED-Zuordnung geprüft |
 | **Weitere IO-Link-Geräte** | IODD-Import oder eigenes JSON-Profil | Abhängig von Geräteformat und unterstützten Datentypen |
 
@@ -114,6 +117,14 @@ Den Ordner `custom_components/iolink_master` nach `/config/custom_components/iol
 3. In der Seitenleiste **IO-Link** öffnen und einen Port auswählen.
 4. Ein Geräteprofil zuweisen. Zum Gerät passende Profile sind in der Auswahl markiert.
 5. Gerätebezeichnung, Bereich und Verwendungszweck festlegen und speichern.
+
+### Ausgänge am AL5121
+
+Das Modul hat keine Einstellung für Ein- oder Ausgang. Alle 16 Kanäle erscheinen deshalb als `binary_sensor`, schalten lässt sich zunächst keiner. Unter **Ausgänge freigeben** wählst du die Kanäle mit Aktor, sie bekommen je eine `switch`-Entität.
+
+- **Nur Aktoren freigeben:** Ein eingeschalteter Kanal legt auch an einen angeschlossenen Sensor Spannung an.
+- **Ausfall von Home Assistant:** Die Ausgänge behalten voraussichtlich ihren Zustand. Der Parameter 15000 des Moduls greift nur, wenn die IO-Link-Verbindung zum Master abbricht. Verbraucher, die nicht dauerhaft laufen dürfen, brauchen eine eigene Absicherung.
+- **Nicht für Sicherheitsfunktionen** und nicht für kurze Impulse, die Eingänge werden nur im eingestellten Intervall abgefragt.
 
 ## Karten für Dashboards
 

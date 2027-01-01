@@ -291,3 +291,13 @@ def test_overview_leaves_out_everything_the_card_does_not_need(coordinator_modul
     assert set(port["identity"]) == {"status"}
     assert not {"raw", "values", "assignment", "error"} & set(port)
     assert port["connected"] == c.data["1"]["connected"]
+
+
+def test_outputs_of_an_io_link_device_are_read_every_cycle(coordinator_module):
+    c, client = instance(coordinator_module)
+    c.library.all["pn7096"].update(output_length=1, outputs=[{"key": "a", "name": "A", "offset": 0, "bit": 0}])
+    assert asyncio.run(c._async_update_data())["1"]["outputs"] == {"a": True}
+    client.pdout = "00"
+    assert asyncio.run(c._async_update_data())["1"]["outputs"] == {"a": False}
+    client.pdout = None  # no output data since the master started
+    assert asyncio.run(c._async_update_data())["1"]["outputs"] == {}

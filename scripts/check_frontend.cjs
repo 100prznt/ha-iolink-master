@@ -45,6 +45,20 @@ const assert = require('node:assert/strict');
   await page.locator('#master').selectOption('demo8');
   assert.equal(await page.locator('[data-port]').count(),8);
   await page.screenshot({path:'tmp/overview-8ports.png',fullPage:true});
+  // Outputs are released one by one; withdrawing a release switches the channel off.
+  await page.locator('[data-port="3"]').click();
+  await page.locator('.output-list summary').click();
+  const released=page.locator('.output-list input'),outputStates=page.locator('[data-output]');
+  assert.equal(await released.count(),16);
+  assert.deepEqual((await outputStates.allTextContents()).slice(0,3),['Ein','Aus','Aus']);
+  await page.screenshot({path:'tmp/outputs.png',fullPage:true});
+  await released.nth(0).uncheck();await released.nth(2).check();
+  await page.getByRole('button',{name:'Freigabe speichern'}).click();
+  await page.getByText('Freigabe gespeichert.',{exact:false}).waitFor();
+  await page.waitForTimeout(2200);
+  assert.deepEqual(await page.evaluate(async()=>(await document.querySelector('iolink-master-panel').call('snapshot')).masters.find(m=>m.entry_id==='demo8').ports[3].assignment.outputs),['mp1','mp2']);
+  assert.equal(await released.nth(2).isChecked(),true);
+  assert.equal(await outputStates.nth(0).textContent(),'Aus');
   for(const [id,ports] of [['demo4grey',4],['demo8grey',8]]){
     await page.locator('#master').selectOption(id);
     assert.equal(await page.locator('[data-port]').count(),ports);

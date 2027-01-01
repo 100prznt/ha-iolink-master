@@ -17,6 +17,7 @@ from .api import IfmError
 from .const import DOMAIN
 from .decoder import decode, encode_command, validate_profile
 from .iodd import import_iodd
+from .outputs import enabled_outputs, withdraw_outputs
 from .parameters import collect_parameters, read_identity, read_parameter_value
 from .port_mode import execute_mode_change, prepare_mode_change
 from .restore import execute_restore, prepare_restore
@@ -31,6 +32,7 @@ def register_commands(hass):
         sensors,
         assign,
         set_parameter_entities,
+        set_outputs,
         save_profile,
         delete_profile,
         debug,
@@ -147,13 +149,18 @@ async def assign(hass, connection, message):
         from .areas import sync_area
 
         # Selected parameter entities are profile-specific; drop them if the profile changes.
-        entities = current.get("entities", []) if current.get("profile") == message["profile"] else []
+        same_profile = current.get("profile") == message["profile"]
+        entities = current.get("entities", []) if same_profile else []
+        outputs = current.get("outputs", []) if same_profile else []
+        if not same_profile and enabled_outputs(current, coordinator.library.all.get(current.get("profile"), {})):
+            await withdraw_outputs(coordinator, message["port"], [])
         ports = {
             **coordinator.entry.options.get("ports", {}),
             str(message["port"]): {
                 **current,
                 **{key: message[key].strip() for key in ("profile", "name", "location", "purpose")},
                 "entities": entities,
+                "outputs": outputs,
             },
         }
         hass.config_entries.async_update_entry(coordinator.entry, options={**coordinator.entry.options, "ports": ports})
@@ -165,7 +172,7 @@ async def assign(hass, connection, message):
             message["location"].strip(),
         )
         connection.send_result(message["id"], {"saved": True})
-    except ValueError as err:
+    except (ValueError, IfmError) as err:
         connection.send_error(message["id"], "invalid_input", str(err))
 
 
@@ -197,6 +204,43 @@ async def set_parameter_entities(hass, connection, message):
         hass.config_entries.async_update_entry(coordinator.entry, options={**coordinator.entry.options, "ports": ports})
         connection.send_result(message["id"], {"saved": True})
     except ValueError as err:
+        connection.send_error(message["id"], "invalid_input", str(err))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "iolink_master/set_outputs",
+        vol.Required("entry_id"): str,
+        vol.Required("port"): int,
+        vol.Required("outputs"): [str],
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def set_outputs(hass, connection, message):
+    """Choose which outputs may be switched; the device itself does not know inputs from outputs."""
+    try:
+        coordinator = coordinator_for(hass, message)
+        if (message["entry_id"], message["port"]) in hass.data[DOMAIN]["parameter_backups"].busy:
+            raise ValueError("Parameteraktion läuft; Ausgänge danach ändern")
+        port = str(message["port"])
+        assignment = coordinator.entry.options.get("ports", {}).get(port, {})
+        profile = coordinator.library.all.get(assignment.get("profile"), {})
+        outputs = enabled_outputs({"outputs": message["outputs"]}, profile)
+        if set(message["outputs"]) - set(outputs):
+            raise ValueError("Ungültige Auswahl der Ausgänge")
+        if set(enabled_outputs(assignment, profile)) - set(outputs) and not await withdraw_outputs(
+            coordinator, message["port"], outputs
+        ):
+            raise ValueError("Gerät nicht verbunden; Ausgänge lassen sich nur bei bestehender Verbindung sperren")
+        # Read again, the options may have changed while the outputs were switched off.
+        ports = coordinator.entry.options.get("ports", {})
+        if ports.get(port, {}).get("profile") != assignment.get("profile"):
+            raise ValueError("Portzuweisung wurde zwischenzeitlich geändert")
+        ports = {**ports, port: {**ports.get(port, {}), "outputs": outputs}}
+        hass.config_entries.async_update_entry(coordinator.entry, options={**coordinator.entry.options, "ports": ports})
+        connection.send_result(message["id"], {"saved": True})
+    except (ValueError, IfmError) as err:
         connection.send_error(message["id"], "invalid_input", str(err))
 
 

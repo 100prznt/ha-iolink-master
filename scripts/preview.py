@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 package = types.ModuleType("custom_components.iolink_master")
 package.__path__ = [str(ROOT / "custom_components/iolink_master")]
 sys.modules[package.__name__] = package
-from custom_components.iolink_master.decoder import decode, validate_profile
+from custom_components.iolink_master.decoder import decode, decode_outputs, validate_profile
 from custom_components.iolink_master.iodd import import_iodd
 from custom_components.iolink_master.version import installed_version
 
@@ -24,6 +24,7 @@ masters = []
 backups = {}
 restore_plans = {}
 restore_reports = {}
+AL5121 = next(p for p in PROFILES if p["id"] == "ifm_al5121")
 for model, count, identifier in [
     ("AL1350", 4, "demo4"),
     ("AL1352", 8, "demo8"),
@@ -60,6 +61,24 @@ for model, count, identifier in [
             "error": None,
             "updated": datetime.now(timezone.utc).isoformat(),
         }
+    if identifier == "demo8":
+        ports["3"].update(
+            profile=AL5121["id"],
+            assignment={
+                "profile": AL5121["id"],
+                "name": "Schaltschrank · E/A",
+                "location": "",
+                "purpose": "",
+                "outputs": ["mp0", "mp1"],
+            },
+            identity={"productname": "AL5121", **AL5121["match"][0], "serial": "DEMO", "status": 2},
+            raw="0101",
+            connected=True,
+            values=decode(AL5121, "0101"),
+            pdout="0001",
+            outputs=decode_outputs(AL5121, "0001"),
+            suggested=[AL5121["id"]],
+        )
     masters.append(
         {
             "entry_id": identifier,
@@ -232,6 +251,11 @@ class Handler(BaseHTTPRequestHandler):
             elif command == "set_parameter_entities":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 master["ports"][str(msg["port"])]["assignment"]["entities"] = msg["indices"]
+            elif command == "set_outputs":
+                master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
+                port = master["ports"][str(msg["port"])]
+                port["assignment"]["outputs"] = msg["outputs"]
+                port["outputs"] = {key: on and key in msg["outputs"] for key, on in port["outputs"].items()}
             elif command == "assign":
                 master = next(m for m in masters if m["entry_id"] == msg["entry_id"])
                 port = master["ports"][str(msg["port"])]

@@ -50,6 +50,7 @@ This integration connects the ifm IO-Link masters **AL1350, AL1351, AL1352 and A
 | Selected device parameters | `sensor`, or `number` / `select` for writable integers |
 | Pin 2 (always a digital input) | `binary_sensor` |
 | Pin 4 as digital input / digital output | `binary_sensor` / `switch` |
+| Released outputs of IO-Link modules | `switch` |
 | Voltage, power, temperature and status of the master | `sensor`, `binary_sensor` |
 
 **Devices and parameters**
@@ -65,6 +66,7 @@ Routine polling only reads. Values are written only when
 
 - you confirm a parameter restore or a port-mode change after its preview,
 - you send a manufacturer command from the panel,
+- you withdraw the release of an output that is on, or give its port another profile, which switches the output off,
 - a `number`, `select` or `switch` entity is set, by hand or by an automation.
 
 The integration never changes the master's network settings.
@@ -84,6 +86,7 @@ The integration never changes the master's network settings.
 | **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Hardware test pending |
 | **ifm SV4200** | Flow (1.0…20.0 l/min), temperature, OUT1/OUT2 | Hardware test pending |
 | **ifm KQ1000** | Fill level (distance), device status, OUT1/OUT2/OUT3; tank calibration commands (empty/full), factory reset, blink | Hardware test pending |
+| **ifm AL5121** | I/O module with 16 channels, each an input or output | Hardware test pending |
 | **Speck BADU FlowSonic Plus** | Flow, temperature, two totalizers and status flags | Real readings and Node-RED mapping checked |
 | **Other IO-Link devices** | IODD import or a custom JSON profile | Depends on the device format and supported data types |
 
@@ -114,6 +117,14 @@ Copy the `custom_components/iolink_master` folder to `/config/custom_components/
 3. Open **IO-Link** in the sidebar and select a port.
 4. Assign a device profile. Profiles matching the device are marked in the list.
 5. Set the device name, area and purpose, then save.
+
+### Outputs of the AL5121
+
+The module has no setting for input or output. All 16 channels therefore appear as `binary_sensor`, and none can be switched at first. Under **Ausgänge freigeben** (release outputs) you choose the channels with an actuator, each gets a `switch` entity.
+
+- **Release actuators only:** a channel that is switched on also applies voltage to a connected sensor.
+- **If Home Assistant fails:** the outputs are expected to keep their state. Parameter 15000 of the module only takes effect when the IO-Link connection to the master is lost. Loads that must not run permanently need their own protection.
+- **Not for safety functions** and not for short pulses, inputs are only polled at the configured interval.
 
 ## Dashboard cards
 

@@ -8,6 +8,7 @@
 | PN7096 Status B | Vendor 310 / Device 602 | 4 Byte; Druck × 0,0001 bar, Gerätestatus, OUT1/OUT2 | bereitgestellte ifm-IODD |
 | PN7094 Default | Vendor 310 / Device 403 | 2 Byte; signed 14 Bit × 0,01 bar, OUT1/OUT2 | bereitgestellte ifm-IODD |
 | PN7096 Default | Vendor 310 / Device 404 | 2 Byte; signed 14 Bit × 0,01 bar, OUT1/OUT2 | bereitgestellte ifm-IODD |
+| AL5121 | Vendor 310 / Device 1832 | 2 Byte Eingang, 2 Byte Ausgang; Bit 0 = MP0 … Bit 15 = MP15 | bereitgestellte ifm-IODD `000728` |
 | BADU FlowSonic Plus | Vendor 839 / Device 1599537 (`0x186831`) | 22 Byte; Durchfluss, Temperatur, zwei Zähler, Status | vom Nutzer bestätigter Node-RED-Flow; Format/Einheiten am Gerät ausgelesen |
 
 Die ifm-Originalbilder stammen aus den bereitgestellten IODDs. Das BADU-Profil verwendet das vom Nutzer bereitgestellte Bild des tatsächlichen FlowSonic Plus. Die Masterbilder wurden vom Nutzer bereitgestellt.
@@ -46,6 +47,13 @@ Bedeutung und Farben folgen der Betriebsanleitung AL1352 (80284138 / 04, Kapitel
 | DI | gelb | Pin 2 eingeschaltet |
 
 Kurzschluss und Überlast meldet der Master nur insgesamt (`supervisionstatus` 1 und 2, Unterspannung 8), nicht je Port. Die Zuordnung zum Port ist deshalb eine Näherung. Diese drei Werte stehen nicht in der Anleitung, sondern stammen aus einer älteren Drittquelle. Gatewayfehler und Firmware-Update (RDY blinkt) sind nicht erkennbar. Ist der Master nicht erreichbar, bleiben alle LEDs aus. IoT und Validierung werden höchstens alle 60 Sekunden gelesen. Die Blinkmuster laufen nicht synchron zum Gerät. Fehleranzeigen sind noch nicht am Gerät geprüft.
+
+## Ausgänge von IO-Link-Geräten
+
+- **Schreibweg:** `iolinkdevice/pdout/setdata` mit dem vollständigen Telegramm. Vor jedem Schreiben werden Portmodus, Verbindung, Gerätekennung und der aktuelle Ausgangszustand frisch gelesen, danach wird zurückgelesen. Ein Lock je Port verhindert, dass sich gleichzeitige Schaltbefehle überschreiben.
+- **Zustand nicht lesbar:** Es wird nichts geschrieben, sonst würden alle anderen Ausgänge abschalten. Ausnahme ist Fehlercode 530: Er wurde im DO-Modus am AL1352 vor dem ersten Schreiben beobachtet und gilt hier als „noch keine Ausgangsdaten“. Die Entität ist dann „unbekannt“, und der erste Schaltbefehl geht von „alle aus“ aus.
+- **Freigabe:** steht als `outputs` in der Portzuweisung und verfällt beim Profilwechsel. Entziehen geht nur bei bestehender Verbindung, damit kein Ausgang unbemerkt an bleibt.
+- **Am Gerät noch zu prüfen:** Format und Rücklesen von `pdout` im IO-Link-Modus, Verhalten nach Neustart von Master oder Modul, Zustand bei Ausfall von Home Assistant. Die Debug-Datei enthält dafür `pdout` und den Antwortcode.
 
 ## Betrieb
 

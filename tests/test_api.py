@@ -204,3 +204,28 @@ def test_port_output_write_rejects_invalid_port_or_value(port, on):
             await client.write_port_output(port, on)
 
     asyncio.run(check())
+
+
+def test_process_output_write_payload():
+    calls = []
+
+    async def handler(request):
+        calls.append(await request.json())
+        return web.json_response({"code": 200})
+
+    async def check(client):
+        assert await client.write_process_output(3, "80ff") == {}
+
+    asyncio.run(serve(handler, check))
+    assert calls == [
+        {"code": "request", "cid": 1, "adr": "/iolinkmaster/port[3]/iolinkdevice/pdout/setdata", "data": {"newvalue": "80FF"}}
+    ]
+
+
+@pytest.mark.parametrize("port,raw", [(0, "0000"), (9, "0000"), (1, ""), (1, "000"), (1, "XX"), (1, None), (1, "00" * 33)])
+def test_process_output_write_rejects_invalid_input(port, raw):
+    async def check():
+        with pytest.raises(ValueError):
+            await IfmClient(None, "http://localhost").write_process_output(port, raw)
+
+    asyncio.run(check())
