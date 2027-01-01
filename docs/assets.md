@@ -21,11 +21,10 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | PN7094 Default | ifm IODD `000193`, Stand 2017-11-22 |
 | PN7096 Default | ifm IODD `000194`, Stand 2014-09-09 |
 | Abbildung BADU FlowSonic Plus (`badu-flowsonic-plus.svg`) | eigene, vereinfachte Vektorgrafik nach den Maßzeichnungen in der BADU-Betriebsanleitung 07/2025 und im JUMO-Typenblatt 406051 (DN 50), ohne Herstellerlogo |
-| JUMO-Produktfamilienbild für importierte JUMO-Varianten | `JUMO-flowTRANS_US-20220908-IODD1.1.zip` |
 | BADU-Betriebsinformationen | `BTA_BADU FlowSonic, FlowSonic-_DE-EN_03-2025.pdf`, Inhalt DE 01/2025 |
 | BADU-Messwerte und Statuszuordnung | bereitgestellter und vom Nutzer bestätigter Node-RED-Flow |
 
-Die JUMO-Datei enthält 25 Geräte-IDs mit je zwei Prozessdatenformaten. `0x186831` ist nicht darunter. Die Testdaten für die JUMO-Importlogik beschreiben ausdrücklich `0x186031` und werden nicht als exakte BADU-IODD ausgegeben.
+Die JUMO-Datei `JUMO-flowTRANS_US-20220908-IODD1.1.zip` enthält 25 Geräte-IDs mit je zwei Prozessdatenformaten. `0x186831` ist nicht darunter. Die Testdaten für die JUMO-Importlogik beschreiben ausdrücklich `0x186031` und werden nicht als exakte BADU-IODD ausgegeben.
 
 `tests/fixtures` enthält relevante Auszüge der bereitgestellten ifm-IODDs sowie eine JUMO-Variante zum Prüfen des Imports. Die ursprünglichen privaten Flow-Dateien, IP-Adressen und Seriennummern werden nicht mit dem Installationspaket verteilt.
 
