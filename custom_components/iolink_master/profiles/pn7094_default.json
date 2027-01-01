@@ -5,7 +5,7 @@
   "model": "PN7094",
   "description": "Elektronischer Drucksensor, -1...10 bar, G1/4 I",
   "purpose": "Druckluft: Kompressor, Verteiler und Speicher",
-  "image": "/iolink_master_static/images/pn7094.default.png",
+  "image": "/iolink_master_static/images/pn7094.svg",
   "source": "ifm-000193-20171122-IODD1.1.xml",
   "notes": "Aus Hersteller-IODD importiert. Zuordnung über Vendor-ID und aktive Device-ID; Prozesswerte vor Nutzung mit Display vergleichen.",
   "match": [
