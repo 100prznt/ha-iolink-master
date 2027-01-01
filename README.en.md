@@ -84,7 +84,7 @@ The integration never changes the master's network settings.
 | **ifm PN7096** | Pressure, device status, OUT1/OUT2; Default and Status B profiles | Status B checked on physical sensors |
 | **ifm LDH292** | Humidity, temperature, device status | Hardware test pending |
 | **ifm PG1406** | Pressure (-0.124…2.5 bar), device status | Hardware test pending |
-| **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Hardware test pending |
+| **ifm SM9000** | Flow (5…300 l/min), totalizer, temperature, OUT1/OUT2 | Checked on a physical sensor |
 | **ifm SV4200** | Flow (1.0…20.0 l/min), temperature, OUT1/OUT2 | Hardware test pending |
 | **ifm KQ1000** | Fill level (distance), device status, OUT1/OUT2/OUT3; tank calibration commands (empty/full), factory reset, blink | Hardware test pending |
 | **ifm AL5121** | I/O module with 16 channels, each an input or output | Hardware test pending |

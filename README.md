@@ -84,7 +84,7 @@ Die Netzwerkeinstellungen des Masters ändert die Integration nie.
 | **ifm PN7096** | Druck, Gerätestatus, OUT1/OUT2; Profile für Default und Status B | Status B an realen Sensoren geprüft |
 | **ifm LDH292** | Luftfeuchte, Temperatur, Gerätestatus | Hardwaretest ausstehend |
 | **ifm PG1406** | Druck (-0,124…2,5 bar), Gerätestatus | Hardwaretest ausstehend |
-| **ifm SM9000** | Durchfluss (5…300 l/min), Totalisator, Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
+| **ifm SM9000** | Durchfluss (5…300 l/min), Totalisator, Temperatur, OUT1/OUT2 | Am realen Sensor geprüft |
 | **ifm SV4200** | Durchfluss (1,0…20,0 l/min), Temperatur, OUT1/OUT2 | Hardwaretest ausstehend |
 | **ifm KQ1000** | Füllstand (Distanz), Gerätestatus, OUT1/OUT2/OUT3; Tankabgleich-Kommandos (leer/voll), Werksreset, Blinken | Hardwaretest ausstehend |
 | **ifm AL5121** | E/A-Modul mit 16 Kanälen, je Kanal Ein- oder Ausgang | Hardwaretest ausstehend |
