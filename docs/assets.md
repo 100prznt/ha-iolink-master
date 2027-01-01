@@ -9,7 +9,8 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Abbildungen PN7094 und PN7096 (`pn7094.svg`, `pn7096.svg`) | eigene, vereinfachte Vektorgrafiken nach der CAD-Zeichnung `500_0139`, den Datenblättern `PN7094-02` und `PN7096-02` und der Betriebsanleitung `11420492`, ohne Herstellerlogo |
 | Abbildung LDH292 (`ldh292.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `160_0067` und der Maßzeichnung im Datenblatt `LDH292-00`, ohne Herstellerlogo |
 | Abbildung PG1406 (`pg1406.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `500_0216`, dem Datenblatt `PG1406-00` und der Betriebsanleitung `11616678 / 01`, ohne Herstellerlogo |
-| Bilder `images/profiles/*.png` | Herstellerbilder aus den mitgelieferten Profilen KQ1000 und SV4200, für die [Profilübersicht](profiles.md) als Dateien abgelegt |
+| Abbildung SV4200 (`sv4200.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `300_0219`, dem Datenblatt `SV4200-00` und der Betriebsanleitung `11654936 / 00`, ohne Herstellerlogo |
+| Bild `images/profiles/kq1000.png` | Herstellerbild aus dem mitgelieferten Profil KQ1000, für die [Profilübersicht](profiles.md) als Datei abgelegt |
 | Abbildung AL5121 (`al5121.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `Z_2027` und der Betriebsanleitung `11682464 / 01`, ohne Herstellerlogo |
 | Logo der Integration (`brand/icon.png`, `frontend/images/logo.svg`) | eigene Zeichnung einer M12-Buchse, ohne Hersteller- oder IO-Link-Logo |
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
