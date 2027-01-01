@@ -24,7 +24,7 @@ Diese Profile bringt die Integration mit. Welches zu einem Gerät passt, erkennt
 
 | Bild | Profil | Beschreibung | Vendor-ID | Device-ID |
 |:---:|---|---|---:|---:|
-| <img src="images/profiles/kq1000.png" alt="ifm KQ1000" width="110"> | [**ifm KQ1000**](../custom_components/iolink_master/profiles/ifm_kq1000.json) | Kapazitiver Füllstandssensor. Liefert Füllstand (Distanz), Gerätestatus und OUT1 bis OUT3. Mit Kommandos für den Leer- und Vollabgleich. | 310 | 924 |
+| <img src="../custom_components/iolink_master/frontend/images/kq1000.svg" alt="ifm KQ1000" height="110"> | [**ifm KQ1000**](../custom_components/iolink_master/profiles/ifm_kq1000.json) | Kapazitiver Füllstandssensor. Liefert Füllstand (Distanz), Gerätestatus und OUT1 bis OUT3. Mit Kommandos für den Leer- und Vollabgleich. | 310 | 924 |
 | <img src="../custom_components/iolink_master/frontend/images/ldh292.svg" alt="ifm LDH292" height="110"> | [**ifm LDH292**](../custom_components/iolink_master/profiles/ifm_ldh292.json) | Luftfeuchtesensor für den Schaltschrank, 0…100 % relative Feuchte und −40…80 °C. Liefert Luftfeuchte, Temperatur und Gerätestatus. | 310 | 1337 |
 
 ## Ein- und Ausgänge

@@ -10,7 +10,7 @@ Die Quellen wurden vom Nutzer für dieses Projekt bereitgestellt. Herstellerbild
 | Abbildung LDH292 (`ldh292.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `160_0067` und der Maßzeichnung im Datenblatt `LDH292-00`, ohne Herstellerlogo |
 | Abbildung PG1406 (`pg1406.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `500_0216`, dem Datenblatt `PG1406-00` und der Betriebsanleitung `11616678 / 01`, ohne Herstellerlogo |
 | Abbildung SV4200 (`sv4200.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `300_0219`, dem Datenblatt `SV4200-00` und der Betriebsanleitung `11654936 / 00`, ohne Herstellerlogo |
-| Bild `images/profiles/kq1000.png` | Herstellerbild aus dem mitgelieferten Profil KQ1000, für die [Profilübersicht](profiles.md) als Datei abgelegt |
+| Abbildung KQ1000 (`kq1000.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `100_0982` und dem Datenblatt `KQ1000-00`, LED-Positionen teils nach dem Produktbild, ohne Herstellerlogo |
 | Abbildung AL5121 (`al5121.svg`) | eigene, vereinfachte Vektorgrafik nach der CAD-Zeichnung `Z_2027` und der Betriebsanleitung `11682464 / 01`, ohne Herstellerlogo |
 | Logo der Integration (`brand/icon.png`, `frontend/images/logo.svg`) | eigene Zeichnung einer M12-Buchse, ohne Hersteller- oder IO-Link-Logo |
 | Screenshot `images/panel-dark.png` | eigene Aufnahme der Demo mit Beispieldaten; zeigt Sensorbilder aus den mitgelieferten Profilen |
